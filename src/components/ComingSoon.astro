@@ -1,0 +1,288 @@
+---
+import LogoPrincipal from '../assets/logo/logo-principal-ivoire.svg';
+import { site } from '../data/site';
+
+interface Props {
+	/** Vidéo desktop (1080p) */
+	video: string;
+	/** Vidéo mobile / tablette (720p) */
+	videoMobile: string;
+	/** Image affichée pendant le chargement */
+	poster: string;
+}
+
+const { video, videoMobile, poster } = Astro.props;
+const { street, postalCode, city } = site.address;
+const year = new Date().getFullYear();
+---
+
+<main class="hero">
+	<video
+		class="hero__video"
+		poster={poster}
+		autoplay
+		muted
+		loop
+		playsinline
+		preload="auto"
+		aria-hidden="true"
+	>
+		<source src={videoMobile} type="video/mp4" media="(max-width: 900px)" />
+		<source src={video} type="video/mp4" />
+	</video>
+	<div class="hero__overlay" aria-hidden="true"></div>
+
+	<header class="hero__header reveal" style="--delay: 0.2s">
+		<p class="eyebrow">Ouverture prochainement</p>
+	</header>
+
+	<div class="hero__content">
+		<h1 class="reveal" style="--delay: 0.6s">
+			<LogoPrincipal class="hero__logo" viewBox="97 66 249 168" role="img" aria-label={site.name} />
+		</h1>
+
+		<p class="tagline reveal" style="--delay: 1.6s">Une parenthèse méditerranéenne</p>
+
+		<p class="intro reveal" style="--delay: 2.1s">
+			Restaurant · Brasserie · Bar · Traiteur<br />
+			Cuisine méditerranéenne faite maison.
+		</p>
+
+		<div class="actions reveal" style="--delay: 2.6s">
+			<a class="btn" href={site.phoneHref}>Nous appeler</a>
+			<a class="btn" href={`mailto:${site.email}`}>Nous écrire</a>
+		</div>
+	</div>
+
+	<footer class="hero__footer reveal" style="--delay: 3.1s">
+		<span>{street}, {postalCode} {city}</span>
+		<span aria-hidden="true">·</span>
+		<span>© {year} {site.name}</span>
+	</footer>
+</main>
+
+<script>
+	// Respecte « réduire les animations » : pas de vidéo en lecture continue.
+	const video = document.querySelector<HTMLVideoElement>('.hero__video');
+	if (video) {
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			video.removeAttribute('autoplay');
+			video.pause();
+		}
+		const show = () => video.classList.add('is-ready');
+		if (video.readyState >= 3) show();
+		else video.addEventListener('canplay', show, { once: true });
+	}
+</script>
+
+<style>
+	/* Tout tient dans l'écran : les tailles suivent la largeur ET la hauteur (svh). */
+	.hero {
+		position: relative;
+		height: 100svh;
+		min-height: 100svh;
+		display: grid;
+		grid-template-rows: auto 1fr auto;
+		overflow: hidden;
+		background-color: var(--color-bleu-profond);
+		color: var(--color-ivoire);
+		isolation: isolate;
+	}
+
+	/* Vidéo plein écran */
+	.hero__video {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		object-fit: cover;
+		z-index: -2;
+		opacity: 0;
+		transition: opacity 1.6s ease;
+	}
+	.hero__video.is-ready {
+		opacity: 1;
+	}
+
+	/* Voile pour la lisibilité du texte */
+	.hero__overlay {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background:
+			radial-gradient(ellipse at center, rgb(7 59 85 / 0.15) 0%, rgb(7 59 85 / 0.55) 100%),
+			linear-gradient(to bottom, rgb(7 59 85 / 0.45) 0%, rgb(7 59 85 / 0.2) 45%, rgb(7 59 85 / 0.65) 100%);
+	}
+
+	/* Contenu centré */
+	.hero__content {
+		min-height: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+		padding: 0 1.5rem;
+	}
+
+	h1 {
+		margin: 0;
+		line-height: 0;
+	}
+	.hero__logo {
+		width: clamp(150px, min(55vw, 34svh), 360px);
+		height: auto;
+	}
+
+	/* Bandeau haut : annonce, en écho au pied de page */
+	.hero__header {
+		display: flex;
+		justify-content: center;
+		padding: clamp(1rem, 4svh, 2rem) 1.5rem;
+	}
+	.eyebrow {
+		margin: 0;
+		text-align: center;
+		font-size: clamp(0.65rem, 1.6svh, 0.75rem);
+		font-weight: 500;
+		letter-spacing: 0.32em;
+		text-transform: uppercase;
+	}
+
+	.tagline {
+		margin: clamp(1.25rem, 5svh, 3rem) 0 0;
+		font-family: var(--font-script);
+		font-size: clamp(1.9rem, min(8vw, 7svh), 4.25rem);
+		line-height: 1.15;
+	}
+
+	.intro {
+		margin: clamp(0.5rem, 2svh, 1.25rem) 0 0;
+		max-width: 32rem;
+		font-size: clamp(0.85rem, 2svh, 1rem);
+		font-weight: 300;
+		line-height: 1.8;
+		letter-spacing: 0.04em;
+	}
+
+	/* Boutons transparents, bordure fine */
+	.actions {
+		margin-top: clamp(1rem, 4svh, 2.5rem);
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 1rem;
+	}
+	.btn {
+		display: inline-block;
+		min-width: 11rem;
+		padding: clamp(0.7rem, 1.8svh, 0.95rem) 2rem;
+		border: 1px solid rgb(246 242 233 / 0.75);
+		border-radius: 999px;
+		color: var(--color-ivoire);
+		background: transparent;
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+		text-decoration: none;
+		transition:
+			background-color 0.4s ease,
+			color 0.4s ease,
+			border-color 0.4s ease;
+	}
+	.btn:hover,
+	.btn:focus-visible {
+		background-color: var(--color-ivoire);
+		border-color: var(--color-ivoire);
+		color: var(--color-bleu-profond);
+	}
+	.btn:focus-visible {
+		outline: 2px solid var(--color-ivoire);
+		outline-offset: 3px;
+	}
+
+	.hero__footer {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.25rem 0.75rem;
+		padding: clamp(0.75rem, 3svh, 1.5rem) 1.5rem;
+		font-size: 0.7rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	/* Apparition lente et progressive */
+	.reveal {
+		opacity: 0;
+		animation: reveal 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+		animation-delay: var(--delay, 0s);
+	}
+	@keyframes reveal {
+		from {
+			opacity: 0;
+			transform: translateY(14px);
+			filter: blur(8px);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+			filter: blur(0);
+		}
+	}
+	.hero__footer.reveal {
+		animation-name: reveal-soft;
+	}
+	@keyframes reveal-soft {
+		to {
+			opacity: 0.85;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.reveal {
+			animation: none;
+			opacity: 1;
+		}
+		.hero__footer.reveal {
+			opacity: 0.85;
+		}
+		.hero__video {
+			transition: none;
+		}
+	}
+
+	/* Téléphones : boutons empilés pleine largeur */
+	@media (max-width: 480px) {
+		.actions {
+			width: 100%;
+			max-width: 20rem;
+			gap: 0.75rem;
+		}
+		.btn {
+			min-width: 0;
+			width: 100%;
+		}
+	}
+
+	/* Écrans très bas (téléphone en paysage) : on allège */
+	@media (max-height: 500px) {
+		.intro {
+			display: none;
+		}
+		.tagline {
+			margin-top: 0.75rem;
+		}
+		.actions {
+			flex-wrap: nowrap;
+			max-width: none;
+			width: auto;
+		}
+		.btn {
+			width: auto;
+			min-width: 10rem;
+		}
+	}
+</style>

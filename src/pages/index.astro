@@ -1,7 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ComingSoon from '../components/ComingSoon.astro';
 ---
 
-<BaseLayout>
-	<!-- Page d'accueil : contenu à définir -->
+<BaseLayout title="Ouverture prochainement">
+	<ComingSoon
+		video="/videos/hero.mp4"
+		videoMobile="/videos/hero-720.mp4"
+		poster="/videos/hero-poster.jpg"
+	/>
 </BaseLayout>
