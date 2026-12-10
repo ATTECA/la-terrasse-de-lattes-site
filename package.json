@@ -1,0 +1,26 @@
+{
+  "name": "la-terrasse-de-lattes",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "predev": "node scripts/ensure-astro-compiler.mjs",
+    "dev": "astro dev",
+    "prebuild": "node scripts/ensure-astro-compiler.mjs",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "npm run build && wrangler deploy",
+    "astro": "astro",
+    "generate-types": "wrangler types",
+    "postinstall": "node scripts/ensure-astro-compiler.mjs"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^14.4.11",
+    "@fontsource-variable/montserrat": "^5.3.1",
+    "@fontsource/parisienne": "^5.3.1",
+    "astro": "^7.5.0",
+    "wrangler": "^4.173.0"
+  }
+}

@@ -1,0 +1,42 @@
+/* Fonts — self-hosted (woff2) */
+@import '@fontsource-variable/montserrat/wght.css';
+@import '@fontsource-variable/montserrat/wght-italic.css';
+@import '@fontsource/parisienne/400.css';
+
+/* Brand tokens — source: Branding/Brand Assets (charte finale) */
+:root {
+	/* Charte finale */
+	--color-bleu-profond: #073b55; /* principale : logo, titres, infos importantes */
+	--color-bleu-cotier: #5d91a5; /* secondaire : fonds secondaires, accents */
+	--color-ivoire: #f6f2e9; /* fond principal */
+
+	/* Complémentaires — Direction artistique (PDF), à utiliser avec parcimonie */
+	--color-sable: #d8c5a5; /* accent */
+	--color-encre: #26343b; /* texte courant */
+
+	/* Typographies */
+	--font-script: 'Parisienne', cursive; /* accents : « La Terrasse », titres décoratifs, signature */
+	--font-sans: 'Montserrat Variable', 'Montserrat', system-ui, sans-serif; /* titres, textes, navigation */
+}
+
+/* Base minimale */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: var(--font-sans);
+	color: var(--color-encre);
+	background-color: var(--color-ivoire);
+	-webkit-font-smoothing: antialiased;
+}
+
+img,
+svg,
+video {
+	display: block;
+	max-width: 100%;
+}
