@@ -1,0 +1,155 @@
+---
+// Bandeau au-dessus du header : inscription pour être prévenu de l'ouverture.
+---
+
+<div class="announce" id="announce">
+	<button class="announce__open" type="button" data-open-newsletter>
+		Être prévenu de l'ouverture
+	</button>
+	<button class="announce__close" type="button" aria-label="Fermer le bandeau">×</button>
+</div>
+
+<dialog class="newsletter" id="newsletter" aria-labelledby="newsletter-title">
+	<form class="newsletter__form" method="dialog">
+		<button class="newsletter__close" type="submit" value="cancel" formnovalidate aria-label="Fermer">×</button>
+		<h2 id="newsletter-title">Être prévenu de l'ouverture</h2>
+		<p>Laissez-nous votre e-mail, nous vous écrirons dès que La Terrasse ouvre ses portes.</p>
+		<label class="sr-only" for="newsletter-email">Adresse e-mail</label>
+		<input id="newsletter-email" name="email" type="email" required autocomplete="email" placeholder="Votre adresse e-mail" />
+		<!-- TODO : brancher l'envoi (Brevo, Mailchimp ou Cloudflare D1). Pour l'instant rien n'est enregistré. -->
+		<button class="newsletter__submit" type="submit" value="subscribe">M'inscrire</button>
+	</form>
+</dialog>
+
+<script>
+	const KEY = 'announce-dismissed';
+	const bar = document.getElementById('announce');
+	const dialog = document.getElementById('newsletter') as HTMLDialogElement | null;
+
+	if (bar && localStorage.getItem(KEY)) bar.remove();
+	bar?.querySelector('.announce__close')?.addEventListener('click', () => {
+		localStorage.setItem(KEY, '1');
+		bar.remove();
+	});
+
+	document.querySelectorAll('[data-open-newsletter]').forEach((el) =>
+		el.addEventListener('click', () => dialog?.showModal()),
+	);
+	// Clic en dehors de la fenêtre = fermer
+	dialog?.addEventListener('click', (e) => {
+		if (e.target === dialog) dialog.close();
+	});
+</script>
+
+<style>
+	.announce {
+		position: relative;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		min-height: 2.5rem;
+		padding: 0 3rem;
+		background: var(--color-bleu-cotier);
+		color: var(--color-ivoire);
+	}
+	.announce button {
+		border: 0;
+		background: none;
+		color: inherit;
+		font-family: inherit;
+		cursor: pointer;
+	}
+	.announce__open {
+		padding: 0.6rem 0;
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+	.announce__open:hover {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+	.announce__close {
+		position: absolute;
+		right: 1rem;
+		top: 50%;
+		transform: translateY(-50%);
+		font-size: 1.1rem;
+		line-height: 1;
+		padding: 0.25rem;
+	}
+	.announce button:focus-visible {
+		outline: 1px solid var(--color-ivoire);
+		outline-offset: 3px;
+	}
+
+	.newsletter {
+		width: min(28rem, calc(100% - 2rem));
+		padding: 0;
+		border: 0;
+		background: var(--color-ivoire);
+		color: var(--color-encre);
+	}
+	.newsletter::backdrop {
+		background: rgb(7 59 85 / 0.6);
+	}
+	.newsletter__form {
+		position: relative;
+		display: grid;
+		gap: 1rem;
+		padding: 2.5rem 2rem 2rem;
+		text-align: center;
+	}
+	.newsletter h2 {
+		margin: 0;
+		font-size: 0.9rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--color-bleu-profond);
+	}
+	.newsletter p {
+		margin: 0;
+		font-size: 0.9rem;
+		line-height: 1.6;
+	}
+	.newsletter input {
+		padding: 0.85rem 1rem;
+		border: 1px solid rgb(7 59 85 / 0.4);
+		background: transparent;
+		font: inherit;
+		font-size: 0.9rem;
+		color: inherit;
+	}
+	.newsletter__submit {
+		padding: 0.85rem 1rem;
+		border: 1px solid var(--color-bleu-profond);
+		background: var(--color-bleu-profond);
+		color: var(--color-ivoire);
+		font: inherit;
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: 0.15em;
+		text-transform: uppercase;
+		cursor: pointer;
+	}
+	.newsletter__close {
+		position: absolute;
+		top: 0.5rem;
+		right: 0.75rem;
+		border: 0;
+		background: none;
+		font-size: 1.4rem;
+		color: inherit;
+		cursor: pointer;
+	}
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+</style>

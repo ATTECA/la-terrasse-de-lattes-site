@@ -25,3 +25,7 @@ pnpm-debug.log*
 
 .wrangler/
 worker-configuration.d.ts
+
+# Pages de prévisualisation locales (jamais poussées)
+src/pages/preview/
+public/preview/

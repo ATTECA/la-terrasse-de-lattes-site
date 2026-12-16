@@ -1,12 +1,755 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ComingSoon from '../components/ComingSoon.astro';
+import AnnouncementBar from '../components/AnnouncementBar.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Footer from '../components/Footer.astro';
+
+import { site } from '../data/site';
 ---
 
-<BaseLayout title="Ouverture prochainement">
-	<ComingSoon
-		video="/videos/hero.mp4"
-		videoMobile="/videos/hero-720.mp4"
-		poster="/videos/hero-poster.jpg"
-	/>
+<BaseLayout title="Restaurant méditerranéen à Lattes">
+	<div class="first-screen">
+		<AnnouncementBar />
+		<Hero video="/videos/hero.mp4" videoMobile="/videos/hero-720.mp4" poster="/videos/hero-poster.jpg">
+			<Header slot="header" />
+		</Hero>
+	</div>
+
+	<main>
+		<!-- 1. Bienvenue -->
+		<section class="section intro">
+			<div class="intro__text">
+				<p class="script">Bienvenue</p>
+				<h2 class="title">Aux Terrasses<br />de Lattes</h2>
+				<p>
+					Un restaurant, une brasserie et un bar réunis autour d’une même envie : prendre le temps.
+					Au bord de l’eau, on y vient pour un déjeuner au soleil, un verre en fin de journée
+					ou un dîner qui s’étire tard dans la nuit.
+				</p>
+				<p>Tout est fait maison, avec les produits du marché et l’accent de la Méditerranée.</p>
+				<a class="btn btn--dark" href="/le-lieu">Découvrir le lieu</a>
+			</div>
+			<figure class="photo intro__photo">
+				<img src="/images/terrasse-2.jpg" alt="" loading="lazy" />
+				<figcaption>Photo provisoire</figcaption>
+			</figure>
+		</section>
+
+		<!-- 2. Réserver une table -->
+		<section class="section booking" id="reserver">
+			<div class="booking__text">
+				<p class="script">À table</p>
+				<h2 class="title">Réserver<br />une table</h2>
+				<p>Un déjeuner au soleil, un dîner en terrasse ou une grande tablée entre amis&nbsp;: dites-nous quand vous venez, nous vous gardons une place.</p>
+				<p class="booking__call">
+					Vous préférez appeler&nbsp;?<br />
+					<a href={site.phoneHref}>{site.phone}</a>
+				</p>
+			</div>
+
+			<form class="booking__form" onsubmit="event.preventDefault()">
+				<!-- TODO : brancher l'envoi de la demande (e-mail au restaurant) -->
+				<label class="field">
+					<span>Date</span>
+					<input type="date" name="date" required />
+				</label>
+				<label class="field">
+					<span>Heure</span>
+					<input type="time" name="heure" required />
+				</label>
+				<label class="field">
+					<span>Personnes</span>
+					<select name="personnes" required>
+						{[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <option value={n} selected={n === 2}>{n}</option>)}
+						<option value="9+">Plus de 8</option>
+					</select>
+				</label>
+				<label class="field">
+					<span>Nom</span>
+					<input type="text" name="nom" autocomplete="name" required />
+				</label>
+				<label class="field field--wide">
+					<span>Téléphone</span>
+					<input type="tel" name="telephone" autocomplete="tel" required />
+				</label>
+				<button class="btn btn--dark booking__submit" type="submit">Demander une réservation</button>
+				<p class="booking__note">Votre demande vous sera confirmée par téléphone.</p>
+			</form>
+		</section>
+
+		<!-- 3. La carte -->
+		<section class="band">
+			<p class="script">Faite maison</p>
+			<h2 class="title">La carte</h2>
+			<p>Grillades, poissons, mezzés et desserts du moment : notre carte arrive bientôt.</p>
+			<a class="btn btn--light" href="/la-carte">Voir la carte</a>
+		</section>
+
+		<!-- 4. Le lieu -->
+		<section class="section place">
+			<figure class="photo place__big">
+				<img src="/images/quai.jpg" alt="" loading="lazy" />
+				<figcaption>Photo provisoire</figcaption>
+			</figure>
+			<div class="place__text">
+				<p class="script">Le lieu</p>
+				<h2 class="title">Les pieds<br />dans l’eau</h2>
+				<p>
+					Une terrasse ouverte sur le port, les bateaux pour horizon et la lumière du Sud du matin
+					jusqu’au coucher du soleil.
+				</p>
+				<a class="btn btn--dark" href="/le-lieu">Visiter</a>
+			</div>
+			<figure class="photo place__small">
+				<img src="/images/terrasse-1.jpg" alt="" loading="lazy" />
+				<figcaption>Photo provisoire</figcaption>
+			</figure>
+		</section>
+
+		<!-- 5. Être prévenu de l'ouverture -->
+		<section class="signup" id="ouverture">
+			<div class="signup__band">
+				<div class="signup__head">
+					<p class="script">Bientôt</p>
+					<h2 class="title">Être prévenu<br />de&nbsp;l’ouverture</h2>
+					<p class="signup__text">Laissez-nous votre e-mail, nous vous écrirons dès que La&nbsp;Terrasse ouvre&nbsp;ses&nbsp;portes.</p>
+				</div>
+				<span class="signup__sep" aria-hidden="true"></span>
+				<form class="signup__form" onsubmit="event.preventDefault()">
+					<!-- TODO : brancher l'envoi (même service que le bandeau) -->
+					<div class="signup__row">
+						<label class="sr-only" for="signup-email">Adresse e-mail</label>
+						<input id="signup-email" type="email" placeholder="Votre adresse e-mail" autocomplete="email" required />
+						<button type="submit" class="signup__btn"><span>S’inscrire</span></button>
+					</div>
+					<label class="signup__consent">
+						<input type="checkbox" required />
+						<span>J’accepte de recevoir les e-mails de La&nbsp;Terrasse de&nbsp;Lattes. Désinscription en&nbsp;un&nbsp;clic.</span>
+					</label>
+				</form>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+
 </BaseLayout>
+
+<script>
+	const root = document.documentElement;
+	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	if (!reduce) {
+		root.classList.add('anim-on');
+
+		// Groupes dont les enfants apparaissent l'un après l'autre
+		const groups = [
+			'.intro__text',
+			'.booking__text',
+			'.booking__form',
+			'.band',
+			'.place__text',
+			'.signup__head',
+			'.signup__form',
+			'.footer__hours',
+		];
+		groups.forEach((sel) =>
+			document.querySelectorAll(sel).forEach((g) =>
+				[...g.children].forEach((el, i) => {
+					(el as HTMLElement).dataset.anim = 'up';
+					(el as HTMLElement).style.setProperty('--i', String(i));
+				}),
+			),
+		);
+		// Éléments isolés
+		document.querySelectorAll<HTMLElement>('main .photo').forEach((el, i) => {
+			el.dataset.anim = 'photo';
+			el.style.setProperty('--i', String(i % 2));
+		});
+		['.footer__crest svg', '.footer__address', '.footer__contact', '.footer__social', '.footer__bottom'].forEach((sel, i) =>
+			document.querySelectorAll<HTMLElement>(sel).forEach((el) => {
+				el.dataset.anim = 'up';
+				el.style.setProperty('--i', String(i));
+			}),
+		);
+		document.querySelectorAll<HTMLElement>('.footer__branch').forEach((el) => {
+			el.dataset.anim = 'branch';
+			el.style.setProperty('--i', '2');
+		});
+
+		// Les éléments masqués par clip-path ne sont pas détectés : on observe leur parent
+		const triggers = new Map<Element, Element[]>();
+		document.querySelectorAll<HTMLElement>('[data-anim]').forEach((el) => {
+			const t = el.dataset.anim === 'photo' ? el.parentElement! : el;
+			triggers.set(t, [...(triggers.get(t) || []), el]);
+		});
+		const io = new IntersectionObserver(
+			(entries) =>
+				entries.forEach((e) => {
+					if (e.isIntersecting) {
+						triggers.get(e.target)!.forEach((el) => el.classList.add('is-in'));
+						io.unobserve(e.target);
+					}
+				}),
+			{ rootMargin: '0px 0px -8% 0px', threshold: 0.1 },
+		);
+		triggers.forEach((_, t) => io.observe(t));
+		// En bas de page, on montre tout ce qui reste
+		addEventListener('scroll', () => {
+			if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4)
+				document.querySelectorAll('[data-anim]').forEach((el) => el.classList.add('is-in'));
+		}, { passive: true });
+
+		// Parallaxe des photos et du texte du hero au défilement
+		{
+			const imgs = [...document.querySelectorAll<HTMLElement>('main .photo img')];
+			const hero = document.querySelector<HTMLElement>('.hero__content');
+			let ticking = false;
+			const update = () => {
+				const vh = innerHeight;
+				imgs.forEach((img) => {
+					const r = img.parentElement!.getBoundingClientRect();
+					if (r.bottom < 0 || r.top > vh) return;
+					const p = Math.max(-0.8, Math.min(0.8, (r.top + r.height / 2 - vh / 2) / vh));
+					img.style.setProperty('--py', `${(p * -6).toFixed(2)}%`);
+				});
+				if (hero && scrollY < vh) {
+					hero.style.transform = `translateY(${scrollY * 0.35}px)`;
+					hero.style.opacity = String(1 - scrollY / (vh * 0.8));
+				}
+				ticking = false;
+			};
+			addEventListener('scroll', () => {
+				if (!ticking) {
+					ticking = true;
+					requestAnimationFrame(update);
+				}
+			}, { passive: true });
+			update();
+		}
+	}
+</script>
+
+<style is:global>
+	/* ——— Animations au défilement ——— */
+	.anim-on [data-anim] {
+		transition-property: opacity, transform, clip-path, scale;
+		transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+		transition-delay: calc(var(--i, 0) * 110ms);
+	}
+
+	/* Texte : apparaît en glissant vers le haut */
+	.anim-on [data-anim='up'] {
+		opacity: 0;
+		transform: translateY(28px);
+		transition-duration: 1s;
+	}
+	.anim-on [data-anim='up'].is-in {
+		opacity: 1;
+		transform: none;
+	}
+
+	/* Branches d'olivier : poussent depuis la tige */
+	.anim-on [data-anim='branch'] {
+		opacity: 0;
+		scale: 0.6;
+		transition-duration: 1.4s;
+	}
+	.anim-on [data-anim='branch'].is-in {
+		opacity: 1;
+		scale: 1;
+	}
+
+	/* Photos : les photos se dévoilent de bas en haut, avec un léger zoom arrière */
+	.anim-on [data-anim='photo'] {
+		clip-path: inset(100% 0 0 0);
+		transition-duration: 1.4s;
+	}
+	.anim-on [data-anim='photo'] img {
+		scale: 1.25;
+		transition: scale 2s cubic-bezier(0.22, 1, 0.36, 1);
+		transition-delay: inherit;
+	}
+	.anim-on [data-anim='photo'].is-in {
+		clip-path: inset(0);
+	}
+	.anim-on [data-anim='photo'].is-in img {
+		scale: 1;
+	}
+
+
+	/* Branches qui ondulent */
+	.anim-on .footer__branch.is-in {
+		animation: sway 5s ease-in-out 1.6s infinite alternate;
+	}
+	@keyframes sway {
+		from {
+			rotate: -3deg;
+		}
+		to {
+			rotate: 3deg;
+		}
+	}
+
+</style>
+
+<style>
+	.first-screen {
+		display: flex;
+		flex-direction: column;
+		height: 100svh;
+	}
+
+	/* ——— Commun ——— */
+	.section {
+		max-width: 75rem;
+		margin: 0 auto;
+		padding: clamp(4rem, 10vw, 8rem) clamp(1.25rem, 5vw, 3rem);
+	}
+	.section__head {
+		text-align: center;
+		margin-bottom: clamp(2.5rem, 6vw, 4rem);
+	}
+	.script {
+		margin: 0;
+		font-family: var(--font-script);
+		font-size: clamp(1.75rem, 4vw, 2.5rem);
+		line-height: 1.2;
+		color: var(--color-bleu-cotier);
+	}
+	.title {
+		margin: 0.25rem 0 0;
+		font-size: clamp(1.75rem, 4vw, 2.75rem);
+		font-weight: 300;
+		line-height: 1.15;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-bleu-profond);
+	}
+	p {
+		line-height: 1.8;
+	}
+
+	.btn {
+		display: inline-block;
+		margin-top: 1.5rem;
+		padding: 1rem 2.25rem;
+		border: 1px solid currentColor;
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: 0.15em;
+		text-transform: uppercase;
+		text-decoration: none;
+		transition:
+			background-color 0.4s ease,
+			color 0.4s ease;
+	}
+	.btn--dark {
+		color: var(--color-bleu-profond);
+	}
+	.btn--dark:hover {
+		background: var(--color-bleu-profond);
+		color: var(--color-ivoire);
+	}
+	.btn--light {
+		color: var(--color-ivoire);
+	}
+	.btn--light:hover {
+		background: var(--color-ivoire);
+		color: var(--color-bleu-profond);
+	}
+
+	.photo {
+		position: relative;
+		margin: 0;
+		overflow: hidden;
+		background: var(--color-bleu-cotier);
+	}
+	.photo img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	/* Parallaxe : la photo dépasse un peu pour pouvoir glisser */
+	:global(.anim-on) .photo img {
+		position: absolute;
+		inset: -8% 0 auto;
+		height: 116%;
+		translate: 0 var(--py, 0%);
+	}
+	.photo figcaption {
+		position: absolute;
+		left: 0.75rem;
+		bottom: 0.75rem;
+		padding: 0.25rem 0.6rem;
+		background: rgb(7 59 85 / 0.7);
+		color: var(--color-ivoire);
+		font-size: 0.65rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	/* ——— 1. Bienvenue ——— */
+	.intro {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		align-items: center;
+		gap: clamp(2rem, 6vw, 6rem);
+	}
+	.intro__text p:not(.script) {
+		max-width: 30rem;
+	}
+	.intro__photo {
+		aspect-ratio: 4 / 5;
+	}
+
+	/* ——— 2. Réserver une table ——— */
+	.booking {
+		display: grid;
+		grid-template-columns: 1fr 1.1fr;
+		align-items: center;
+		gap: clamp(2.5rem, 7vw, 7rem);
+		border-top: 1px solid rgb(7 59 85 / 0.12);
+	}
+	.booking__text p:not(.script) {
+		max-width: 28rem;
+	}
+	.booking__call {
+		margin-top: 2rem;
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--color-bleu-profond);
+	}
+	.booking__call a {
+		display: inline-block;
+		margin-top: 0.35rem;
+		font-size: 1.35rem;
+		font-weight: 300;
+		letter-spacing: 0.08em;
+		color: inherit;
+		text-decoration: none;
+	}
+	.booking__form {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1.75rem 2rem;
+	}
+	.field {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		border-bottom: 1px solid var(--color-bleu-profond);
+	}
+	.field--wide {
+		grid-column: 1 / -1;
+	}
+	.field span {
+		font-size: 0.7rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--color-bleu-profond);
+	}
+	.field input,
+	.field select {
+		padding: 0.5rem 0 0.7rem;
+		border: 0;
+		background: transparent;
+		font: inherit;
+		font-size: 1rem;
+		color: var(--color-encre);
+	}
+	.field input:focus,
+	.field select:focus {
+		outline: none;
+	}
+	.field:focus-within {
+		border-bottom-width: 2px;
+	}
+	.booking__submit {
+		grid-column: 1 / -1;
+		justify-self: start;
+		margin-top: 0.5rem;
+		background: none;
+		font-family: inherit;
+		cursor: pointer;
+	}
+	.booking__note {
+		grid-column: 1 / -1;
+		margin: -0.75rem 0 0;
+		font-size: 0.8rem;
+		opacity: 0.7;
+	}
+	.link {
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--color-bleu-profond);
+		text-underline-offset: 6px;
+	}
+
+	/* ——— 3. La carte (bandeau) ——— */
+	.band {
+		padding: clamp(4rem, 10vw, 7rem) 1.5rem;
+		background: var(--color-bleu-profond);
+		color: var(--color-ivoire);
+		text-align: center;
+	}
+	.band .script {
+		color: var(--color-sable);
+	}
+	.band .title {
+		color: var(--color-ivoire);
+	}
+	.band p:not(.script) {
+		max-width: 32rem;
+		margin: 1.25rem auto 0;
+	}
+
+	/* ——— 4. Le lieu ——— */
+	.place {
+		display: grid;
+		grid-template-columns: 1.3fr 1fr;
+		grid-template-areas:
+			'big text'
+			'big small';
+		gap: clamp(1.5rem, 4vw, 3rem);
+	}
+	.place__big {
+		grid-area: big;
+		min-height: 32rem;
+	}
+	.place__text {
+		grid-area: text;
+		align-self: end;
+	}
+	.place__small {
+		grid-area: small;
+		aspect-ratio: 4 / 3;
+	}
+
+	/* ——— 5. Être prévenu de l'ouverture : bande Bleu Profond, bord du bas en eau qui clapote ——— */
+	.signup {
+		/* + la hauteur de l'arche du pied de page qui remonte dans cette section */
+		padding: clamp(4rem, 9vw, 7rem) clamp(1.25rem, 5vw, 3rem) calc(clamp(4rem, 9vw, 7rem) + clamp(6rem, 9vw, 7.5rem));
+		background: #dde8ec; /* Bleu Côtier très clair */
+	}
+	.signup__band {
+		--ease: cubic-bezier(0.22, 1, 0.36, 1);
+		position: relative;
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
+		align-items: center;
+		gap: clamp(2rem, 5vw, 4.5rem);
+		max-width: 75rem;
+		margin: 0 auto;
+		padding: clamp(3rem, 6vw, 4.5rem) clamp(1.5rem, 4vw, 3.5rem);
+		background: var(--color-bleu-profond);
+		color: var(--color-ivoire);
+	}
+	.signup__band::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 100%;
+		height: 12px;
+		background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='12'%3E%3Cpath d='M0 0 H48 V4 Q36 12 24 4 T0 4Z' fill='%23073b55'/%3E%3C/svg%3E") 0 0 / 48px 12px repeat-x;
+		animation: lap 4s linear infinite;
+	}
+	@keyframes lap {
+		to {
+			background-position: 48px 0;
+		}
+	}
+	.signup__band .script {
+		color: var(--color-sable);
+	}
+	.signup__band .title {
+		color: var(--color-ivoire);
+	}
+	.signup__text {
+		max-width: 26rem;
+		margin: 1rem 0 0;
+		font-size: 0.9rem;
+		line-height: 1.7;
+		opacity: 0.85;
+	}
+	.signup__sep {
+		align-self: stretch;
+		width: 1px;
+		background: currentColor;
+		opacity: 0.45;
+	}
+	.signup__form {
+		width: min(30rem, 100%);
+	}
+	.signup__row {
+		display: flex;
+		align-items: center;
+		gap: 1.25rem;
+	}
+	.signup__row input {
+		flex: 1;
+		min-width: 0;
+		padding: 0.8rem 0;
+		border: 0;
+		border-bottom: 1px solid currentColor;
+		background: transparent;
+		font: inherit;
+		font-size: 0.95rem;
+		color: inherit;
+	}
+	.signup__row input::placeholder {
+		color: inherit;
+		opacity: 0.55;
+	}
+	.signup__row input:focus {
+		outline: none;
+		border-bottom-width: 2px;
+	}
+
+	/* Bouton « Marée » : le fond monte avec un bord en vague */
+	.signup__btn {
+		position: relative;
+		padding: 0.85rem 1.75rem;
+		border: 1px solid currentColor;
+		background: none;
+		color: inherit;
+		font: inherit;
+		font-size: 0.72rem;
+		font-weight: 500;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		white-space: nowrap;
+		cursor: pointer;
+		overflow: hidden;
+		isolation: isolate;
+	}
+	.signup__btn span {
+		position: relative;
+		z-index: 1;
+		transition: color 0.5s var(--ease);
+	}
+	.signup__btn::before {
+		content: '';
+		position: absolute;
+		left: -40px;
+		right: 0;
+		top: 0;
+		height: calc(100% + 10px);
+		background: var(--color-ivoire);
+		-webkit-mask:
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5 V10 H0Z' fill='%23000'/%3E%3C/svg%3E") 0 0 / 40px 10px repeat-x,
+			linear-gradient(#000, #000) 0 10px / 100% 100% no-repeat;
+		mask:
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5 V10 H0Z' fill='%23000'/%3E%3C/svg%3E") 0 0 / 40px 10px repeat-x,
+			linear-gradient(#000, #000) 0 10px / 100% 100% no-repeat;
+		translate: 0 100%;
+		transition: translate 0.8s var(--ease);
+	}
+	.signup__btn:hover::before,
+	.signup__btn:focus-visible::before {
+		translate: 0 -10px;
+		animation: tide 1.6s linear infinite;
+	}
+	.signup__btn:hover span,
+	.signup__btn:focus-visible span {
+		color: var(--color-bleu-profond);
+	}
+	@keyframes tide {
+		to {
+			left: 0;
+			right: -40px;
+		}
+	}
+
+	.signup__consent {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.65rem;
+		margin-top: 1.1rem;
+		font-size: 0.75rem;
+		line-height: 1.5;
+		opacity: 0.7;
+		cursor: pointer;
+	}
+	.signup__consent input {
+		flex: none;
+		appearance: none;
+		display: grid;
+		place-items: center;
+		width: 0.95rem;
+		height: 0.95rem;
+		margin: 0.1rem 0 0;
+		border: 1px solid currentColor;
+		color: inherit;
+		cursor: pointer;
+	}
+	.signup__consent input::after {
+		content: '';
+		width: 0.45rem;
+		height: 0.45rem;
+		background: currentColor;
+		scale: 0;
+		transition: scale 0.2s ease;
+	}
+	.signup__consent input:checked::after {
+		scale: 1;
+	}
+	.signup__consent input:focus-visible {
+		outline: 1px solid currentColor;
+		outline-offset: 2px;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.signup__band::after,
+		.signup__btn::before {
+			animation: none !important;
+		}
+	}
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+
+	/* ——— Tablette / mobile ——— */
+	@media (max-width: 900px) {
+		.intro,
+		.booking,
+		.signup__band {
+			grid-template-columns: 1fr;
+		}
+		.signup__sep {
+			display: none;
+		}
+		.signup__band {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.place {
+			grid-template-columns: 1fr;
+			grid-template-areas: 'text' 'big' 'small';
+		}
+		.place__big {
+			min-height: 22rem;
+		}
+	}
+	@media (max-width: 560px) {
+		.signup__row {
+			flex-wrap: wrap;
+		}
+		.signup__row input {
+			flex-basis: 100%;
+		}
+		.booking__form {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

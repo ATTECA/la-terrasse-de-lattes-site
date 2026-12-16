@@ -1,0 +1,164 @@
+---
+interface Props {
+	/** Vidéo desktop (1080p) */
+	video: string;
+	/** Vidéo mobile / tablette (720p) */
+	videoMobile: string;
+	/** Image affichée pendant le chargement */
+	poster: string;
+}
+
+const { video, videoMobile, poster } = Astro.props;
+---
+
+<section class="hero">
+	<video class="hero__video" poster={poster} autoplay muted loop playsinline preload="auto" aria-hidden="true">
+		<source src={videoMobile} type="video/mp4" media="(max-width: 900px)" />
+		<source src={video} type="video/mp4" />
+	</video>
+	<div class="hero__overlay" aria-hidden="true"></div>
+
+	<slot name="header" />
+
+	<div class="hero__content">
+		<h1>
+			<span class="hero__script reveal" style="--delay: 0.3s">Les pieds dans l'eau,</span>
+			<span class="hero__title reveal" style="--delay: 0.8s">le cœur en<br />Méditerranée</span>
+		</h1>
+		<a class="hero__btn reveal" style="--delay: 1.4s" href="/contact">Nous trouver</a>
+	</div>
+</section>
+
+<script>
+	const video = document.querySelector<HTMLVideoElement>('.hero__video');
+	if (video) {
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			video.removeAttribute('autoplay');
+			video.pause();
+		}
+		const show = () => video.classList.add('is-ready');
+		if (video.readyState >= 3) show();
+		else video.addEventListener('canplay', show, { once: true });
+	}
+</script>
+
+<style>
+	.hero {
+		position: relative;
+		flex: 1;
+		min-height: 0;
+		display: grid;
+		overflow: hidden;
+		background-color: var(--color-bleu-profond);
+		color: var(--color-ivoire);
+		isolation: isolate;
+	}
+
+	.hero__video {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		object-fit: cover;
+		z-index: -2;
+		opacity: 0;
+		transition: opacity 1.6s ease;
+	}
+	.hero__video.is-ready {
+		opacity: 1;
+	}
+
+	.hero__overlay {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: linear-gradient(to bottom, rgb(7 59 85 / 0.5) 0%, rgb(7 59 85 / 0.25) 40%, rgb(7 59 85 / 0.5) 100%);
+	}
+
+	.hero__content {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: clamp(1.75rem, 6svh, 3.5rem);
+		padding: 6rem 1.5rem 3rem;
+		text-align: center;
+	}
+
+	h1 {
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: clamp(0.25rem, 1.5svh, 1rem);
+		font-weight: 300;
+	}
+	.hero__script {
+		font-family: var(--font-script);
+		font-size: clamp(2rem, min(6.5vw, 8svh), 4rem);
+		line-height: 1.2;
+	}
+	.hero__title {
+		display: block;
+		font-size: clamp(2rem, min(7vw, 9svh), 4.5rem);
+		font-weight: 300;
+		line-height: 1.12;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	/* Bouton transparent, bordure fine, angles droits */
+	.hero__btn {
+		display: inline-block;
+		min-width: 15rem;
+		padding: 1.1rem 2.5rem;
+		border: 1px solid rgb(246 242 233 / 0.75);
+		color: var(--color-ivoire);
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: 0.15em;
+		text-transform: uppercase;
+		text-decoration: none;
+		transition:
+			background-color 0.4s ease,
+			color 0.4s ease;
+	}
+	.hero__btn:hover,
+	.hero__btn:focus-visible {
+		background-color: var(--color-ivoire);
+		color: var(--color-bleu-profond);
+	}
+	.hero__btn:focus-visible {
+		outline: 1px solid var(--color-ivoire);
+		outline-offset: 4px;
+	}
+
+	.reveal {
+		opacity: 0;
+		animation: reveal 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+		animation-delay: var(--delay, 0s);
+	}
+	@keyframes reveal {
+		from {
+			opacity: 0;
+			transform: translateY(14px);
+			filter: blur(8px);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+			filter: blur(0);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.reveal {
+			animation: none;
+			opacity: 1;
+		}
+		.hero__video {
+			transition: none;
+		}
+	}
+</style>

@@ -9,9 +9,11 @@ interface Props {
 	videoMobile: string;
 	/** Image affichée pendant le chargement */
 	poster: string;
+	/** Affiche « Ouverture prochainement » en haut (désactivé quand le header est présent) */
+	eyebrow?: boolean;
 }
 
-const { video, videoMobile, poster } = Astro.props;
+const { video, videoMobile, poster, eyebrow = true } = Astro.props;
 const { street, postalCode, city } = site.address;
 const year = new Date().getFullYear();
 ---
@@ -33,7 +35,7 @@ const year = new Date().getFullYear();
 	<div class="hero__overlay" aria-hidden="true"></div>
 
 	<header class="hero__header reveal" style="--delay: 0.2s">
-		<p class="eyebrow">Ouverture prochainement</p>
+		{eyebrow && <p class="eyebrow">Ouverture prochainement</p>}
 	</header>
 
 	<div class="hero__content">
