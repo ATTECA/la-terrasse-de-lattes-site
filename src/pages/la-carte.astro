@@ -1,0 +1,508 @@
+---
+// Page « La carte » (version web) :
+// bannière photo à bord courbe, catégories en pastilles, plats avec filet et prix,
+// boutons Réserver / Télécharger le PDF en bas de page.
+// Contenu = celui de la carte PDF (plats et prix donnés à titre indicatif).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+type Item = { name: string; desc?: string; price: string; tags?: string[] };
+type Section = { id: string; title: string; note?: string; groups?: { label?: string; items: Item[] }[]; items?: Item[] };
+
+const carte: Section[] = [
+	{
+		id: 'a-partager',
+		title: 'À partager',
+		items: [
+			{ name: 'Olives marinées', desc: 'Thym, citron confit, huile d’olive', price: '5', tags: ['Végétarien'] },
+			{ name: 'Houmous maison', desc: 'Tahiné, paprika fumé, pain pita chaud', price: '7', tags: ['Végétarien'] },
+			{ name: 'Calamars frits', desc: 'Aïoli au citron, persil frit', price: '12' },
+			{ name: 'Planche de mezzés', desc: 'Houmous, caviar d’aubergine, taboulé, falafels · pour deux', price: '19', tags: ['Végétarien'] },
+		],
+	},
+	{
+		id: 'entrees',
+		title: 'Entrées',
+		items: [
+			{ name: 'Soupe de poissons', desc: 'Rouille, croûtons aillés, gruyère râpé', price: '11' },
+			{ name: 'Tielle sétoise', desc: 'Tourte au poulpe et à la tomate', price: '9' },
+			{ name: 'Burrata crémeuse', desc: 'Tomates anciennes, basilic, huile d’olive vierge', price: '13', tags: ['Végétarien'] },
+			{ name: 'Poulpe grillé', desc: 'Pommes grenaille, sauce vierge', price: '15' },
+		],
+	},
+	{
+		id: 'de-la-mer',
+		title: 'De la mer',
+		items: [
+			{ name: 'Dorade royale grillée', desc: 'Entière, légumes du soleil, huile citronnée', price: '24' },
+			{ name: 'Filet de loup', desc: 'Fenouil braisé, beurre blanc au citron', price: '26' },
+			{ name: 'Seiche à la plancha', desc: 'Persillade, riz pilaf', price: '21' },
+			{ name: 'Moules de Bouzigues', desc: 'Marinière ou à la crème, frites maison', price: '18' },
+		],
+	},
+	{
+		id: 'de-la-grille',
+		title: 'De la grille',
+		items: [
+			{ name: 'Brochettes d’agneau', desc: 'Taboulé, sauce yaourt à la menthe', price: '22' },
+			{ name: 'Entrecôte grillée · 300 g', desc: 'Frites maison, sauce au poivre', price: '27' },
+			{ name: 'Keftas de bœuf', desc: 'Semoule aux herbes, harissa douce', price: '19' },
+			{ name: 'Demi-poulet mariné', desc: 'Citron et thym, légumes grillés', price: '18' },
+			{ name: 'Burger de la Terrasse', desc: 'Bœuf, tomme de brebis, tomates confites', price: '17' },
+		],
+	},
+	{
+		id: 'du-jardin',
+		title: 'Du jardin',
+		items: [{ name: 'Légumes rôtis & boulgour', desc: 'Feta, herbes fraîches, grains de grenade', price: '17', tags: ['Végétarien'] }],
+	},
+	{
+		id: 'accompagnements',
+		title: 'Accompagnements',
+		items: [
+			{ name: 'Frites maison', price: '4,5', tags: ['Végétarien'] },
+			{ name: 'Légumes du soleil', price: '4,5', tags: ['Végétarien'] },
+			{ name: 'Salade verte', price: '4,5', tags: ['Végétarien'] },
+			{ name: 'Taboulé', price: '4,5', tags: ['Végétarien'] },
+			{ name: 'Riz pilaf', price: '4,5' },
+			{ name: 'Semoule aux herbes', price: '4,5', tags: ['Végétarien'] },
+		],
+	},
+	{
+		id: 'le-midi',
+		title: 'Le midi',
+		note: 'Du lundi au vendredi, hors jours fériés',
+		items: [
+			{ name: 'Plat du jour', price: '15' },
+			{ name: 'Entrée + plat ou plat + dessert', price: '19' },
+			{ name: 'Entrée + plat + dessert', price: '24' },
+			{ name: 'Menu enfant', desc: 'Jusqu’à 12 ans · steak haché ou poisson pané, frites, glace', price: '12' },
+		],
+	},
+	{
+		id: 'desserts',
+		title: 'Desserts',
+		items: [
+			{ name: 'Tarte au citron', desc: 'Meringue légère, zestes de citron vert', price: '8' },
+			{ name: 'Panna cotta', desc: 'Fleur d’oranger, coulis de fruits rouges', price: '7' },
+			{ name: 'Mousse au chocolat', desc: 'Chocolat noir, fleur de sel', price: '7' },
+			{ name: 'Café gourmand', desc: 'Expresso et trois mignardises maison', price: '9' },
+			{ name: 'Figues rôties au miel', desc: 'Glace vanille, éclats de pistache', price: '9' },
+		],
+	},
+];
+
+const boissons: Section[] = [
+	{
+		id: 'cocktails',
+		title: 'Cocktails',
+		items: [
+			{ name: 'La Terrasse', desc: 'Rosé, pamplemousse, basilic, eau pétillante', price: '10' },
+			{ name: 'Spritz', desc: 'Apérol, prosecco, eau pétillante', price: '9' },
+			{ name: 'Hugo', desc: 'Prosecco, sirop de fleur de sureau, menthe, eau pétillante', price: '9' },
+			{ name: 'Mojito', desc: 'Rhum blanc, citron vert, menthe, sucre de canne', price: '10' },
+			{ name: 'Moscow mule', desc: 'Vodka, ginger beer, citron vert', price: '10' },
+		],
+	},
+	{
+		id: 'aperitifs',
+		title: 'Apéritifs',
+		items: [
+			{ name: 'Muscat de Frontignan · 6 cl', price: '6' },
+			{ name: 'Kir vin blanc', desc: 'Cassis, mûre ou pêche', price: '5' },
+			{ name: 'Coupe de champagne', price: '12' },
+			{ name: 'Pastis · 2 cl', desc: 'Servi avec une carafe d’eau fraîche', price: '3,5' },
+		],
+	},
+	{
+		id: 'vins',
+		title: 'Vins',
+		note: 'Verre 12 cl · bouteille 75 cl',
+		groups: [
+			{
+				label: 'Les bulles',
+				items: [
+					{ name: 'Crémant de Limoux', desc: 'Brut', price: 'Verre 8 · Bouteille 34' },
+					{ name: 'Champagne', desc: 'Brut', price: 'Bouteille 65' },
+				],
+			},
+			{
+				label: 'Les blancs',
+				items: [
+					{ name: 'Picpoul de Pinet', price: 'Verre 6 · Bouteille 26' },
+					{ name: 'Pays d’Oc', desc: 'Chardonnay', price: 'Verre 5 · Bouteille 22' },
+					{ name: 'La Clape', price: 'Verre 7 · Bouteille 32' },
+				],
+			},
+			{
+				label: 'Les rosés',
+				items: [
+					{ name: 'Pays d’Oc', desc: 'Gris de gris', price: 'Verre 5 · Bouteille 22' },
+					{ name: 'Languedoc', price: 'Verre 6 · Bouteille 26' },
+					{ name: 'Côtes de Provence', price: 'Verre 7 · Bouteille 32' },
+				],
+			},
+			{
+				label: 'Les rouges',
+				items: [
+					{ name: 'Grès de Montpellier', price: 'Verre 6 · Bouteille 28' },
+					{ name: 'Saint-Chinian', price: 'Verre 6 · Bouteille 27' },
+					{ name: 'Faugères', price: 'Verre 7 · Bouteille 30' },
+					{ name: 'Pic Saint-Loup', price: 'Verre 7 · Bouteille 32' },
+				],
+			},
+		],
+	},
+	{
+		id: 'bieres',
+		title: 'Bières',
+		items: [
+			{ name: 'Pression', price: '25 cl 4 · 50 cl 7,5' },
+			{ name: 'Bière artisanale · 33 cl', desc: 'Brasserie de la région, selon arrivage', price: '6,5' },
+		],
+	},
+	{
+		id: 'digestifs',
+		title: 'Digestifs',
+		note: '4 cl',
+		items: [
+			{ name: 'Limoncello', price: '6' },
+			{ name: 'Armagnac', price: '9' },
+			{ name: 'Cognac', price: '9' },
+			{ name: 'Whisky', price: '9' },
+			{ name: 'Rhum vieux', price: '9' },
+		],
+	},
+	{
+		id: 'boissons-chaudes',
+		title: 'Boissons chaudes',
+		items: [
+			{ name: 'Expresso', price: '2' },
+			{ name: 'Café crème ou cappuccino', price: '3,5' },
+			{ name: 'Thé ou infusion', price: '3,5' },
+		],
+	},
+	{
+		id: 'sans-alcool',
+		title: 'Sans alcool',
+		items: [
+			{ name: 'Sodas · 33 cl', price: '4' },
+			{ name: 'Jus de fruits', desc: 'Orange, pomme ou abricot', price: '4' },
+			{ name: 'Eau minérale', desc: 'Plate ou gazeuse', price: '50 cl 3,5 · 1 L 5' },
+			{ name: 'Citronnade maison', desc: 'Citrons pressés, menthe, fleur d’oranger', price: '5' },
+		],
+	},
+];
+
+// Prix : « 14 » → « 14 € » ; « Verre 8 · Bouteille 34 » → chaque montant suivi de €
+const euro = (p: string) => p.replace(/(\d+(?:,\d+)?)(?!\s?(?:cl|L)\b)(?=\s·|$)/g, '$1\u00a0€');
+
+// Typographie française : pas de mot court en fin de ligne
+const nb = (s: string) =>
+	s
+		.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le|la|les|un|une|sur|par|pour|avec|sans|ni|y)\s/gi, '$1$2\u00a0')
+		.replace(/\s·/g, '\u00a0·')
+		.replace(/(\d)\s(?=(g|cl|L|ans)\b)/g, '$1\u00a0');
+
+const pdf = '/carte/la-terrasse-de-lattes-carte.pdf'; // à regénérer depuis menu/src/carte.html quand la carte change
+---
+
+<BaseLayout title="La carte" description="La carte de La Terrasse de Lattes : cuisine méditerranéenne faite maison, grillades, poissons, mezzés, desserts, vins et cocktails.">
+	<header class="banner">
+		<Header />
+		<img class="banner__img" src="/images/carte-banniere.jpg" alt="" />
+		<h1 class="banner__title">La carte</h1>
+		<svg class="banner__curve" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q60 7 100 0 V10 Z" /></svg>
+	</header>
+
+
+	<nav class="pills" aria-label="Rubriques de la carte">
+		<div class="pills__row">
+			{carte.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}
+		</div>
+		<div class="pills__row">
+			{boissons.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}
+		</div>
+	</nav>
+
+	<main class="menu">
+		<p class="menu__intro">{nb('Cuisine méditerranéenne faite maison, avec les produits du marché.')}</p>
+
+		{[
+			{ part: 'La cuisine', sections: carte },
+			{ part: 'Les boissons', sections: boissons },
+		].map(({ part, sections }) => (
+			<>
+				{sections.map((s) => (
+					<section class="sec" id={s.id}>
+						<h2 class="sec__title">{s.title}</h2>
+						{s.note && <p class="sec__note">{nb(s.note)}</p>}
+						{(s.groups ?? [{ items: s.items! }]).map((g) => (
+							<>
+								{g.label && <p class="sec__group">{g.label}</p>}
+								{g.items.map((it) => (
+									<div class="it">
+										<div class="it__row">
+											<span class="it__name">{nb(it.name)}</span>
+											<span class="it__line"></span>
+											<span class="it__price">{euro(it.price)}</span>
+										</div>
+										{it.desc && <p class="it__desc">{nb(it.desc)}</p>}
+										{it.tags && (
+											<p class="it__tags">
+												{it.tags.map((t) => <span>{t}</span>)}
+											</p>
+										)}
+									</div>
+								))}
+							</>
+						))}
+					</section>
+				))}
+			</>
+		))}
+
+		<div class="menu__end">
+			<p class="menu__legal">{nb('Prix nets en euros, service compris. Liste des allergènes disponible sur demande.')}<br />{nb('L’abus d’alcool est dangereux pour la santé, à consommer avec modération.')}</p>
+			<div class="menu__btns">
+				<a class="btn btn--fill" href="/#reserver">Réserver</a>
+				<a class="btn btn--line" href={pdf} download>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+					Télécharger la carte (PDF)
+				</a>
+			</div>
+		</div>
+	</main>
+
+	<Footer />
+</BaseLayout>
+
+<style>
+	/* ——— Bannière : photo, titre en bas à gauche, bord du bas courbe ——— */
+	.banner {
+		position: relative;
+		height: clamp(20rem, 42vw, 30rem);
+		overflow: hidden;
+		background: var(--color-bleu-profond);
+	}
+	.banner__img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 40%;
+	}
+	.banner::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(rgb(7 59 85 / 0.55), rgb(7 59 85 / 0.25) 40%, rgb(7 59 85 / 0.45));
+	}
+	.banner__title {
+		position: absolute;
+		z-index: 1;
+		left: clamp(1.5rem, 13vw, 11rem);
+		bottom: 34%;
+		margin: 0;
+		font-family: var(--font-script);
+		font-size: clamp(3rem, 7vw, 5.5rem);
+		font-weight: 400;
+		line-height: 1;
+		color: var(--color-ivoire);
+	}
+	.banner__curve {
+		position: absolute;
+		z-index: 1;
+		left: 0;
+		bottom: -1px;
+		width: 100%;
+		height: clamp(2rem, 6vw, 4.5rem);
+		fill: var(--color-ivoire);
+	}
+	.banner :global(.site-header) {
+		z-index: 2;
+	}
+
+	/* ——— Pastilles des rubriques ——— */
+	.pills {
+		display: grid;
+		gap: 0.6rem;
+		padding: 0.75rem 1.25rem 1.5rem;
+		border-bottom: 1px solid rgb(7 59 85 / 0.12);
+	}
+	.pills__row {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.5rem;
+	}
+	.pills a {
+		padding: 0.45rem 1rem;
+		border: 1px solid rgb(7 59 85 / 0.25);
+		border-radius: 999px;
+		font-size: 0.75rem;
+		color: var(--color-bleu-profond);
+		text-decoration: none;
+		transition:
+			background-color 0.3s ease,
+			color 0.3s ease;
+	}
+	.pills a:hover {
+		background: var(--color-bleu-profond);
+		color: var(--color-ivoire);
+	}
+
+	/* ——— Carte ——— */
+	.menu {
+		max-width: 46rem;
+		margin: 0 auto;
+		/* + la hauteur de l’arche du pied de page qui remonte dans la page */
+		padding: clamp(2.5rem, 5vw, 3.5rem) clamp(1.25rem, 5vw, 2rem) calc(clamp(4rem, 8vw, 6rem) + clamp(6rem, 9vw, 7.5rem));
+	}
+	.menu__intro {
+		margin: 0 0 1rem;
+		font-size: 0.95rem;
+		text-align: center;
+		color: var(--color-encre);
+		opacity: 0.8;
+	}
+
+	.sec {
+		padding-top: clamp(2.5rem, 6vw, 3.75rem);
+		scroll-margin-top: 1rem;
+	}
+	.sec__title {
+		margin: 0;
+		font-family: var(--font-script);
+		font-size: clamp(2.1rem, 5vw, 2.6rem);
+		font-weight: 400;
+		line-height: 1.2;
+		text-align: center;
+		color: #b08d57; /* sable doré, comme sur la carte PDF */
+		margin-bottom: 1.5rem;
+	}
+	.sec__note {
+		margin: -0.75rem 0 1.5rem;
+		font-size: 0.85rem;
+		font-style: italic;
+		text-align: center;
+		opacity: 0.7;
+	}
+	.sec__group {
+		margin: 1.75rem 0 1rem;
+		font-family: var(--font-script);
+		font-size: 1.5rem;
+		line-height: 1;
+		color: var(--color-bleu-cotier);
+	}
+
+	.it {
+		margin-bottom: 1.5rem;
+	}
+	.it__row {
+		display: flex;
+		align-items: baseline;
+		gap: 0.9rem;
+	}
+	.it__name {
+		font-size: 1.05rem;
+		font-weight: 500;
+		color: var(--color-bleu-profond);
+	}
+	.it__line {
+		flex: 1;
+		min-width: 1.5rem;
+		border-bottom: 1px solid rgb(7 59 85 / 0.15);
+		translate: 0 -0.3em;
+	}
+	.it__price {
+		font-size: 0.95rem;
+		font-weight: 500;
+		white-space: nowrap;
+		color: var(--color-bleu-profond);
+	}
+	.it__desc {
+		max-width: 34rem;
+		margin: 0.3rem 0 0;
+		font-size: 0.85rem;
+		line-height: 1.6;
+		opacity: 0.75;
+	}
+	.it__tags {
+		display: flex;
+		gap: 0.35rem;
+		margin: 0.5rem 0 0;
+	}
+	.it__tags span {
+		padding: 0.15rem 0.55rem;
+		border-radius: 999px;
+		background: rgb(93 145 165 / 0.15);
+		font-size: 0.65rem;
+		color: var(--color-bleu-profond);
+	}
+
+	/* ——— Bas de carte : mentions, boutons ——— */
+	.menu__end {
+		margin-top: clamp(3rem, 6vw, 4rem);
+		padding-top: 2rem;
+		border-top: 1px solid rgb(7 59 85 / 0.12);
+		text-align: center;
+	}
+	.menu__legal {
+		margin: 0;
+		font-size: 0.75rem;
+		line-height: 1.7;
+		opacity: 0.65;
+	}
+	.menu__btns {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.75rem;
+		margin-top: 1.75rem;
+	}
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.85rem 1.75rem;
+		border: 1px solid var(--color-bleu-profond);
+		border-radius: 999px;
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		text-decoration: none;
+		transition:
+			background-color 0.3s ease,
+			color 0.3s ease;
+	}
+	.btn svg {
+		width: 1rem;
+		height: 1rem;
+	}
+	.btn--fill {
+		background: var(--color-bleu-profond);
+		color: var(--color-ivoire);
+	}
+	.btn--fill:hover {
+		background: transparent;
+		color: var(--color-bleu-profond);
+	}
+	.btn--line {
+		color: var(--color-bleu-profond);
+	}
+	.btn--line:hover {
+		background: var(--color-bleu-profond);
+		color: var(--color-ivoire);
+	}
+
+	@media (max-width: 560px) {
+		.it__row {
+			flex-wrap: wrap;
+			gap: 0.25rem 0.75rem;
+		}
+	}
+</style>
