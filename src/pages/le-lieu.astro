@@ -1,0 +1,403 @@
+---
+// Page « Le lieu », sans photos du lieu (en attente des photos du client).
+// Bannière comme la page La carte ; dessins de la carte à la place des photos ;
+// sections et boutons repris de la page d'accueil.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+const moments = [
+	{
+		illus: 'citrons',
+		script: 'Le midi',
+		title: 'Déjeuner',
+		text: 'Une table au soleil, un plat de la grille ou un poisson du jour, et le temps de le savourer.',
+		when: 'Samedi et dimanche · 12h – 16h',
+	},
+	{
+		illus: 'spritz',
+		script: 'En fin de journée',
+		title: 'L’apéritif',
+		text: 'Un spritz, un verre de vin du Languedoc et quelques mezzés à partager quand la chaleur retombe.',
+		when: 'Du mardi au samedi · dès 17h',
+	},
+	{
+		illus: 'olivier',
+		script: 'Le soir',
+		title: 'Dîner',
+		text: 'Une grande tablée entre amis ou un dîner à deux, qui s’étire tard dans la nuit.',
+		when: 'Du mardi au samedi · jusqu’à 1h',
+	},
+];
+
+const addr = `${site.address.street}, ${site.address.postalCode} ${site.address.city}`;
+const mapSrc = `https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1s${encodeURIComponent(addr)}`;
+const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}`;
+
+// Typographie française : pas de mot court en fin de ligne
+const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le|la|les|un|une|sur|par|pour|avec|sans|ni|y|l’)\s/gi, '$1$2\u00a0').replace(/\s·/g, '\u00a0·');
+---
+
+<BaseLayout title="Le lieu" description="La Terrasse de Lattes : restaurant, brasserie et bar avec terrasse sur le port. Horaires, adresse et infos pratiques.">
+	<header class="banner">
+		<Header />
+		<img class="banner__img" src="/images/lieu-banniere.jpg" alt="" />
+		<h1 class="banner__title">Le lieu</h1>
+		<svg class="banner__curve" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q60 7 100 0 V10 Z" /></svg>
+	</header>
+
+	<main>
+		<!-- 1. Présentation -->
+		<section class="section intro">
+			<div class="intro__text">
+				<p class="script">Bienvenue</p>
+				<h2 class="title">Au bord<br />de l’eau</h2>
+				<p>{nb('Un restaurant, une brasserie et un bar réunis sous le même toit, avec une terrasse ouverte sur le port.')}</p>
+				<p>{nb('On y vient pour un déjeuner au soleil, un verre en fin de journée ou un dîner qui dure. La cuisine est méditerranéenne, faite maison avec les produits du marché.')}</p>
+			</div>
+			<img class="intro__illus" src="/images/illus/voilier.webp" alt="" />
+		</section>
+
+		<!-- 2. Les moments -->
+		<section class="moments">
+			<div class="section moments__inner">
+				<div class="section__head">
+					<p class="script">À toute heure</p>
+					<h2 class="title">Les moments</h2>
+				</div>
+				<div class="moments__grid">
+					{moments.map((m) => (
+						<article class="moment">
+							<img class="moment__illus" src={`/images/illus/${m.illus}.webp`} alt="" />
+							<p class="script moment__script">{m.script}</p>
+							<h3 class="moment__title">{m.title}</h3>
+							<p class="moment__text">{nb(m.text)}</p>
+							<p class="moment__when">{nb(m.when)}</p>
+						</article>
+					))}
+				</div>
+				<p class="moments__cta"><a class="btn btn--dark" href="/la-carte">Voir la carte</a></p>
+			</div>
+		</section>
+
+		<!-- 3. Groupes -->
+		<section class="band">
+			<p class="script">Entre amis</p>
+			<h2 class="title">Groupes<br />et événements</h2>
+			<p>{nb('Anniversaire, repas d’équipe ou grande tablée : parlez-nous de votre projet, nous préparons le reste.')}</p>
+			<a class="btn btn--light" href="/contact">Nous contacter</a>
+		</section>
+
+		<!-- 4. Infos pratiques -->
+		<section class="section infos">
+			<div class="infos__text">
+				<p class="script">Nous trouver</p>
+				<h2 class="title">Infos<br />pratiques</h2>
+
+				<div class="infos__block">
+					<h3>Adresse</h3>
+					<p>{site.address.street}<br />{site.address.postalCode} {site.address.city}</p>
+					<a class="link" href={mapLink} target="_blank" rel="noopener">Itinéraire</a>
+				</div>
+
+				<div class="infos__block">
+					<h3>Horaires</h3>
+					<dl class="hours">
+						{site.hours.map((h) => (
+							<>
+								<dt>{h.days}</dt>
+								<dd>{h.slots.length ? h.slots.map((s) => <span>{s}</span>) : <span>Fermé</span>}</dd>
+							</>
+						))}
+					</dl>
+				</div>
+
+				<div class="infos__block">
+					<h3>Réservation</h3>
+					<p><a class="infos__phone" href={site.phoneHref}>{site.phone}</a></p>
+				</div>
+
+				<div class="infos__block">
+					<h3>Paiement</h3>
+					<p>{site.payments.join(' · ')}</p>
+				</div>
+
+				<a class="btn btn--dark" href="/#reserver">Réserver une table</a>
+			</div>
+
+			<div class="infos__map">
+				<iframe src={mapSrc} title={`Plan d’accès — ${addr}`} referrerpolicy="no-referrer-when-downgrade"></iframe>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</BaseLayout>
+
+<style>
+	/* ——— Bannière (comme la page La carte) ——— */
+	.banner {
+		position: relative;
+		height: clamp(20rem, 42vw, 30rem);
+		overflow: hidden;
+		background: var(--color-bleu-profond);
+	}
+	.banner__img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.banner::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(rgb(7 59 85 / 0.55), rgb(7 59 85 / 0.25) 40%, rgb(7 59 85 / 0.45));
+	}
+	.banner__title {
+		position: absolute;
+		z-index: 1;
+		left: clamp(1.5rem, 13vw, 11rem);
+		bottom: 34%;
+		margin: 0;
+		font-family: var(--font-script);
+		font-size: clamp(3rem, 7vw, 5.5rem);
+		font-weight: 400;
+		line-height: 1;
+		color: var(--color-ivoire);
+	}
+	.banner__curve {
+		position: absolute;
+		z-index: 1;
+		left: 0;
+		bottom: -1px;
+		width: 100%;
+		height: clamp(2rem, 6vw, 4.5rem);
+		fill: var(--color-ivoire);
+	}
+	.banner :global(.site-header) {
+		z-index: 2;
+	}
+
+	/* ——— Commun (repris de la page d'accueil) ——— */
+	.section {
+		max-width: 75rem;
+		margin: 0 auto;
+		padding: clamp(4rem, 10vw, 8rem) clamp(1.25rem, 5vw, 3rem);
+	}
+	.section__head {
+		text-align: center;
+		margin-bottom: clamp(2.5rem, 6vw, 4rem);
+	}
+	.script {
+		margin: 0;
+		font-family: var(--font-script);
+		font-size: clamp(1.75rem, 4vw, 2.5rem);
+		line-height: 1.2;
+		color: var(--color-bleu-cotier);
+	}
+	.title {
+		margin: 0.25rem 0 0;
+		font-size: clamp(1.75rem, 4vw, 2.75rem);
+		font-weight: 300;
+		line-height: 1.15;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-bleu-profond);
+	}
+	p {
+		line-height: 1.8;
+	}
+	.btn {
+		display: inline-block;
+		margin-top: 1.5rem;
+		padding: 1rem 2.25rem;
+		border: 1px solid currentColor;
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: 0.15em;
+		text-transform: uppercase;
+		text-decoration: none;
+		transition:
+			background-color 0.4s ease,
+			color 0.4s ease;
+	}
+	.btn--dark {
+		color: var(--color-bleu-profond);
+	}
+	.btn--dark:hover {
+		background: var(--color-bleu-profond);
+		color: var(--color-ivoire);
+	}
+	.btn--light {
+		color: var(--color-ivoire);
+	}
+	.btn--light:hover {
+		background: var(--color-ivoire);
+		color: var(--color-bleu-profond);
+	}
+	.link {
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--color-bleu-profond);
+		text-underline-offset: 6px;
+	}
+
+	/* ——— 1. Présentation ——— */
+	.intro {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		align-items: center;
+		gap: clamp(2rem, 6vw, 6rem);
+	}
+	.intro__text p:not(.script) {
+		max-width: 30rem;
+	}
+	.intro__illus {
+		width: min(100%, 26rem);
+		justify-self: center;
+		opacity: 0.12;
+	}
+
+	/* ——— 2. Les moments ——— */
+	.moments {
+		border-top: 1px solid rgb(7 59 85 / 0.12);
+	}
+	.moments__grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: clamp(2.5rem, 5vw, 4rem);
+		text-align: center;
+	}
+	.moment__illus {
+		height: 9rem;
+		width: auto;
+		margin: 0 auto 1.5rem;
+		opacity: 0.45;
+	}
+	.moment__script {
+		font-size: 1.6rem;
+	}
+	.moment__title {
+		margin: 0.25rem 0 0;
+		font-size: 1.1rem;
+		font-weight: 500;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--color-bleu-profond);
+	}
+	.moment__text {
+		max-width: 20rem;
+		margin: 0.9rem auto 0;
+		font-size: 0.95rem;
+	}
+	.moment__when {
+		margin: 0.75rem 0 0;
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--color-bleu-cotier);
+	}
+	.moments__cta {
+		margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+		text-align: center;
+	}
+
+	/* ——— 3. Groupes (bandeau de la page d'accueil) ——— */
+	.band {
+		padding: clamp(4rem, 10vw, 7rem) 1.5rem;
+		background: var(--color-bleu-profond);
+		color: var(--color-ivoire);
+		text-align: center;
+	}
+	.band .script {
+		color: var(--color-sable);
+	}
+	.band .title {
+		color: var(--color-ivoire);
+	}
+	.band p:not(.script) {
+		max-width: 32rem;
+		margin: 1.25rem auto 0;
+	}
+
+	/* ——— 4. Infos pratiques ——— */
+	.infos {
+		display: grid;
+		grid-template-columns: 1fr 1.2fr;
+		gap: clamp(2.5rem, 6vw, 6rem);
+		/* + la hauteur de l'arche du pied de page qui remonte dans la page */
+		padding-bottom: calc(clamp(4rem, 10vw, 8rem) + clamp(6rem, 9vw, 7.5rem));
+	}
+	.infos__block {
+		margin-top: 2rem;
+	}
+	.infos__block h3 {
+		margin: 0 0 0.5rem;
+		font-size: 0.7rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--color-bleu-profond);
+	}
+	.infos__block p {
+		margin: 0;
+	}
+	.infos__block .link {
+		display: inline-block;
+		margin-top: 0.5rem;
+	}
+	.infos__phone {
+		font-size: 1.35rem;
+		font-weight: 300;
+		letter-spacing: 0.08em;
+		color: var(--color-bleu-profond);
+		text-decoration: none;
+	}
+	.hours {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 0.4rem 2rem;
+		margin: 0;
+	}
+	.hours dt {
+		font-weight: 500;
+	}
+	.hours dd {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 1rem;
+		margin: 0;
+	}
+	.infos__map {
+		min-height: 28rem;
+		background: rgb(93 145 165 / 0.15);
+	}
+	.infos__map iframe {
+		display: block;
+		width: 100%;
+		height: 100%;
+		min-height: 28rem;
+		border: 0;
+		filter: grayscale(0.6) sepia(0.15);
+	}
+
+	/* ——— Tablette / mobile ——— */
+	@media (max-width: 900px) {
+		.intro,
+		.infos {
+			grid-template-columns: 1fr;
+		}
+		.intro__illus {
+			display: none;
+		}
+		.moments__grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
