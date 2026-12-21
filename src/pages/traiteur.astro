@@ -1,0 +1,382 @@
+---
+// Page « Traiteur ». Même structure que la page Le lieu.
+// Pas de section « comment ça marche » : les modalités (retrait, livraison, délais)
+// se règlent au téléphone. Exemples de préparations donnés à titre indicatif.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+const offres = [
+	{
+		illus: 'citrons',
+		script: 'À partager',
+		title: 'Mezzés et plateaux',
+		items: ['Houmous, caviar d’aubergine, taboulé', 'Falafels et keftas', 'Plateaux de grillades'],
+	},
+	{
+		illus: 'grenade',
+		script: 'Au menu',
+		title: 'Plats',
+		items: ['Brochettes d’agneau', 'Poissons grillés', 'Légumes rôtis et boulgour'],
+	},
+	{
+		illus: 'figues',
+		script: 'Pour finir',
+		title: 'Desserts',
+		items: ['Tartes au citron', 'Panna cottas', 'Figues rôties au miel'],
+	},
+];
+
+// Typographie française : pas de mot court en fin de ligne
+const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le|la|les|un|une|sur|par|pour|avec|sans|ni|y)\s/gi, '$1$2\u00a0').replace(/\s([:;?!])/g, '\u00a0$1');
+---
+
+<BaseLayout title="Traiteur" description="La Terrasse de Lattes traiteur : mezzés, plateaux, plats et desserts méditerranéens faits maison pour vos repas de famille, déjeuners d’équipe et événements.">
+	<header class="banner">
+		<Header />
+		<img class="banner__img" src="/images/traiteur-banniere.jpg" alt="" />
+		<h1 class="banner__title">Traiteur</h1>
+		<svg class="banner__curve" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q60 7 100 0 V10 Z" /></svg>
+	</header>
+
+	<main>
+		<!-- 1. Présentation -->
+		<section class="section intro">
+			<div class="intro__text">
+				<p class="script">Fait maison</p>
+				<h2 class="title">Pour toutes<br />vos tablées</h2>
+				<p>{nb('Repas de famille, déjeuner d’équipe, fête entre amis ou événement associatif : nous préparons pour vous la cuisine de la Terrasse, du plateau à partager au repas complet.')}</p>
+				<p>{nb('Une cuisine méditerranéenne faite maison, avec les produits du marché, pour quelques personnes ou pour une grande tablée.')}</p>
+			</div>
+			<img class="intro__illus" src="/images/illus/olivier.webp" alt="" />
+		</section>
+
+		<!-- 2. Ce que nous préparons -->
+		<section class="offres">
+			<div class="section">
+				<div class="section__head">
+					<p class="script">Selon vos envies</p>
+					<h2 class="title">Ce que nous préparons</h2>
+				</div>
+				<div class="offres__grid">
+					{offres.map((o) => (
+						<article class="offre">
+							<img class="offre__illus" src={`/images/illus/${o.illus}.webp`} alt="" />
+							<p class="script offre__script">{o.script}</p>
+							<h3 class="offre__title">{o.title}</h3>
+							<ul class="offre__list">
+								{o.items.map((i) => <li>{nb(i)}</li>)}
+							</ul>
+						</article>
+					))}
+				</div>
+				<p class="offres__note">{nb('Et tout ce qui vous fait envie à la carte : dites-nous ce que vous imaginez.')}</p>
+			</div>
+		</section>
+
+		<!-- 3. Demande -->
+		<section class="section order" id="commande">
+			<div class="order__text">
+				<p class="script">Commander</p>
+				<h2 class="title">Votre<br />demande</h2>
+				<p>{nb('Dites-nous la date, le nombre de personnes et ce qui vous ferait plaisir. Nous vous rappelons pour préparer votre commande ensemble.')}</p>
+				<p class="order__call">
+					Vous préférez appeler&nbsp;?<br />
+					<a href={site.phoneHref}>{site.phone}</a>
+				</p>
+			</div>
+
+			<form class="order__form" onsubmit="event.preventDefault()">
+				<!-- TODO : brancher l'envoi de la demande (e-mail au restaurant) -->
+				<label class="field">
+					<span>Nom</span>
+					<input type="text" name="nom" autocomplete="name" required />
+				</label>
+				<label class="field">
+					<span>Téléphone</span>
+					<input type="tel" name="telephone" autocomplete="tel" required />
+				</label>
+				<label class="field field--wide">
+					<span>E-mail</span>
+					<input type="email" name="email" autocomplete="email" required />
+				</label>
+				<label class="field">
+					<span>Date</span>
+					<input type="date" name="date" required />
+				</label>
+				<label class="field">
+					<span>Personnes</span>
+					<input type="number" name="personnes" min="1" inputmode="numeric" required />
+				</label>
+				<label class="field field--wide">
+					<span>Votre demande</span>
+					<textarea name="demande" rows="4" required></textarea>
+				</label>
+				<button class="btn btn--dark order__submit" type="submit">Envoyer la demande</button>
+				<p class="order__note">Nous vous rappelons pour confirmer votre commande.</p>
+			</form>
+		</section>
+	</main>
+
+	<Footer />
+</BaseLayout>
+
+<style>
+	/* ——— Bannière (comme les pages La carte et Le lieu) ——— */
+	.banner {
+		position: relative;
+		height: clamp(20rem, 42vw, 30rem);
+		overflow: hidden;
+		background: var(--color-bleu-profond);
+	}
+	.banner__img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.banner::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(rgb(7 59 85 / 0.55), rgb(7 59 85 / 0.25) 40%, rgb(7 59 85 / 0.45));
+	}
+	.banner__title {
+		position: absolute;
+		z-index: 1;
+		left: clamp(1.5rem, 13vw, 11rem);
+		bottom: 34%;
+		margin: 0;
+		font-family: var(--font-script);
+		font-size: clamp(3rem, 7vw, 5.5rem);
+		font-weight: 400;
+		line-height: 1;
+		color: var(--color-ivoire);
+	}
+	.banner__curve {
+		position: absolute;
+		z-index: 1;
+		left: 0;
+		bottom: -1px;
+		width: 100%;
+		height: clamp(2rem, 6vw, 4.5rem);
+		fill: var(--color-ivoire);
+	}
+	.banner :global(.site-header) {
+		z-index: 2;
+	}
+
+	/* ——— Commun (repris de la page d'accueil) ——— */
+	.section {
+		max-width: 75rem;
+		margin: 0 auto;
+		padding: clamp(4rem, 10vw, 8rem) clamp(1.25rem, 5vw, 3rem);
+	}
+	.section__head {
+		text-align: center;
+		margin-bottom: clamp(2.5rem, 6vw, 4rem);
+	}
+	.script {
+		margin: 0;
+		font-family: var(--font-script);
+		font-size: clamp(1.75rem, 4vw, 2.5rem);
+		line-height: 1.2;
+		color: var(--color-bleu-cotier);
+	}
+	.title {
+		margin: 0.25rem 0 0;
+		font-size: clamp(1.75rem, 4vw, 2.75rem);
+		font-weight: 300;
+		line-height: 1.15;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-bleu-profond);
+	}
+	p {
+		line-height: 1.8;
+	}
+	.btn {
+		display: inline-block;
+		margin-top: 1.5rem;
+		padding: 1rem 2.25rem;
+		border: 1px solid currentColor;
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: 0.15em;
+		text-transform: uppercase;
+		text-decoration: none;
+		transition:
+			background-color 0.4s ease,
+			color 0.4s ease;
+	}
+	.btn--dark {
+		color: var(--color-bleu-profond);
+	}
+	.btn--dark:hover {
+		background: var(--color-bleu-profond);
+		color: var(--color-ivoire);
+	}
+
+	/* ——— 1. Présentation ——— */
+	.intro {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		align-items: center;
+		gap: clamp(2rem, 6vw, 6rem);
+	}
+	.intro__text p:not(.script) {
+		max-width: 30rem;
+	}
+	.intro__illus {
+		width: min(100%, 22rem);
+		justify-self: center;
+		opacity: 0.12;
+	}
+
+	/* ——— 2. Ce que nous préparons ——— */
+	.offres {
+		border-top: 1px solid rgb(7 59 85 / 0.12);
+	}
+	.offres__grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: clamp(2.5rem, 5vw, 4rem);
+		text-align: center;
+	}
+	.offre__illus {
+		height: 9rem;
+		width: auto;
+		margin: 0 auto 1.5rem;
+		opacity: 0.45;
+	}
+	.offre__script {
+		font-size: 1.6rem;
+	}
+	.offre__title {
+		margin: 0.25rem 0 0;
+		font-size: 1.1rem;
+		font-weight: 500;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--color-bleu-profond);
+	}
+	.offre__list {
+		margin: 1rem 0 0;
+		padding: 0;
+		list-style: none;
+		font-size: 0.95rem;
+		line-height: 2;
+	}
+	.offres__note {
+		margin: clamp(2.5rem, 5vw, 3.5rem) auto 0;
+		max-width: 32rem;
+		font-size: 0.95rem;
+		font-style: italic;
+		text-align: center;
+		opacity: 0.8;
+	}
+
+	/* ——— 3. Demande (formulaire de réservation de la page d'accueil) ——— */
+	.order {
+		display: grid;
+		grid-template-columns: 1fr 1.1fr;
+		align-items: center;
+		gap: clamp(2.5rem, 7vw, 7rem);
+		border-top: 1px solid rgb(7 59 85 / 0.12);
+		/* + la hauteur de l'arche du pied de page qui remonte dans la page */
+		padding-bottom: calc(clamp(4rem, 10vw, 8rem) + clamp(6rem, 9vw, 7.5rem));
+	}
+	.order__text p:not(.script) {
+		max-width: 28rem;
+	}
+	.order__call {
+		margin-top: 2rem;
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--color-bleu-profond);
+	}
+	.order__call a {
+		display: inline-block;
+		margin-top: 0.35rem;
+		font-size: 1.35rem;
+		font-weight: 300;
+		letter-spacing: 0.08em;
+		color: inherit;
+		text-decoration: none;
+	}
+	.order__form {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1.75rem 2rem;
+	}
+	.field {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		border-bottom: 1px solid var(--color-bleu-profond);
+	}
+	.field--wide {
+		grid-column: 1 / -1;
+	}
+	.field span {
+		font-size: 0.7rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--color-bleu-profond);
+	}
+	.field input,
+	.field textarea {
+		padding: 0.5rem 0 0.7rem;
+		border: 0;
+		background: transparent;
+		font: inherit;
+		font-size: 1rem;
+		color: var(--color-encre);
+		resize: vertical;
+	}
+	.field input:focus,
+	.field textarea:focus {
+		outline: none;
+	}
+	.field:focus-within {
+		border-bottom-width: 2px;
+	}
+	.order__submit {
+		grid-column: 1 / -1;
+		justify-self: start;
+		margin-top: 0.5rem;
+		background: none;
+		font-family: inherit;
+		cursor: pointer;
+	}
+	.order__note {
+		grid-column: 1 / -1;
+		margin: -0.75rem 0 0;
+		font-size: 0.8rem;
+		opacity: 0.7;
+	}
+
+	/* ——— Tablette / mobile ——— */
+	@media (max-width: 900px) {
+		.intro,
+		.order {
+			grid-template-columns: 1fr;
+		}
+		.intro__illus {
+			display: none;
+		}
+		.offres__grid {
+			grid-template-columns: 1fr;
+		}
+	}
+	@media (max-width: 560px) {
+		.order__form {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
