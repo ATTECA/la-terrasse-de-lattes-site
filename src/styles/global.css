@@ -8,7 +8,8 @@
 	/* Charte finale */
 	--color-bleu-profond: #073b55; /* principale : logo, titres, infos importantes */
 	--color-bleu-cotier: #5d91a5; /* secondaire : fonds secondaires, accents */
-	--color-ivoire: #f6f2e9; /* fond principal */
+	--color-blanc: #fdfcfb; /* fond principal (teinte la plus claire de l'Ivoire) */
+	--color-ivoire: #f6f2e9; /* accent */
 
 	/* Complémentaires — Direction artistique (PDF), à utiliser avec parcimonie */
 	--color-sable: #d8c5a5; /* accent */
@@ -30,7 +31,7 @@ body {
 	margin: 0;
 	font-family: var(--font-sans);
 	color: var(--color-encre);
-	background-color: var(--color-ivoire);
+	background-color: var(--color-blanc);
 	-webkit-font-smoothing: antialiased;
 }
 

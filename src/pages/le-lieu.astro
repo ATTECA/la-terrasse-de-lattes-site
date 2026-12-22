@@ -1,6 +1,6 @@
 ---
-// Page « Le lieu », sans photos du lieu (en attente des photos du client).
-// Bannière comme la page La carte ; dessins de la carte à la place des photos ;
+// Page « Le lieu ». Photos provisoires en attendant celles du client.
+// Bannière comme la page La carte ; section Terrasse d'après Le Stella, photos décalées d'après Passionné ;
 // sections et boutons repris de la page d'accueil.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
@@ -9,21 +9,21 @@ import { site } from '../data/site';
 
 const moments = [
 	{
-		illus: 'citrons',
+		photo: 'moment-dejeuner',
 		script: 'Le midi',
 		title: 'Déjeuner',
 		text: 'Une table au soleil, un plat de la grille ou un poisson du jour, et le temps de le savourer.',
 		when: 'Samedi et dimanche · 12h – 16h',
 	},
 	{
-		illus: 'spritz',
+		photo: 'moment-aperitif',
 		script: 'En fin de journée',
 		title: 'L’apéritif',
 		text: 'Un spritz, un verre de vin du Languedoc et quelques tapas à partager quand la chaleur retombe.',
 		when: 'Du mardi au samedi · dès 17h',
 	},
 	{
-		illus: 'olivier',
+		photo: 'moment-diner',
 		script: 'Le soir',
 		title: 'Dîner',
 		text: 'Une grande tablée entre amis ou un dîner à deux, qui s’étire tard dans la nuit.',
@@ -56,7 +56,28 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 				<p>{nb('Un restaurant, une brasserie et un bar réunis sous le même toit, avec une terrasse ouverte sur le port.')}</p>
 				<p>{nb('On y vient pour un déjeuner au soleil, un verre en fin de journée ou un dîner qui dure. La cuisine est méditerranéenne, faite maison avec les produits du marché.')}</p>
 			</div>
-			<img class="intro__illus" src="/images/illus/voilier.webp" alt="" />
+			<div class="intro__media">
+				<figure class="photo intro__big"><img src="/images/lieu-intro-1.jpg" alt="" /></figure>
+				<figure class="photo intro__small"><img src="/images/lieu-intro-2.jpg" alt="" /></figure>
+			</div>
+		</section>
+
+		<!-- 1 bis. La terrasse (d'après la page « Nos espaces » du Stella) -->
+		<section class="terrasse">
+			<div class="terrasse__photos">
+				<figure class="photo"><img src="/images/terrasse-1.jpg" alt="" loading="lazy" /></figure>
+				<figure class="photo terrasse__main"><img src="/images/terrasse-2.jpg" alt="" loading="lazy" /></figure>
+				<figure class="photo"><img src="/images/terrasse-3.jpg" alt="" loading="lazy" /></figure>
+			</div>
+			<h2 class="terrasse__title">La terrasse</h2>
+			<p class="terrasse__text">{nb('Sur le port, notre terrasse vous accueille du déjeuner au dernier verre. Une table au soleil le week-end, un spritz quand la chaleur retombe, un dîner qui s’étire tard dans la nuit : c’est ici que tout se passe.')}</p>
+			<ul class="terrasse__facts">
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>Extérieur</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" /></svg>Au bord de l’eau</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l-1 6a5 5 0 0 1-10 0L6 3ZM12 14v7M8 21h8" /></svg>Déjeuner, apéritif, dîner</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3" /><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 14a6 6 0 0 1 3 6" /></svg>Groupes bienvenus</li>
+			</ul>
+			<a class="btn btn--dark" href="/contact">Nous contacter</a>
 		</section>
 
 		<!-- 2. Les moments -->
@@ -69,7 +90,7 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 				<div class="moments__grid">
 					{moments.map((m) => (
 						<article class="moment">
-							<img class="moment__illus" src={`/images/illus/${m.illus}.webp`} alt="" />
+							<figure class="photo moment__photo"><img src={`/images/${m.photo}.jpg`} alt="" loading="lazy" /></figure>
 							<p class="script moment__script">{m.script}</p>
 							<h3 class="moment__title">{m.title}</h3>
 							<p class="moment__text">{nb(m.text)}</p>
@@ -135,6 +156,111 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 	<Footer />
 </BaseLayout>
 
+<script>
+	// Animations au défilement, reprises de la page d'accueil
+	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	if (!reduce) {
+		document.documentElement.classList.add('anim-on');
+		const up = (els: Iterable<Element>) =>
+			[...els].forEach((el, i) => {
+				(el as HTMLElement).dataset.anim = 'up';
+				(el as HTMLElement).style.setProperty('--i', String(i));
+			});
+		['.intro__text', '.section__head', '.band', '.infos__text', '.footer__hours'].forEach((sel) =>
+			document.querySelectorAll(sel).forEach((g) => up(g.children)),
+		);
+		up(document.querySelectorAll('.terrasse > :not(.terrasse__photos)'));
+		document.querySelectorAll('.moment').forEach((m) => up(m.querySelectorAll(':scope > :not(figure)')));
+		document.querySelectorAll<HTMLElement>('main .photo').forEach((el) => {
+			el.dataset.anim = 'photo';
+			el.style.setProperty('--i', String([...el.parentElement!.children].indexOf(el)));
+		});
+		document.querySelectorAll<HTMLElement>('.moment__photo').forEach((el, i) => el.style.setProperty('--i', String(i)));
+		['.footer__crest svg', '.footer__address', '.footer__contact', '.footer__social', '.footer__bottom'].forEach((sel, i) =>
+			document.querySelectorAll<HTMLElement>(sel).forEach((el) => {
+				el.dataset.anim = 'up';
+				el.style.setProperty('--i', String(i));
+			}),
+		);
+
+		// Les éléments masqués par clip-path ne sont pas détectés : on observe leur parent
+		const triggers = new Map<Element, Element[]>();
+		document.querySelectorAll<HTMLElement>('[data-anim]').forEach((el) => {
+			const t = el.dataset.anim === 'photo' ? el.parentElement! : el;
+			triggers.set(t, [...(triggers.get(t) || []), el]);
+		});
+		const io = new IntersectionObserver(
+			(entries) =>
+				entries.forEach((e) => {
+					if (e.isIntersecting) {
+						triggers.get(e.target)!.forEach((el) => el.classList.add('is-in'));
+						io.unobserve(e.target);
+					}
+				}),
+			{ rootMargin: '0px 0px -8% 0px', threshold: 0.1 },
+		);
+		triggers.forEach((_, t) => io.observe(t));
+		addEventListener('scroll', () => {
+			if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4)
+				document.querySelectorAll('[data-anim]').forEach((el) => el.classList.add('is-in'));
+		}, { passive: true });
+
+		// Parallaxe des photos
+		const imgs = [...document.querySelectorAll<HTMLElement>('main .photo img')];
+		let ticking = false;
+		const update = () => {
+			const vh = innerHeight;
+			imgs.forEach((img) => {
+				const r = img.parentElement!.getBoundingClientRect();
+				if (r.bottom < 0 || r.top > vh) return;
+				const p = Math.max(-0.8, Math.min(0.8, (r.top + r.height / 2 - vh / 2) / vh));
+				img.style.setProperty('--py', `${(p * -6).toFixed(2)}%`);
+			});
+			ticking = false;
+		};
+		addEventListener('scroll', () => {
+			if (!ticking) {
+				ticking = true;
+				requestAnimationFrame(update);
+			}
+		}, { passive: true });
+		update();
+	}
+</script>
+
+<style is:global>
+	.anim-on [data-anim] {
+		transition-property: opacity, transform, clip-path, scale;
+		transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+		transition-delay: calc(var(--i, 0) * 110ms);
+	}
+	.anim-on [data-anim='up'] {
+		opacity: 0;
+		transform: translateY(28px);
+		transition-duration: 1s;
+	}
+	.anim-on [data-anim='up'].is-in {
+		opacity: 1;
+		transform: none;
+	}
+	/* Photos : se dévoilent de bas en haut, avec un léger zoom arrière */
+	.anim-on [data-anim='photo'] {
+		clip-path: inset(100% 0 0 0);
+		transition-duration: 1.4s;
+	}
+	.anim-on [data-anim='photo'] img {
+		scale: 1.25;
+		transition: scale 2s cubic-bezier(0.22, 1, 0.36, 1);
+		transition-delay: inherit;
+	}
+	.anim-on [data-anim='photo'].is-in {
+		clip-path: inset(0);
+	}
+	.anim-on [data-anim='photo'].is-in img {
+		scale: 1;
+	}
+</style>
+
 <style>
 	/* ——— Bannière (comme la page La carte) ——— */
 	.banner {
@@ -175,7 +301,7 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 		bottom: -1px;
 		width: 100%;
 		height: clamp(2rem, 6vw, 4.5rem);
-		fill: var(--color-ivoire);
+		fill: var(--color-blanc);
 	}
 	.banner :global(.site-header) {
 		z-index: 2;
@@ -238,6 +364,25 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 		background: var(--color-ivoire);
 		color: var(--color-bleu-profond);
 	}
+	.photo {
+		position: relative;
+		margin: 0;
+		overflow: hidden;
+		background: var(--color-bleu-cotier);
+	}
+	.photo img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	/* Parallaxe : la photo dépasse un peu pour pouvoir glisser */
+	:global(.anim-on) .photo img {
+		position: absolute;
+		inset: -8% 0 auto;
+		height: 116%;
+		translate: 0 var(--py, 0%);
+	}
 	.link {
 		font-size: 0.75rem;
 		font-weight: 500;
@@ -257,10 +402,85 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 	.intro__text p:not(.script) {
 		max-width: 30rem;
 	}
-	.intro__illus {
-		width: min(100%, 26rem);
-		justify-self: center;
-		opacity: 0.12;
+	/* Deux photos qui se chevauchent (d'après Passionné) */
+	.intro__media {
+		position: relative;
+		padding-bottom: clamp(3rem, 7vw, 5rem);
+	}
+	.intro__big {
+		width: 78%;
+		margin-left: auto;
+		aspect-ratio: 4 / 5;
+	}
+	.intro__small {
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		width: 44%;
+		aspect-ratio: 1;
+		border: clamp(6px, 1vw, 10px) solid var(--color-blanc);
+	}
+
+	/* ——— 1 bis. La terrasse (Le Stella) ——— */
+	.terrasse {
+		border-top: 1px solid rgb(7 59 85 / 0.12);
+		max-width: 52rem;
+		margin: 0 auto;
+		padding: clamp(4rem, 10vw, 8rem) clamp(1.25rem, 5vw, 3rem);
+		text-align: center;
+	}
+	/* Photos décalées : celle du milieu plus grande, les autres plus bas */
+	.terrasse__photos {
+		display: grid;
+		grid-template-columns: 1fr 1.35fr 1fr;
+		align-items: end;
+		gap: clamp(0.75rem, 2vw, 1.25rem);
+	}
+	.terrasse__photos .photo {
+		aspect-ratio: 3 / 4;
+	}
+	.terrasse__photos .photo:first-child {
+		margin-bottom: clamp(2rem, 5vw, 4rem);
+	}
+	.terrasse__title {
+		margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+		font-size: clamp(1.5rem, 3vw, 2rem);
+		font-weight: 400;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-bleu-profond);
+	}
+	.terrasse__text {
+		max-width: 40rem;
+		margin: 1.25rem auto 0;
+	}
+	.terrasse__facts {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		margin: 1.75rem 0 0;
+		padding: 0;
+		list-style: none;
+		font-size: 0.9rem;
+		color: var(--color-bleu-profond);
+	}
+	.terrasse__facts li {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.25rem 1rem;
+	}
+	.terrasse__facts li + li {
+		border-left: 1px solid rgb(7 59 85 / 0.35);
+	}
+	.terrasse__facts svg {
+		width: 1.15rem;
+		height: 1.15rem;
+		fill: none;
+		stroke: var(--color-bleu-cotier);
+		stroke-width: 1.4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
 	}
 
 	/* ——— 2. Les moments ——— */
@@ -273,11 +493,14 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 		gap: clamp(2.5rem, 5vw, 4rem);
 		text-align: center;
 	}
-	.moment__illus {
-		height: 9rem;
-		width: auto;
-		margin: 0 auto 1.5rem;
-		opacity: 0.45;
+	/* Photos en arche (comme l'arche du pied de page), celle du milieu décalée */
+	.moment__photo {
+		margin-bottom: 1.75rem;
+		aspect-ratio: 4 / 5;
+		border-radius: 999px 999px 0 0;
+	}
+	.moment:nth-child(2) {
+		margin-top: clamp(2rem, 6vw, 5rem);
 	}
 	.moment__script {
 		font-size: 1.6rem;
@@ -389,12 +612,15 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 
 	/* ——— Tablette / mobile ——— */
 	@media (max-width: 900px) {
+		.terrasse__facts li + li {
+			border-left: 0;
+		}
 		.intro,
 		.infos {
 			grid-template-columns: 1fr;
 		}
-		.intro__illus {
-			display: none;
+		.moment:nth-child(2) {
+			margin-top: 0;
 		}
 		.moments__grid {
 			grid-template-columns: 1fr;
