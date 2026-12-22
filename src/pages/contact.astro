@@ -1,0 +1,232 @@
+---
+// Page « Contact » : bannière photo à bord courbe + formulaire de contact.
+// Même bannière et même style de formulaire que la page Traiteur.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const objets = ['Une question', 'Une réservation', 'Un groupe ou un événement', 'Une commande traiteur', 'Autre'];
+
+// Typographie française : pas de mot court en fin de ligne
+const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le|la|les|un|une|sur|par|pour|avec|sans|ni|y)\s/gi, '$1$2\u00a0').replace(/\s([:;?!])/g, '\u00a0$1');
+---
+
+<BaseLayout title="Contact" description="Contactez La Terrasse de Lattes : une question, une réservation, un groupe, un événement ou une commande traiteur.">
+	<header class="banner">
+		<Header />
+		<img class="banner__img" src="/images/contact-banniere.jpg" alt="" />
+		<h1 class="banner__title">Contact</h1>
+		<svg class="banner__curve" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q60 7 100 0 V10 Z" /></svg>
+	</header>
+
+	<main>
+		<section class="section contact">
+			<div class="contact__text">
+				<p class="script">Écrivez-nous</p>
+				<h2 class="title">Nous<br />contacter</h2>
+				<p>{nb('Une question, une réservation, un groupe, un événement ou une commande traiteur : laissez-nous un message, nous vous répondons rapidement.')}</p>
+			</div>
+
+			<form class="contact__form" onsubmit="event.preventDefault()">
+				<!-- TODO : brancher l'envoi du message (e-mail au restaurant) -->
+				<label class="field">
+					<span>Nom</span>
+					<input type="text" name="nom" autocomplete="name" required />
+				</label>
+				<label class="field">
+					<span>Téléphone</span>
+					<input type="tel" name="telephone" autocomplete="tel" />
+				</label>
+				<label class="field field--wide">
+					<span>E-mail</span>
+					<input type="email" name="email" autocomplete="email" required />
+				</label>
+				<label class="field field--wide">
+					<span>Objet</span>
+					<select name="objet" required>
+						{objets.map((o) => <option>{o}</option>)}
+					</select>
+				</label>
+				<label class="field field--wide">
+					<span>Message</span>
+					<textarea name="message" rows="5" required></textarea>
+				</label>
+				<button class="btn btn--dark contact__submit" type="submit">Envoyer le message</button>
+			</form>
+		</section>
+	</main>
+
+	<Footer />
+</BaseLayout>
+
+<style>
+	/* ——— Bannière (comme les pages La carte, Le lieu et Traiteur) ——— */
+	.banner {
+		position: relative;
+		height: clamp(20rem, 42vw, 30rem);
+		overflow: hidden;
+		background: var(--color-bleu-profond);
+	}
+	.banner__img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.banner::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(rgb(7 59 85 / 0.55), rgb(7 59 85 / 0.25) 40%, rgb(7 59 85 / 0.45));
+	}
+	.banner__title {
+		position: absolute;
+		z-index: 1;
+		left: clamp(1.5rem, 13vw, 11rem);
+		bottom: 34%;
+		margin: 0;
+		font-family: var(--font-script);
+		font-size: clamp(3rem, 7vw, 5.5rem);
+		font-weight: 400;
+		line-height: 1;
+		color: var(--color-ivoire);
+	}
+	.banner__curve {
+		position: absolute;
+		z-index: 1;
+		left: 0;
+		bottom: -1px;
+		width: 100%;
+		height: clamp(2rem, 6vw, 4.5rem);
+		fill: var(--color-ivoire);
+	}
+	.banner :global(.site-header) {
+		z-index: 2;
+	}
+
+	/* ——— Commun (repris de la page d'accueil) ——— */
+	.section {
+		max-width: 75rem;
+		margin: 0 auto;
+		padding: clamp(4rem, 10vw, 8rem) clamp(1.25rem, 5vw, 3rem);
+	}
+	.script {
+		margin: 0;
+		font-family: var(--font-script);
+		font-size: clamp(1.75rem, 4vw, 2.5rem);
+		line-height: 1.2;
+		color: var(--color-bleu-cotier);
+	}
+	.title {
+		margin: 0.25rem 0 0;
+		font-size: clamp(1.75rem, 4vw, 2.75rem);
+		font-weight: 300;
+		line-height: 1.15;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-bleu-profond);
+	}
+	p {
+		line-height: 1.8;
+	}
+	.btn {
+		display: inline-block;
+		margin-top: 1.5rem;
+		padding: 1rem 2.25rem;
+		border: 1px solid currentColor;
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: 0.15em;
+		text-transform: uppercase;
+		text-decoration: none;
+		transition:
+			background-color 0.4s ease,
+			color 0.4s ease;
+	}
+	.btn--dark {
+		color: var(--color-bleu-profond);
+	}
+	.btn--dark:hover {
+		background: var(--color-bleu-profond);
+		color: var(--color-ivoire);
+	}
+
+	/* ——— Formulaire (comme la page Traiteur) ——— */
+	.contact {
+		display: grid;
+		grid-template-columns: 1fr 1.1fr;
+		align-items: center;
+		gap: clamp(2.5rem, 7vw, 7rem);
+		/* + la hauteur de l'arche du pied de page qui remonte dans la page */
+		padding-bottom: calc(clamp(4rem, 10vw, 8rem) + clamp(6rem, 9vw, 7.5rem));
+	}
+	.contact__text p:not(.script) {
+		max-width: 28rem;
+	}
+	.contact__form {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1.75rem 2rem;
+	}
+	.field {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		border-bottom: 1px solid var(--color-bleu-profond);
+	}
+	.field--wide {
+		grid-column: 1 / -1;
+	}
+	.field span {
+		font-size: 0.7rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--color-bleu-profond);
+	}
+	.field input,
+	.field select,
+	.field textarea {
+		padding: 0.5rem 0 0.7rem;
+		border: 0;
+		background: transparent;
+		font: inherit;
+		font-size: 1rem;
+		color: var(--color-encre);
+		resize: vertical;
+	}
+	.field select {
+		appearance: none;
+		cursor: pointer;
+		background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23073b55' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat right 0.25rem center / 0.75rem;
+	}
+	.field input:focus,
+	.field select:focus,
+	.field textarea:focus {
+		outline: none;
+	}
+	.field:focus-within {
+		border-bottom-width: 2px;
+	}
+	.contact__submit {
+		grid-column: 1 / -1;
+		justify-self: start;
+		margin-top: 0.5rem;
+		background: none;
+		font-family: inherit;
+		cursor: pointer;
+	}
+
+	/* ——— Tablette / mobile ——— */
+	@media (max-width: 900px) {
+		.contact {
+			grid-template-columns: 1fr;
+		}
+	}
+	@media (max-width: 560px) {
+		.contact__form {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
