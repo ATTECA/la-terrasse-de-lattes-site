@@ -1,14 +1,14 @@
 ---
-// Page « Contact » : bannière photo à bord courbe + formulaire de contact.
-// Même bannière et même style de formulaire que la page Traiteur.
+// Page « Contact » — d'après la page contact d'Astair :
+// coordonnées à gauche, filet vertical, formulaire à droite. Teintes du Bleu Côtier.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
 
+const addr = `${site.address.street}, ${site.address.postalCode} ${site.address.city}`;
+const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}`;
 const objets = ['Une question', 'Une réservation', 'Un groupe ou un événement', 'Une commande traiteur', 'Autre'];
-
-// Typographie française : pas de mot court en fin de ligne
-const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le|la|les|un|une|sur|par|pour|avec|sans|ni|y)\s/gi, '$1$2\u00a0').replace(/\s([:;?!])/g, '\u00a0$1');
 ---
 
 <BaseLayout title="Contact" description="Contactez La Terrasse de Lattes : une question, une réservation, un groupe, un événement ou une commande traiteur.">
@@ -19,40 +19,60 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 		<svg class="banner__curve" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q60 7 100 0 V10 Z" /></svg>
 	</header>
 
-	<main>
-		<section class="section contact">
-			<div class="contact__text">
-				<p class="script">Écrivez-nous</p>
-				<h2 class="title">Nous<br />contacter</h2>
-				<p>{nb('Une question, une réservation, un groupe, un événement ou une commande traiteur : laissez-nous un message, nous vous répondons rapidement.')}</p>
+	<main class="tint">
+		<section class="contact">
+			<!-- Coordonnées -->
+			<div class="contact__info">
+				<p class="script">Nous trouver</p>
+				<ul class="info">
+					<li>
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+						<span>{site.address.street}<br />{site.address.postalCode} {site.address.city}<br /><a href={mapLink} target="_blank" rel="noopener">Itinéraire</a></span>
+					</li>
+					<li>
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" /></svg>
+						<a href={site.phoneHref}>{site.phone}</a>
+					</li>
+					<li>
+						<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1" /><path d="m3 6 9 7 9-7" /></svg>
+						<a href={`mailto:${site.email}`}>{site.email}</a>
+					</li>
+				</ul>
+				<a class="btn btn--fill" href={site.phoneHref}>Appeler le restaurant</a>
 			</div>
 
-			<form class="contact__form" onsubmit="event.preventDefault()">
-				<!-- TODO : brancher l'envoi du message (e-mail au restaurant) -->
-				<label class="field">
-					<span>Nom</span>
-					<input type="text" name="nom" autocomplete="name" required />
-				</label>
-				<label class="field">
-					<span>Téléphone</span>
-					<input type="tel" name="telephone" autocomplete="tel" />
-				</label>
-				<label class="field field--wide">
-					<span>E-mail</span>
-					<input type="email" name="email" autocomplete="email" required />
-				</label>
-				<label class="field field--wide">
-					<span>Objet</span>
-					<select name="objet" required>
-						{objets.map((o) => <option>{o}</option>)}
-					</select>
-				</label>
-				<label class="field field--wide">
-					<span>Message</span>
-					<textarea name="message" rows="5" required></textarea>
-				</label>
-				<button class="btn btn--dark contact__submit" type="submit">Envoyer le message</button>
-			</form>
+			<!-- Formulaire -->
+			<div class="contact__form">
+				<h2 class="lead">Une question, une réservation ou une demande spéciale&nbsp;?</h2>
+				<p class="lead__text">Écrivez-nous, nous vous répondons dans les plus brefs délais.</p>
+
+				<form class="form" onsubmit="event.preventDefault()">
+					<!-- TODO : brancher l'envoi du message (e-mail au restaurant) -->
+					<label class="field">
+						<span>Nom</span>
+						<input type="text" name="nom" autocomplete="name" required />
+					</label>
+					<label class="field">
+						<span>E-mail</span>
+						<input type="email" name="email" autocomplete="email" required />
+					</label>
+					<label class="field">
+						<span>Téléphone</span>
+						<input type="tel" name="telephone" autocomplete="tel" />
+					</label>
+					<label class="field">
+						<span>Objet</span>
+						<select name="objet" required>
+							{objets.map((o) => <option>{o}</option>)}
+						</select>
+					</label>
+					<label class="field field--wide">
+						<span>Message</span>
+						<textarea name="message" rows="4" required></textarea>
+					</label>
+					<button class="btn btn--fill form__submit" type="submit">Envoyer</button>
+				</form>
+			</div>
 		</section>
 	</main>
 
@@ -60,7 +80,7 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 </BaseLayout>
 
 <style>
-	/* ——— Bannière (comme les pages La carte, Le lieu et Traiteur) ——— */
+	/* ——— Bannière (comme les autres pages) ——— */
 	.banner {
 		position: relative;
 		height: clamp(20rem, 42vw, 30rem);
@@ -99,96 +119,144 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 		bottom: -1px;
 		width: 100%;
 		height: clamp(2rem, 6vw, 4.5rem);
-		fill: var(--color-blanc);
+		fill: #dfe9ed;
 	}
 	.banner :global(.site-header) {
 		z-index: 2;
 	}
 
-	/* ——— Commun (repris de la page d'accueil) ——— */
-	.section {
-		max-width: 75rem;
-		margin: 0 auto;
-		padding: clamp(4rem, 10vw, 8rem) clamp(1.25rem, 5vw, 3rem);
+	/* ——— Fond : teintes du Bleu Côtier (charte : 100 / 80 / 60 / 40 / 20 %) ——— */
+	.tint {
+		background: linear-gradient(#dfe9ed, #bed3db);
 	}
+
+	/* ——— Deux colonnes séparées par un filet vertical ——— */
+	.contact {
+		display: grid;
+		grid-template-columns: 1fr 1.25fr;
+		max-width: 68rem;
+		margin: 0 auto;
+		padding: clamp(4rem, 9vw, 7rem) clamp(1.25rem, 5vw, 3rem);
+		/* + la hauteur de l'arche du pied de page qui remonte dans la page */
+		padding-bottom: calc(clamp(4rem, 9vw, 7rem) + clamp(6rem, 9vw, 7.5rem));
+		color: var(--color-bleu-profond);
+	}
+	.contact__info {
+		padding-right: clamp(2rem, 6vw, 5rem);
+	}
+	.contact__form {
+		padding-left: clamp(2rem, 6vw, 5rem);
+		border-left: 1px solid rgb(7 59 85 / 0.2);
+	}
+
 	.script {
 		margin: 0;
 		font-family: var(--font-script);
-		font-size: clamp(1.75rem, 4vw, 2.5rem);
+		font-size: clamp(2rem, 4vw, 2.6rem);
 		line-height: 1.2;
 		color: var(--color-bleu-cotier);
 	}
-	.title {
-		margin: 0.25rem 0 0;
-		font-size: clamp(1.75rem, 4vw, 2.75rem);
-		font-weight: 300;
-		line-height: 1.15;
-		letter-spacing: 0.06em;
+
+	/* Coordonnées */
+	.info {
+		margin: 2rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.info li {
+		display: flex;
+		align-items: flex-start;
+		gap: 1rem;
+		padding: 1rem 0;
+		font-size: 1rem;
+		line-height: 1.6;
+	}
+	.info li + li {
+		border-top: 1px solid rgb(7 59 85 / 0.12);
+	}
+	.info svg {
+		flex: none;
+		width: 1.15rem;
+		height: 1.15rem;
+		margin-top: 0.2rem;
+		fill: none;
+		stroke: var(--color-bleu-cotier);
+		stroke-width: 1.5;
+		stroke-linejoin: round;
+	}
+	.info a {
+		color: inherit;
+		text-decoration: none;
+	}
+	.info a:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+	.info span a {
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
 		text-transform: uppercase;
-		color: var(--color-bleu-profond);
+		color: var(--color-bleu-cotier);
 	}
-	p {
-		line-height: 1.8;
-	}
+
+	/* Boutons pleins Bleu Côtier */
 	.btn {
 		display: inline-block;
-		margin-top: 1.5rem;
+		margin-top: 2rem;
 		padding: 1rem 2.25rem;
-		border: 1px solid currentColor;
+		border: 0;
+		font-family: inherit;
 		font-size: 0.75rem;
-		font-weight: 500;
+		font-weight: 600;
 		letter-spacing: 0.15em;
 		text-transform: uppercase;
 		text-decoration: none;
-		transition:
-			background-color 0.4s ease,
-			color 0.4s ease;
+		cursor: pointer;
+		transition: background-color 0.4s ease;
 	}
-	.btn--dark {
-		color: var(--color-bleu-profond);
+	.btn--fill {
+		background: var(--color-bleu-cotier);
+		color: #fff;
 	}
-	.btn--dark:hover {
+	.btn--fill:hover {
 		background: var(--color-bleu-profond);
-		color: var(--color-ivoire);
 	}
 
-	/* ——— Formulaire (comme la page Traiteur) ——— */
-	.contact {
-		display: grid;
-		grid-template-columns: 1fr 1.1fr;
-		align-items: center;
-		gap: clamp(2.5rem, 7vw, 7rem);
-		/* + la hauteur de l'arche du pied de page qui remonte dans la page */
-		padding-bottom: calc(clamp(4rem, 10vw, 8rem) + clamp(6rem, 9vw, 7.5rem));
+	/* Formulaire */
+	.lead {
+		margin: 0;
+		font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+		font-weight: 300;
+		line-height: 1.3;
 	}
-	.contact__text p:not(.script) {
-		max-width: 28rem;
+	.lead__text {
+		margin: 1rem 0 0;
+		line-height: 1.8;
+		color: var(--color-encre);
 	}
-	.contact__form {
+	.form {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
-		gap: 1.75rem 2rem;
+		gap: 2rem 2rem;
+		margin-top: 2.5rem;
 	}
 	.field {
 		display: flex;
 		flex-direction: column;
 		gap: 0.35rem;
-		border-bottom: 1px solid var(--color-bleu-profond);
+		border-bottom: 1px solid rgb(7 59 85 / 0.45);
 	}
 	.field--wide {
 		grid-column: 1 / -1;
 	}
 	.field span {
-		font-size: 0.7rem;
-		font-weight: 600;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
-		color: var(--color-bleu-profond);
+		font-size: 0.85rem;
 	}
 	.field input,
 	.field select,
 	.field textarea {
-		padding: 0.5rem 0 0.7rem;
+		padding: 0.4rem 0 0.6rem;
 		border: 0;
 		background: transparent;
 		font: inherit;
@@ -207,15 +275,12 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 		outline: none;
 	}
 	.field:focus-within {
-		border-bottom-width: 2px;
+		border-bottom-color: var(--color-bleu-profond);
 	}
-	.contact__submit {
+	.form__submit {
 		grid-column: 1 / -1;
-		justify-self: start;
+		justify-self: center;
 		margin-top: 0.5rem;
-		background: none;
-		font-family: inherit;
-		cursor: pointer;
 	}
 
 	/* ——— Tablette / mobile ——— */
@@ -223,9 +288,17 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 		.contact {
 			grid-template-columns: 1fr;
 		}
+		.contact__info {
+			padding: 0 0 3rem;
+		}
+		.contact__form {
+			padding: 3rem 0 0;
+			border-left: 0;
+			border-top: 1px solid rgb(7 59 85 / 0.2);
+		}
 	}
 	@media (max-width: 560px) {
-		.contact__form {
+		.form {
 			grid-template-columns: 1fr;
 		}
 	}

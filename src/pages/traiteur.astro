@@ -1,7 +1,7 @@
 ---
-// Page « Traiteur ». Même structure que la page Le lieu.
-// Pas de section « comment ça marche » : les modalités (retrait, livraison, délais)
-// se règlent au téléphone. Exemples de préparations donnés à titre indicatif.
+// Page « Traiteur » traitée comme la page Le lieu : intro en écran partagé,
+// bande de photos bord à bord, photo pleine largeur, animations au défilement.
+// Photos provisoires en attendant celles du client.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -9,24 +9,23 @@ import { site } from '../data/site';
 
 const offres = [
 	{
-		illus: 'citrons',
 		script: 'À partager',
 		title: 'Tapas et plateaux',
 		items: ['Croquetas, patatas bravas, calamars', 'Planches de charcuterie et fromages', 'Plateaux de grillades'],
 	},
 	{
-		illus: 'grenade',
 		script: 'Au menu',
 		title: 'Plats',
 		items: ['Brochettes d’agneau', 'Poissons grillés', 'Légumes rôtis et riz safrané'],
 	},
 	{
-		illus: 'figues',
 		script: 'Pour finir',
 		title: 'Desserts',
 		items: ['Tartes au citron', 'Panna cottas', 'Figues rôties au miel'],
 	},
 ];
+
+const img = (n: string) => `/images/traiteur-${n}.jpg`;
 
 // Typographie française : pas de mot court en fin de ligne
 const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le|la|les|un|une|sur|par|pour|avec|sans|ni|y)\s/gi, '$1$2\u00a0').replace(/\s([:;?!])/g, '\u00a0$1');
@@ -42,38 +41,46 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 
 	<main>
 		<!-- 1. Présentation -->
-		<section class="section intro">
+		<section class="intro">
 			<div class="intro__text">
 				<p class="script">Fait maison</p>
 				<h2 class="title">Pour toutes<br />vos tablées</h2>
 				<p>{nb('Repas de famille, déjeuner d’équipe, fête entre amis ou événement associatif : nous préparons pour vous la cuisine de la Terrasse, du plateau à partager au repas complet.')}</p>
-				<p>{nb('Une cuisine méditerranéenne faite maison, avec les produits du marché, pour quelques personnes ou pour une grande tablée.')}</p>
+				<p>{nb('Des tapas et des plats faits maison, avec les produits du marché, pour quelques personnes ou pour une grande tablée.')}</p>
 			</div>
-			<img class="intro__illus" src="/images/illus/olivier.webp" alt="" />
+			<div class="intro__media">
+				<figure class="photo intro__big"><img src={img('intro-1')} alt="" /></figure>
+				<figure class="photo intro__small"><img src={img('intro-2')} alt="" /></figure>
+			</div>
 		</section>
 
 		<!-- 2. Ce que nous préparons -->
 		<section class="offres">
-			<div class="section">
-				<div class="section__head">
-					<p class="script">Selon vos envies</p>
-					<h2 class="title">Ce que nous préparons</h2>
-				</div>
-				<div class="offres__grid">
-					{offres.map((o) => (
-						<article class="offre">
-							<img class="offre__illus" src={`/images/illus/${o.illus}.webp`} alt="" />
-							<p class="script offre__script">{o.script}</p>
-							<h3 class="offre__title">{o.title}</h3>
-							<ul class="offre__list">
-								{o.items.map((i) => <li>{nb(i)}</li>)}
-							</ul>
-						</article>
-					))}
-				</div>
-				<p class="offres__note">{nb('Et tout ce qui vous fait envie à la carte : dites-nous ce que vous imaginez.')}</p>
+			<div class="section__head">
+				<p class="script">Selon vos envies</p>
+				<h2 class="title">Ce que nous préparons</h2>
 			</div>
+			<div class="offres__photos">
+				<figure class="photo"><img src={img('tapas')} alt="" loading="lazy" /></figure>
+				<figure class="photo offres__main"><img src={img('plats')} alt="" loading="lazy" /></figure>
+				<figure class="photo"><img src={img('poisson')} alt="" loading="lazy" /></figure>
+			</div>
+			<div class="offres__grid">
+				{offres.map((o) => (
+					<article class="offre">
+						<p class="script offre__script">{o.script}</p>
+						<h3 class="offre__title">{o.title}</h3>
+						<ul class="offre__list">
+							{o.items.map((i) => <li>{nb(i)}</li>)}
+						</ul>
+					</article>
+				))}
+			</div>
+			<p class="offres__note">{nb('Et tout ce qui vous fait envie à la carte : dites-nous ce que vous imaginez.')}</p>
 		</section>
+
+		<!-- 2 bis. Photo pleine largeur -->
+		<figure class="photo pause"><img src={img('pause')} alt="" loading="lazy" /></figure>
 
 		<!-- 3. Demande -->
 		<section class="section order" id="commande">
@@ -121,6 +128,109 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 
 	<Footer />
 </BaseLayout>
+
+<script>
+	// Animations au défilement, reprises de la page d'accueil
+	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	if (!reduce) {
+		document.documentElement.classList.add('anim-on');
+		const up = (els: Iterable<Element>) =>
+			[...els].forEach((el, i) => {
+				(el as HTMLElement).dataset.anim = 'up';
+				(el as HTMLElement).style.setProperty('--i', String(i));
+			});
+		['.intro__text', '.section__head', '.offre', '.order__text', '.footer__hours'].forEach((sel) =>
+			document.querySelectorAll(sel).forEach((g) => up(g.children)),
+		);
+		up(document.querySelectorAll('.offres__note, .order__form'));
+		document.querySelectorAll<HTMLElement>('main .photo').forEach((el) => {
+			el.dataset.anim = 'photo';
+			el.style.setProperty('--i', String([...el.parentElement!.children].indexOf(el)));
+		});
+		['.footer__crest svg', '.footer__address', '.footer__contact', '.footer__social', '.footer__bottom'].forEach((sel, i) =>
+			document.querySelectorAll<HTMLElement>(sel).forEach((el) => {
+				el.dataset.anim = 'up';
+				el.style.setProperty('--i', String(i));
+			}),
+		);
+
+		// Les éléments masqués par clip-path ne sont pas détectés : on observe leur parent
+		const triggers = new Map<Element, Element[]>();
+		document.querySelectorAll<HTMLElement>('[data-anim]').forEach((el) => {
+			const t = el.dataset.anim === 'photo' ? el.parentElement! : el;
+			triggers.set(t, [...(triggers.get(t) || []), el]);
+		});
+		const io = new IntersectionObserver(
+			(entries) =>
+				entries.forEach((e) => {
+					if (e.isIntersecting) {
+						triggers.get(e.target)!.forEach((el) => el.classList.add('is-in'));
+						io.unobserve(e.target);
+					}
+				}),
+			{ rootMargin: '0px 0px -8% 0px', threshold: 0.1 },
+		);
+		triggers.forEach((_, t) => io.observe(t));
+		addEventListener('scroll', () => {
+			if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4)
+				document.querySelectorAll('[data-anim]').forEach((el) => el.classList.add('is-in'));
+		}, { passive: true });
+
+		// Parallaxe des photos
+		const imgs = [...document.querySelectorAll<HTMLElement>('main .photo img')];
+		let ticking = false;
+		const update = () => {
+			const vh = innerHeight;
+			imgs.forEach((img) => {
+				const r = img.parentElement!.getBoundingClientRect();
+				if (r.bottom < 0 || r.top > vh) return;
+				const p = Math.max(-0.8, Math.min(0.8, (r.top + r.height / 2 - vh / 2) / vh));
+				img.style.setProperty('--py', `${(p * -6).toFixed(2)}%`);
+			});
+			ticking = false;
+		};
+		addEventListener('scroll', () => {
+			if (!ticking) {
+				ticking = true;
+				requestAnimationFrame(update);
+			}
+		}, { passive: true });
+		update();
+	}
+</script>
+
+<style is:global>
+	.anim-on [data-anim] {
+		transition-property: opacity, transform, clip-path, scale;
+		transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+		transition-delay: calc(var(--i, 0) * 110ms);
+	}
+	.anim-on [data-anim='up'] {
+		opacity: 0;
+		transform: translateY(28px);
+		transition-duration: 1s;
+	}
+	.anim-on [data-anim='up'].is-in {
+		opacity: 1;
+		transform: none;
+	}
+	/* Photos : se dévoilent de bas en haut, avec un léger zoom arrière */
+	.anim-on [data-anim='photo'] {
+		clip-path: inset(100% 0 0 0);
+		transition-duration: 1.4s;
+	}
+	.anim-on [data-anim='photo'] img {
+		scale: 1.25;
+		transition: scale 2s cubic-bezier(0.22, 1, 0.36, 1);
+		transition-delay: inherit;
+	}
+	.anim-on [data-anim='photo'].is-in {
+		clip-path: inset(0);
+	}
+	.anim-on [data-anim='photo'].is-in img {
+		scale: 1;
+	}
+</style>
 
 <style>
 	/* ——— Bannière (comme les pages La carte et Le lieu) ——— */
@@ -218,38 +328,91 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 		background: var(--color-bleu-profond);
 		color: var(--color-ivoire);
 	}
+	.photo {
+		position: relative;
+		margin: 0;
+		overflow: hidden;
+		background: var(--color-bleu-cotier);
+	}
+	.photo img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	/* Parallaxe : la photo dépasse un peu pour pouvoir glisser */
+	:global(.anim-on) .photo img {
+		position: absolute;
+		inset: -8% 0 auto;
+		height: 116%;
+		translate: 0 var(--py, 0%);
+	}
 
-	/* ——— 1. Présentation ——— */
+	/* ——— 1. Présentation (comme la page Le lieu) ——— */
+	/* Écran partagé : texte à gauche, photo jusqu'au bord droit de l'écran */
 	.intro {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
-		align-items: center;
-		gap: clamp(2rem, 6vw, 6rem);
+		min-height: min(92vh, 58rem);
+	}
+	.intro__text {
+		align-self: center;
+		padding: clamp(4rem, 8vw, 7rem) clamp(2rem, 6vw, 6rem) clamp(4rem, 8vw, 7rem)
+			max(clamp(1.25rem, 5vw, 3rem), calc((100vw - 75rem) / 2 + 3rem));
 	}
 	.intro__text p:not(.script) {
 		max-width: 30rem;
 	}
-	.intro__illus {
-		width: min(100%, 22rem);
-		justify-self: center;
-		opacity: 0.12;
+	/* Le haut de la photo suit la courbe de la bannière, avec un espace blanc constant */
+	.intro__media {
+		position: relative;
+		--curve: clamp(2rem, 6vw, 4.5rem); /* hauteur de la courbe de la bannière */
+		--gap: clamp(1.5rem, 3vw, 2.5rem);
+		z-index: 3;
+	}
+	.intro__big {
+		position: absolute;
+		inset: calc(var(--gap) - var(--curve)) 0 0 0;
+		-webkit-mask:
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 6.49Q56.04 3.85 100 0V10H0Z'/%3E%3C/svg%3E") top / 100% var(--curve) no-repeat,
+			linear-gradient(#000, #000) 0 var(--curve) / 100% 100% no-repeat;
+		mask:
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 6.49Q56.04 3.85 100 0V10H0Z'/%3E%3C/svg%3E") top / 100% var(--curve) no-repeat,
+			linear-gradient(#000, #000) 0 var(--curve) / 100% 100% no-repeat;
+	}
+	/* Petite photo qui chevauche la séparation */
+	.intro__small {
+		position: absolute;
+		z-index: 1;
+		left: calc(-1 * clamp(3rem, 7vw, 6rem));
+		bottom: clamp(3rem, 7vw, 5rem);
+		width: clamp(9rem, 17vw, 15rem);
+		aspect-ratio: 1;
+		border: clamp(6px, 1vw, 10px) solid var(--color-blanc);
 	}
 
 	/* ——— 2. Ce que nous préparons ——— */
 	.offres {
-		border-top: 1px solid rgb(7 59 85 / 0.12);
+		padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 5vw, 3rem) clamp(4rem, 10vw, 8rem);
+		text-align: center;
+	}
+	/* Bande de photos bord à bord, celle du milieu plus large (comme la terrasse du Lieu) */
+	.offres__photos {
+		display: grid;
+		grid-template-columns: 1fr 1.4fr 1fr;
+		gap: 6px;
+		height: clamp(22rem, 52vw, 44rem);
+		margin: 0 calc(-1 * clamp(1.25rem, 5vw, 3rem));
 	}
 	.offres__grid {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
 		gap: clamp(2.5rem, 5vw, 4rem);
-		text-align: center;
+		max-width: 75rem;
+		margin: clamp(3rem, 6vw, 4.5rem) auto 0;
 	}
-	.offre__illus {
-		height: 9rem;
-		width: auto;
-		margin: 0 auto 1.5rem;
-		opacity: 0.45;
+	.offre + .offre {
+		border-left: 1px solid rgb(7 59 85 / 0.12);
 	}
 	.offre__script {
 		font-size: 1.6rem;
@@ -274,8 +437,12 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 		max-width: 32rem;
 		font-size: 0.95rem;
 		font-style: italic;
-		text-align: center;
 		opacity: 0.8;
+	}
+
+	/* ——— 2 bis. Photo pleine largeur ——— */
+	.pause {
+		height: clamp(20rem, 50vw, 42rem);
 	}
 
 	/* ——— 3. Demande (formulaire de réservation de la page d'accueil) ——— */
@@ -284,7 +451,6 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 		grid-template-columns: 1fr 1.1fr;
 		align-items: center;
 		gap: clamp(2.5rem, 7vw, 7rem);
-		border-top: 1px solid rgb(7 59 85 / 0.12);
 		/* + la hauteur de l'arche du pied de page qui remonte dans la page */
 		padding-bottom: calc(clamp(4rem, 10vw, 8rem) + clamp(6rem, 9vw, 7.5rem));
 	}
@@ -367,11 +533,34 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 		.order {
 			grid-template-columns: 1fr;
 		}
-		.intro__illus {
-			display: none;
+		.intro__text {
+			padding: clamp(3rem, 8vw, 4rem) clamp(1.25rem, 5vw, 3rem);
+		}
+		.intro__media {
+			min-height: 70vh;
+		}
+		.intro__small {
+			left: clamp(1.25rem, 5vw, 3rem);
+			bottom: auto;
+			top: calc(-1 * clamp(3rem, 8vw, 4rem));
+		}
+		.offres__photos {
+			grid-template-columns: 1fr 1fr;
+			height: auto;
+		}
+		.offres__photos .photo {
+			aspect-ratio: 3 / 4;
+		}
+		.offres__photos .offres__main {
+			grid-column: 1 / -1;
+			grid-row: 1;
+			aspect-ratio: 4 / 3;
 		}
 		.offres__grid {
 			grid-template-columns: 1fr;
+		}
+		.offre + .offre {
+			border-left: 0;
 		}
 	}
 	@media (max-width: 560px) {
