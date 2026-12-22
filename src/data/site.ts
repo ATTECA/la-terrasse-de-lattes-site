@@ -16,7 +16,7 @@ export const site = {
 	},
 	phone: '06 13 37 92 55',
 	phoneHref: 'tel:+33613379255',
-	email: 'lccafe@hotmail.fr', // adresse affichée et de réception des demandes
+	email: 'contact@laterrassedelattes.fr', // adresse affichée et de réception des demandes
 
 	// Horaires (fermé le lundi)
 	hours: [
