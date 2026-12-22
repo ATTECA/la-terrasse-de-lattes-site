@@ -11,14 +11,14 @@ const offres = [
 	{
 		illus: 'citrons',
 		script: 'À partager',
-		title: 'Mezzés et plateaux',
-		items: ['Houmous, caviar d’aubergine, taboulé', 'Falafels et keftas', 'Plateaux de grillades'],
+		title: 'Tapas et plateaux',
+		items: ['Croquetas, patatas bravas, calamars', 'Planches de charcuterie et fromages', 'Plateaux de grillades'],
 	},
 	{
 		illus: 'grenade',
 		script: 'Au menu',
 		title: 'Plats',
-		items: ['Brochettes d’agneau', 'Poissons grillés', 'Légumes rôtis et boulgour'],
+		items: ['Brochettes d’agneau', 'Poissons grillés', 'Légumes rôtis et riz safrané'],
 	},
 	{
 		illus: 'figues',
@@ -32,7 +32,7 @@ const offres = [
 const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le|la|les|un|une|sur|par|pour|avec|sans|ni|y)\s/gi, '$1$2\u00a0').replace(/\s([:;?!])/g, '\u00a0$1');
 ---
 
-<BaseLayout title="Traiteur" description="La Terrasse de Lattes traiteur : mezzés, plateaux, plats et desserts méditerranéens faits maison pour vos repas de famille, déjeuners d’équipe et événements.">
+<BaseLayout title="Traiteur" description="La Terrasse de Lattes traiteur : tapas, plateaux, plats et desserts faits maison pour vos repas de famille, déjeuners d’équipe et événements.">
 	<header class="banner">
 		<Header />
 		<img class="banner__img" src="/images/traiteur-banniere.jpg" alt="" />

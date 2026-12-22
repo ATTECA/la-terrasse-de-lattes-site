@@ -12,13 +12,16 @@ type Section = { id: string; title: string; note?: string; groups?: { label?: st
 
 const carte: Section[] = [
 	{
-		id: 'a-partager',
-		title: 'À partager',
+		id: 'tapas',
+		title: 'Tapas',
 		items: [
 			{ name: 'Olives marinées', desc: 'Thym, citron confit, huile d’olive', price: '5', tags: ['Végétarien'] },
-			{ name: 'Houmous maison', desc: 'Tahiné, paprika fumé, pain pita chaud', price: '7', tags: ['Végétarien'] },
+			{ name: 'Pan con tomate', desc: 'Pain grillé, tomate râpée, ail, huile d’olive', price: '5', tags: ['Végétarien'] },
+			{ name: 'Patatas bravas', desc: 'Sauce tomate pimentée, aïoli maison', price: '7', tags: ['Végétarien'] },
+			{ name: 'Croquetas de jamón', desc: 'Croquettes crémeuses au jambon serrano', price: '8' },
 			{ name: 'Calamars frits', desc: 'Aïoli au citron, persil frit', price: '12' },
-			{ name: 'Planche de mezzés', desc: 'Houmous, caviar d’aubergine, taboulé, falafels · pour deux', price: '19', tags: ['Végétarien'] },
+			{ name: 'Gambas al ajillo', desc: 'Crevettes sautées à l’ail, piment, persil', price: '12' },
+			{ name: 'Planche ibérique', desc: 'Jambon serrano, chorizo, manchego · pour deux', price: '19' },
 		],
 	},
 	{
@@ -45,9 +48,9 @@ const carte: Section[] = [
 		id: 'de-la-grille',
 		title: 'De la grille',
 		items: [
-			{ name: 'Brochettes d’agneau', desc: 'Taboulé, sauce yaourt à la menthe', price: '22' },
+			{ name: 'Brochettes d’agneau', desc: 'Pommes grenaille, sauce chimichurri', price: '22' },
 			{ name: 'Entrecôte grillée · 300 g', desc: 'Frites maison, sauce au poivre', price: '27' },
-			{ name: 'Keftas de bœuf', desc: 'Semoule aux herbes, harissa douce', price: '19' },
+			{ name: 'Secreto ibérique', desc: 'Porc ibérique grillé, frites maison, sauce romesco', price: '21' },
 			{ name: 'Demi-poulet mariné', desc: 'Citron et thym, légumes grillés', price: '18' },
 			{ name: 'Burger de la Terrasse', desc: 'Bœuf, tomme de brebis, tomates confites', price: '17' },
 		],
@@ -55,7 +58,7 @@ const carte: Section[] = [
 	{
 		id: 'du-jardin',
 		title: 'Du jardin',
-		items: [{ name: 'Légumes rôtis & boulgour', desc: 'Feta, herbes fraîches, grains de grenade', price: '17', tags: ['Végétarien'] }],
+		items: [{ name: 'Légumes rôtis & riz safrané', desc: 'Sauce romesco, amandes grillées, herbes fraîches', price: '17', tags: ['Végétarien'] }],
 	},
 	{
 		id: 'accompagnements',
@@ -64,9 +67,9 @@ const carte: Section[] = [
 			{ name: 'Frites maison', price: '4,5', tags: ['Végétarien'] },
 			{ name: 'Légumes du soleil', price: '4,5', tags: ['Végétarien'] },
 			{ name: 'Salade verte', price: '4,5', tags: ['Végétarien'] },
-			{ name: 'Taboulé', price: '4,5', tags: ['Végétarien'] },
+			{ name: 'Pommes grenaille', price: '4,5', tags: ['Végétarien'] },
 			{ name: 'Riz pilaf', price: '4,5' },
-			{ name: 'Semoule aux herbes', price: '4,5', tags: ['Végétarien'] },
+			{ name: 'Pimientos de padrón', price: '4,5', tags: ['Végétarien'] },
 		],
 	},
 	{
@@ -208,7 +211,7 @@ const nb = (s: string) =>
 const pdf = '/carte/la-terrasse-de-lattes-carte.pdf'; // à regénérer depuis menu/src/carte.html quand la carte change
 ---
 
-<BaseLayout title="La carte" description="La carte de La Terrasse de Lattes : cuisine méditerranéenne faite maison, grillades, poissons, mezzés, desserts, vins et cocktails.">
+<BaseLayout title="La carte" description="La carte de La Terrasse de Lattes : tapas à partager, grillades, poissons, desserts, vins et cocktails, le tout fait maison.">
 	<header class="banner">
 		<Header />
 		<img class="banner__img" src="/images/carte-banniere.jpg" alt="" />
