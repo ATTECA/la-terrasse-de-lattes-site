@@ -2,6 +2,7 @@
 // Page « La carte » (version web) :
 // bannière photo à bord courbe, catégories en pastilles, plats avec filet et prix,
 // boutons Réserver / Télécharger le PDF en bas de page.
+// Animations : bannière à l'arrivée, pastilles une à une, rubriques et plats au défilement.
 // Contenu = celui de la carte PDF (plats et prix donnés à titre indicatif).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
@@ -281,6 +282,103 @@ const pdf = '/carte/la-terrasse-de-lattes-carte.pdf'; // à regénérer depuis m
 	<Footer />
 </BaseLayout>
 
+<script>
+	// Animations : bannière à l'arrivée, puis rubriques et plats au défilement
+	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	if (!reduce) {
+		const root = document.documentElement;
+		root.classList.add('anim-on');
+		requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-loaded')));
+
+		const set = (el: Element, kind: string, i: number) => {
+			(el as HTMLElement).dataset.anim = kind;
+			(el as HTMLElement).style.setProperty('--i', String(i));
+		};
+		document.querySelectorAll('.pills a').forEach((a, i) => set(a, 'pill', i));
+		document.querySelectorAll('.menu__intro').forEach((el) => set(el, 'up', 0));
+		document.querySelectorAll('.sec').forEach((sec) => {
+			let i = 0;
+			sec.querySelectorAll(':scope > .sec__title, :scope > .sec__note, :scope > .sec__group').forEach((el) => set(el, 'up', 0));
+			sec.querySelectorAll('.it').forEach((it) => {
+				set(it, 'up', Math.min(i, 3));
+				it.querySelectorAll('.it__line').forEach((l) => set(l, 'line', Math.min(i, 3) + 3));
+				i++;
+			});
+		});
+		document.querySelectorAll('.menu__end > *').forEach((el, i) => set(el, 'up', i));
+		['.footer__crest svg', '.footer__address', '.footer__hours > *', '.footer__contact', '.footer__social', '.footer__bottom'].forEach((sel, i) =>
+			document.querySelectorAll(sel).forEach((el) => set(el, 'up', i)),
+		);
+
+		const io = new IntersectionObserver(
+			(entries) =>
+				entries.forEach((e) => {
+					if (!e.isIntersecting) return;
+					e.target.classList.add('is-in');
+					e.target.querySelectorAll('[data-anim]').forEach((c) => c.classList.add('is-in'));
+					io.unobserve(e.target);
+				}),
+			{ rootMargin: '0px 0px -6% 0px', threshold: 0.1 },
+		);
+		document.querySelectorAll('[data-anim]:not([data-anim=pill]):not(.it__line)').forEach((el) => io.observe(el));
+		addEventListener('scroll', () => {
+			if (innerHeight + scrollY >= root.scrollHeight - 4)
+				document.querySelectorAll('[data-anim]').forEach((el) => el.classList.add('is-in'));
+		}, { passive: true });
+
+		// Bannière : la photo glisse doucement au défilement
+		const img = document.querySelector<HTMLElement>('.banner__img');
+		addEventListener('scroll', () => {
+			if (img && scrollY < innerHeight) img.style.setProperty('--by', `${(scrollY * 0.25).toFixed(1)}px`);
+		}, { passive: true });
+	}
+</script>
+
+<style is:global>
+	.anim-on [data-anim] {
+		transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	/* Texte et plats : montent en fondu, en cascade */
+	.anim-on [data-anim='up'] {
+		opacity: 0;
+		transform: translateY(24px);
+		transition-property: opacity, transform;
+		transition-duration: 0.9s;
+		transition-delay: calc(var(--i, 0) * 90ms);
+	}
+	.anim-on [data-anim='up'].is-in {
+		opacity: 1;
+		transform: none;
+	}
+	/* Filets dorés : se tracent de gauche à droite */
+	.anim-on [data-anim='line'] {
+		scale: 0 1;
+		transition: scale 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+		transition-delay: calc(var(--i, 0) * 90ms + 150ms);
+	}
+	.anim-on .it__line[data-anim='line'] {
+		transform-origin: left;
+	}
+	.anim-on [data-anim='line'].is-in {
+		scale: 1 1;
+	}
+	/* Pastilles : apparaissent une à une à l'arrivée */
+	.anim-on [data-anim='pill'] {
+		opacity: 0;
+		transform: translateY(10px);
+		transition:
+			opacity 0.6s ease,
+			transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+			background-color 0.3s ease,
+			color 0.3s ease;
+		transition-delay: calc(600ms + var(--i, 0) * 45ms), calc(600ms + var(--i, 0) * 45ms), 0s, 0s;
+	}
+	.anim-on.is-loaded [data-anim='pill'] {
+		opacity: 1;
+		transform: none;
+	}
+</style>
+
 <style>
 	/* ——— Bannière : photo, titre en bas à gauche, bord du bas courbe ——— */
 	.banner {
@@ -296,6 +394,22 @@ const pdf = '/carte/la-terrasse-de-lattes-carte.pdf'; // à regénérer depuis m
 		height: 100%;
 		object-fit: cover;
 		object-position: 50% 40%;
+	}
+	/* Arrivée : léger zoom arrière de la photo, titre qui se dévoile */
+	:global(.anim-on) .banner__img {
+		scale: 1.12;
+		translate: 0 var(--by, 0px);
+		transition: scale 2.4s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	:global(.anim-on.is-loaded) .banner__img {
+		scale: 1;
+	}
+	:global(.anim-on) .banner__title {
+		clip-path: inset(-20% 100% -20% -10%);
+		transition: clip-path 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.3s;
+	}
+	:global(.anim-on.is-loaded) .banner__title {
+		clip-path: inset(-20% -10% -20% -10%);
 	}
 	.banner::after {
 		content: '';
