@@ -50,8 +50,7 @@ import { site } from '../data/site';
 				</svg>
 			</div>
 			<figure class="photo intro__photo">
-				<img src="/images/table-soleil.jpg" alt="" loading="lazy" />
-				<figcaption>Photo provisoire</figcaption>
+				<img src="/images/bienvenue-terrasse.jpg" alt="" loading="lazy" />
 			</figure>
 		</section>
 
@@ -109,7 +108,6 @@ import { site } from '../data/site';
 		<section class="section place">
 			<figure class="photo place__big">
 				<img src="/images/table-lumiere.jpg" alt="" loading="lazy" />
-				<figcaption>Photo provisoire</figcaption>
 			</figure>
 			<div class="place__text">
 				<p class="script">Le lieu</p>
@@ -122,7 +120,6 @@ import { site } from '../data/site';
 			</div>
 			<figure class="photo place__small">
 				<img src="/images/cocktails-soleil.jpg" alt="" loading="lazy" />
-				<figcaption>Photo provisoire</figcaption>
 			</figure>
 		</section>
 
@@ -412,17 +409,6 @@ import { site } from '../data/site';
 		height: 116%;
 		translate: 0 var(--py, 0%);
 	}
-	.photo figcaption {
-		position: absolute;
-		left: 0.75rem;
-		bottom: 0.75rem;
-		padding: 0.25rem 0.6rem;
-		background: rgb(7 59 85 / 0.7);
-		color: var(--color-ivoire);
-		font-size: 0.65rem;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-	}
 
 	/* ——— 1. Bienvenue ——— */
 	/* Section agrandie ; la photo va jusqu'au bord droit de l'écran */
@@ -432,13 +418,19 @@ import { site } from '../data/site';
 		align-items: center;
 		gap: clamp(2.5rem, 5vw, 5rem);
 		max-width: none;
+		padding-top: 0;
 		padding-right: 0;
+		padding-bottom: 0;
 		padding-left: clamp(1.25rem, 5vw, 3rem);
+		/* Fond : teintes du Bleu Côtier, comme la page Contact */
+		background: linear-gradient(#dfe9ed, #bed3db);
 	}
 	/* Le texte est centré dans sa moitié : pas de grand vide sur les grands écrans */
 	.intro__text {
 		justify-self: center;
 		max-width: 38rem;
+		padding-top: clamp(4rem, 10vw, 8rem);
+		padding-bottom: clamp(4rem, 10vw, 8rem);
 	}
 	.intro .script {
 		font-size: clamp(2.25rem, 5vw, 3.5rem);
@@ -450,10 +442,16 @@ import { site } from '../data/site';
 		max-width: 36rem;
 		font-size: clamp(1rem, 1.35vw, 1.2rem);
 	}
+	/* La photo démarre juste sous la vidéo, sans espace blanc */
 	.intro__photo {
+		align-self: start;
 		aspect-ratio: 4 / 5;
 		max-height: 58rem;
 		width: 100%;
+	}
+	/* Cadrage par le haut : les bateaux restent visibles */
+	.intro__photo img {
+		object-position: 50% 0;
 	}
 	/* Bouton « Reflet » (preview/boutons, n° 3) : le texte se reflète sous une ligne d'eau */
 	.reflet {
