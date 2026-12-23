@@ -54,7 +54,72 @@ import { site } from '../data/site';
 			</figure>
 		</section>
 
-		<!-- 2. Réserver une table -->
+		<!-- 2. La carte : bandeau photo avec les catégories, puis une sélection de plats -->
+		<section class="menu">
+			<div class="menu__banner">
+				<img class="menu__bg" src="/images/carte-bandeau.jpg" alt="" loading="lazy" />
+				<nav class="menu__cats" aria-label="La carte">
+					<span class="menu__line" aria-hidden="true"></span>
+					<a href="/la-carte#tapas">Tapas</a>
+					<span class="menu__line" aria-hidden="true"></span>
+					<a href="/la-carte">La carte</a>
+					<span class="menu__line" aria-hidden="true"></span>
+					<a href="/la-carte#cocktails">Cocktails</a>
+					<span class="menu__line" aria-hidden="true"></span>
+				</nav>
+			</div>
+			<div class="menu__body">
+				<ul class="menu__dishes">
+					<li>
+						<figure class="photo"><img src="/images/carte-tapas.jpg" alt="Patatas bravas et tapas à partager" loading="lazy" /></figure>
+						<div class="menu__cap">
+							<h3>Patatas bravas <span>7&nbsp;€</span></h3>
+							<p>Sauce tomate pimentée, aïoli maison</p>
+						</div>
+					</li>
+					<li>
+						<figure class="photo"><img src="/images/carte-poisson.jpg" alt="Filet de loup et fenouil braisé" loading="lazy" /></figure>
+						<div class="menu__cap">
+							<h3>Filet de loup <span>26&nbsp;€</span></h3>
+							<p>Fenouil braisé, beurre blanc au&nbsp;citron</p>
+						</div>
+					</li>
+					<li>
+						<figure class="photo"><img src="/images/carte-cocktails.jpg" alt="Cocktails maison" loading="lazy" /></figure>
+						<div class="menu__cap">
+							<h3>Cocktails maison <span>dès 9&nbsp;€</span></h3>
+							<p>La&nbsp;Terrasse, Spritz, Hugo, Mojito…</p>
+						</div>
+					</li>
+				</ul>
+				<a class="reflet menu__btn" href="/la-carte">
+					<span>Voir toute la carte</span>
+					<span class="reflet__surface" aria-hidden="true"></span>
+					<span class="reflet__mirror" aria-hidden="true">Voir toute la carte</span>
+				</a>
+			</div>
+		</section>
+
+		<!-- 3. Le lieu -->
+		<section class="section place">
+			<figure class="photo place__big">
+				<img src="/images/table-lumiere.jpg" alt="" loading="lazy" />
+			</figure>
+			<div class="place__text">
+				<p class="script">Le lieu</p>
+				<h2 class="title">Sur le port</h2>
+				<p>
+					Une terrasse ouverte sur le port, les bateaux pour horizon et la lumière du Sud du matin
+					jusqu’au coucher du soleil.
+				</p>
+				<a class="btn btn--dark" href="/le-lieu">Visiter</a>
+			</div>
+			<figure class="photo place__small">
+				<img src="/images/cocktails-soleil.jpg" alt="" loading="lazy" />
+			</figure>
+		</section>
+
+		<!-- 4. Réserver une table -->
 		<section class="section booking" id="reserver">
 			<div class="booking__text">
 				<p class="script">À table</p>
@@ -94,33 +159,6 @@ import { site } from '../data/site';
 				<button class="btn btn--dark booking__submit" type="submit">Demander une réservation</button>
 				<p class="booking__note">Votre demande vous sera confirmée par téléphone.</p>
 			</form>
-		</section>
-
-		<!-- 3. La carte -->
-		<section class="band">
-			<p class="script">Faite maison</p>
-			<h2 class="title">La carte</h2>
-			<p>Tapas à&nbsp;partager, grillades, poissons et cocktails maison, à&nbsp;découvrir sur notre carte.</p>
-			<a class="btn btn--light" href="/la-carte">Voir la carte</a>
-		</section>
-
-		<!-- 4. Le lieu -->
-		<section class="section place">
-			<figure class="photo place__big">
-				<img src="/images/table-lumiere.jpg" alt="" loading="lazy" />
-			</figure>
-			<div class="place__text">
-				<p class="script">Le lieu</p>
-				<h2 class="title">Sur le port</h2>
-				<p>
-					Une terrasse ouverte sur le port, les bateaux pour horizon et la lumière du Sud du matin
-					jusqu’au coucher du soleil.
-				</p>
-				<a class="btn btn--dark" href="/le-lieu">Visiter</a>
-			</div>
-			<figure class="photo place__small">
-				<img src="/images/cocktails-soleil.jpg" alt="" loading="lazy" />
-			</figure>
 		</section>
 
 		<!-- 5. Avis Google -->
@@ -178,7 +216,8 @@ import { site } from '../data/site';
 			'.intro__text',
 			'.booking__text',
 			'.booking__form',
-			'.band',
+			'.menu__cats',
+			'.menu__cap',
 			'.place__text',
 			'.reviews',
 			'.signup__head',
@@ -197,6 +236,12 @@ import { site } from '../data/site';
 		document.querySelectorAll<HTMLElement>('main .photo').forEach((el, i) => {
 			el.dataset.anim = 'photo';
 			el.style.setProperty('--i', String(i % 2));
+		});
+		// Carte : la photo du bandeau se dézoome, les traits se tracent, puis les mots montent
+		document.querySelectorAll<HTMLElement>('.menu__bg').forEach((el) => (el.dataset.anim = 'zoom'));
+		document.querySelectorAll<HTMLElement>('.menu__cats > *').forEach((el, i) => {
+			el.dataset.anim = el.classList.contains('menu__line') ? 'line' : 'up';
+			el.style.setProperty('--i', String(i + 2));
 		});
 		['.footer__crest svg', '.footer__address', '.footer__contact', '.footer__social', '.footer__bottom'].forEach((sel, i) =>
 			document.querySelectorAll<HTMLElement>(sel).forEach((el) => {
@@ -236,9 +281,17 @@ import { site } from '../data/site';
 		{
 			const imgs = [...document.querySelectorAll<HTMLElement>('main .photo img')];
 			const hero = document.querySelector<HTMLElement>('.hero__content');
+			const menuBg = document.querySelector<HTMLElement>('.menu__bg');
 			let ticking = false;
 			const update = () => {
 				const vh = innerHeight;
+				if (menuBg) {
+					const r = menuBg.parentElement!.getBoundingClientRect();
+					if (r.bottom > 0 && r.top < vh) {
+						const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
+						menuBg.style.setProperty('--by', `${(p * -8).toFixed(2)}%`);
+					}
+				}
 				imgs.forEach((img) => {
 					const r = img.parentElement!.getBoundingClientRect();
 					if (r.bottom < 0 || r.top > vh) return;
@@ -307,6 +360,24 @@ import { site } from '../data/site';
 	}
 	.anim-on [data-anim='photo'].is-in img {
 		scale: 1;
+	}
+
+	/* Photo de bandeau : léger dézoom à l'arrivée */
+	.anim-on [data-anim='zoom'] {
+		scale: 1.15;
+		transition-duration: 2.4s;
+	}
+	.anim-on [data-anim='zoom'].is-in {
+		scale: 1;
+	}
+
+	/* Traits : se tracent depuis le mot voisin */
+	.anim-on [data-anim='line'] {
+		transform: scaleX(0);
+		transition-duration: 1.2s;
+	}
+	.anim-on [data-anim='line'].is-in {
+		transform: scaleX(1);
 	}
 
 
@@ -581,22 +652,143 @@ import { site } from '../data/site';
 		text-underline-offset: 6px;
 	}
 
-	/* ——— 3. La carte (bandeau) ——— */
-	.band {
-		padding: clamp(4rem, 10vw, 7rem) 1.5rem;
+	/* ——— 2. La carte : bandeau photo + catégories, puis sélection de plats ——— */
+	.menu {
 		background: var(--color-bleu-profond);
 		color: var(--color-ivoire);
-		text-align: center;
 	}
-	.band .script {
-		color: var(--color-sable);
+	.menu__banner {
+		position: relative;
+		display: grid;
+		align-items: center;
+		height: clamp(18rem, 34vw, 30rem);
+		overflow: hidden;
 	}
-	.band .title {
+	/* La photo dépasse un peu pour pouvoir glisser au défilement */
+	.menu__bg {
+		position: absolute;
+		top: -10%;
+		left: 0;
+		width: 100%;
+		height: 120%;
+		object-fit: cover;
+		object-position: 50% 50%;
+		translate: 0 var(--by, 0%);
+	}
+	/* Traits : le premier pousse depuis la gauche, le dernier depuis la droite */
+	.menu__line:first-child {
+		transform-origin: left;
+	}
+	.menu__line:last-child {
+		transform-origin: right;
+	}
+	/* Plats : la photo zoome doucement au survol */
+	.menu__dishes .photo img {
+		transition:
+			scale 2s cubic-bezier(0.22, 1, 0.36, 1),
+			transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	.menu__dishes li:hover .photo img {
+		transform: scale(1.06);
+	}
+	.menu__banner::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(rgb(0 0 0 / 0.38), rgb(0 0 0 / 0.48));
+	}
+	.menu__cats {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		gap: clamp(1rem, 2.4vw, 2rem);
+	}
+	.menu__line {
+		flex: 1;
+		height: 1px;
+		background: currentColor;
+		opacity: 0.75;
+	}
+	.menu__line:first-child,
+	.menu__line:last-child {
+		flex: 0.6;
+	}
+	.menu__cats a {
 		color: var(--color-ivoire);
+		font-size: clamp(1.5rem, 3.6vw, 3.25rem);
+		font-weight: 300;
+		letter-spacing: 0.06em;
+		line-height: 1;
+		text-transform: uppercase;
+		text-decoration: none;
+		white-space: nowrap;
+		transition: opacity 0.3s ease;
 	}
-	.band p:not(.script) {
-		max-width: 32rem;
-		margin: 1.25rem auto 0;
+	.menu__cats a:hover {
+		opacity: 0.75;
+	}
+	/* Ombres de feuillage posées sur le bleu */
+	.menu__body {
+		position: relative;
+		isolation: isolate;
+		background: var(--color-bleu-profond);
+	}
+	.menu__body::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: url('/images/ombre-feuillage.jpg') center / cover no-repeat;
+		mix-blend-mode: soft-light;
+		opacity: 0.7;
+		pointer-events: none;
+	}
+	.menu__body {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 5vw, 5rem) clamp(4rem, 8vw, 7rem);
+	}
+	.menu__dishes {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: clamp(1rem, 2vw, 1.75rem);
+		width: 100%;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.menu__dishes .photo {
+		aspect-ratio: 4 / 5;
+	}
+	.menu__cap {
+		margin-top: 1.25rem;
+	}
+	.menu__cap h3 {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 1rem;
+		margin: 0;
+		font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+		font-weight: 500;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+	.menu__cap h3 span {
+		color: var(--color-sable);
+		font-weight: 400;
+		letter-spacing: 0.04em;
+		white-space: nowrap;
+	}
+	.menu__cap p {
+		margin: 0.5rem 0 0;
+		opacity: 0.8;
+	}
+	.reflet.menu__btn {
+		margin-top: clamp(2.5rem, 5vw, 4rem);
+		color: var(--color-ivoire);
 	}
 
 	/* ——— 4. Le lieu ——— */
@@ -909,6 +1101,22 @@ import { site } from '../data/site';
 		}
 		.place__big {
 			min-height: 22rem;
+		}
+		.menu__dishes {
+			grid-template-columns: 1fr;
+			gap: 2.5rem;
+		}
+		.menu__dishes .photo {
+			aspect-ratio: 4 / 3;
+		}
+	}
+	@media (max-width: 700px) {
+		.menu__cats {
+			flex-direction: column;
+			gap: 1.1rem;
+		}
+		.menu__line {
+			display: none;
 		}
 	}
 	@media (max-width: 560px) {
