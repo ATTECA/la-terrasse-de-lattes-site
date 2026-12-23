@@ -28,7 +28,26 @@ import { site } from '../data/site';
 					ou un dîner qui s’étire tard dans la nuit.
 				</p>
 				<p>Tout est fait maison, avec les produits du marché et l’accent de la Méditerranée.</p>
-				<a class="btn btn--dark" href="/le-lieu">Découvrir le lieu</a>
+				<a class="reflet" href="/le-lieu">
+					<span>Découvrir le lieu</span>
+					<span class="reflet__surface" aria-hidden="true"></span>
+					<span class="reflet__mirror" aria-hidden="true">Découvrir le lieu</span>
+				</a>
+				<!-- Filtres « ondulation » du bouton Reflet -->
+				<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+					<filter id="ripple">
+						<feTurbulence type="turbulence" baseFrequency="0.015 0.22" numOctaves="1" seed="3" result="t">
+							<animate attributeName="baseFrequency" dur="4s" values="0.015 0.22;0.015 0.28;0.015 0.22" repeatCount="indefinite" />
+						</feTurbulence>
+						<feDisplacementMap in="SourceGraphic" in2="t" scale="2.5" />
+					</filter>
+					<filter id="ripple-strong">
+						<feTurbulence type="turbulence" baseFrequency="0.02 0.3" numOctaves="1" seed="3" result="t">
+							<animate attributeName="baseFrequency" dur="1.6s" values="0.02 0.3;0.02 0.4;0.02 0.3" repeatCount="indefinite" />
+						</feTurbulence>
+						<feDisplacementMap in="SourceGraphic" in2="t" scale="6" />
+					</filter>
+				</svg>
 			</div>
 			<figure class="photo intro__photo">
 				<img src="/images/table-soleil.jpg" alt="" loading="lazy" />
@@ -127,7 +146,7 @@ import { site } from '../data/site';
 				<div class="signup__head">
 					<p class="script">Bientôt</p>
 					<h2 class="title">Être prévenu<br />de&nbsp;l’ouverture</h2>
-					<p class="signup__text">Laissez-nous votre e-mail, nous vous écrirons dès que La&nbsp;Terrasse ouvre&nbsp;ses&nbsp;portes.</p>
+					<p class="signup__text">Laissez-nous votre e-mail&nbsp;: nous vous écrirons dès l’ouverture, puis pour les nouveautés de&nbsp;la&nbsp;carte et&nbsp;nos&nbsp;soirées.</p>
 				</div>
 				<span class="signup__sep" aria-hidden="true"></span>
 				<form class="signup__form" onsubmit="event.preventDefault()">
@@ -406,17 +425,74 @@ import { site } from '../data/site';
 	}
 
 	/* ——— 1. Bienvenue ——— */
+	/* Section agrandie ; la photo va jusqu'au bord droit de l'écran */
 	.intro {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: 1fr 1.15fr;
 		align-items: center;
-		gap: clamp(2rem, 6vw, 6rem);
+		gap: clamp(2.5rem, 5vw, 5rem);
+		max-width: none;
+		padding-right: 0;
+		padding-left: clamp(1.25rem, 5vw, 3rem);
+	}
+	/* Le texte est centré dans sa moitié : pas de grand vide sur les grands écrans */
+	.intro__text {
+		justify-self: center;
+		max-width: 38rem;
+	}
+	.intro .script {
+		font-size: clamp(2.25rem, 5vw, 3.5rem);
+	}
+	.intro .title {
+		font-size: clamp(2.25rem, 5vw, 4rem);
 	}
 	.intro__text p:not(.script) {
-		max-width: 30rem;
+		max-width: 36rem;
+		font-size: clamp(1rem, 1.35vw, 1.2rem);
 	}
 	.intro__photo {
 		aspect-ratio: 4 / 5;
+		max-height: 58rem;
+		width: 100%;
+	}
+	/* Bouton « Reflet » (preview/boutons, n° 3) : le texte se reflète sous une ligne d'eau */
+	.reflet {
+		--ease: cubic-bezier(0.22, 1, 0.36, 1);
+		display: inline-flex;
+		flex-direction: column;
+		align-items: center;
+		margin-top: 2.5rem;
+		padding: 0.6rem 0 0.5rem;
+		font-size: clamp(1.05rem, 1.7vw, 1.4rem);
+		font-weight: 500;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		white-space: nowrap;
+		color: var(--color-bleu-profond);
+		text-decoration: none;
+	}
+	.reflet__surface {
+		width: 100%;
+		height: 1px;
+		margin: 0.7rem 0 0.2rem;
+		background: currentColor;
+		opacity: 0.6;
+		transition: opacity 0.5s var(--ease);
+	}
+	.reflet__mirror {
+		scale: 1 -1;
+		opacity: 0.32;
+		-webkit-mask: linear-gradient(to top, #000 10%, transparent 95%);
+		mask: linear-gradient(to top, #000 10%, transparent 95%);
+		filter: url(#ripple);
+		transition: opacity 0.5s var(--ease);
+	}
+	.reflet:hover .reflet__mirror {
+		filter: url(#ripple-strong);
+		opacity: 0.5;
+	}
+	.reflet:hover .reflet__surface {
+		opacity: 1;
 	}
 
 	/* ——— 2. Réserver une table ——— */
@@ -815,6 +891,9 @@ import { site } from '../data/site';
 
 	/* ——— Tablette / mobile ——— */
 	@media (max-width: 900px) {
+		.intro__text {
+			padding-right: clamp(1.25rem, 5vw, 3rem);
+		}
 		.intro,
 		.booking,
 		.signup__band {
