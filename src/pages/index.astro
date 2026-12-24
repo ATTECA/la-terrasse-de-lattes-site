@@ -111,46 +111,40 @@ import { site } from '../data/site';
 			</div>
 		</section>
 
-		<!-- 4. Réserver une table -->
-		<section class="section booking" id="reserver">
-			<div class="booking__text">
-				<p class="script">À table</p>
-				<h2 class="title">Réserver<br />une table</h2>
-				<p>Un déjeuner au soleil, un dîner en terrasse ou une grande tablée entre amis&nbsp;: dites-nous quand vous venez, nous vous gardons une place.</p>
-				<p class="booking__call">
-					Vous préférez appeler&nbsp;?<br />
-					<a href={site.phoneHref}>{site.phone}</a>
-				</p>
+		<!-- 4. Réserver une table : couverts, jour, créneau (d'après les horaires) sur fond Bleu Profond aux coquillages -->
+		<section class="resa" id="reserver">
+			<div class="resa__inner">
+				<div class="resa__head">
+					<h2 class="title">Réserver<br />une table</h2>
+					<p class="resa__recap" data-recap>2 personnes · choisissez un jour</p>
+				</div>
+				<form class="resa__form" onsubmit="event.preventDefault()">
+					<!-- TODO : brancher l'envoi de la demande (e-mail au restaurant) -->
+					<fieldset>
+						<legend><b>01</b> Combien êtes-vous&nbsp;?</legend>
+						<div class="resa__chips">
+							{[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+								<label class="chip chip--round"><input type="radio" name="personnes" value={n} checked={n === 2} /><span>{n}</span></label>
+							))}
+							<label class="chip"><input type="radio" name="personnes" value="9+" /><span>9 et +</span></label>
+						</div>
+					</fieldset>
+					<fieldset>
+						<legend><b>02</b> Quel jour&nbsp;?</legend>
+						<div class="resa__days" data-days></div>
+					</fieldset>
+					<fieldset>
+						<legend><b>03</b> À quelle heure&nbsp;?</legend>
+						<div class="resa__slots" data-slots><p class="resa__hint">Choisissez d’abord un jour.</p></div>
+					</fieldset>
+					<fieldset class="resa__who">
+						<legend><b>04</b> Vos coordonnées</legend>
+						<label class="resa__field"><span>Nom</span><input type="text" autocomplete="name" required /></label>
+						<label class="resa__field"><span>Téléphone</span><input type="tel" autocomplete="tel" required /></label>
+					</fieldset>
+					<button class="btn btn--light maree" type="submit"><span>Demander une réservation</span></button>
+				</form>
 			</div>
-
-			<form class="booking__form" onsubmit="event.preventDefault()">
-				<!-- TODO : brancher l'envoi de la demande (e-mail au restaurant) -->
-				<label class="field">
-					<span>Date</span>
-					<input type="date" name="date" required />
-				</label>
-				<label class="field">
-					<span>Heure</span>
-					<input type="time" name="heure" required />
-				</label>
-				<label class="field">
-					<span>Personnes</span>
-					<select name="personnes" required>
-						{[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <option value={n} selected={n === 2}>{n}</option>)}
-						<option value="9+">Plus de 8</option>
-					</select>
-				</label>
-				<label class="field">
-					<span>Nom</span>
-					<input type="text" name="nom" autocomplete="name" required />
-				</label>
-				<label class="field field--wide">
-					<span>Téléphone</span>
-					<input type="tel" name="telephone" autocomplete="tel" required />
-				</label>
-				<button class="btn btn--dark booking__submit" type="submit">Demander une réservation</button>
-				<p class="booking__note">Votre demande vous sera confirmée par téléphone.</p>
-			</form>
 		</section>
 
 		<!-- 5. Les rendez-vous (actualités / événements) — TODO : page dédiée, liens provisoires -->
@@ -258,8 +252,6 @@ import { site } from '../data/site';
 		// Groupes dont les enfants apparaissent l'un après l'autre
 		const groups = [
 			'.intro__text',
-			'.booking__text',
-			'.booking__form',
 			'.menu__cats',
 			'.menu__cap',
 			'.news__head',
@@ -499,6 +491,95 @@ import { site } from '../data/site';
 
 </style>
 
+<script>
+	// ——— Réservation : jours et créneaux, d'après les horaires de site.ts ———
+	// Créneaux de service resserrés : midi 12h–14h, soir 19h–22h (à confirmer avec le client).
+	const lunch = ['12:00', '12:30', '13:00', '13:30', '14:00'];
+	const evening = ['19:00', '19:30', '20:00', '20:30', '21:00', '21:30', '22:00'];
+	// 0 = dimanche … 6 = samedi
+	const plan: Record<number, { midi: string[]; soir: string[] }> = {
+		0: { midi: lunch, soir: [] },
+		1: { midi: [], soir: [] },
+		2: { midi: [], soir: evening },
+		3: { midi: [], soir: evening },
+		4: { midi: [], soir: evening },
+		5: { midi: [], soir: evening },
+		6: { midi: lunch, soir: evening },
+	};
+	const fmtDay = new Intl.DateTimeFormat('fr-FR', { weekday: 'short' });
+	const fmtLong = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+	document.querySelectorAll<HTMLElement>('.resa').forEach((sec, n) => {
+	const daysEl = sec.querySelector<HTMLElement>('[data-days]');
+	const slotsEl = sec.querySelector<HTMLElement>('[data-slots]');
+	const recap = sec.querySelector<HTMLElement>('[data-recap]');
+	const state = { p: '2', day: '', time: '' };
+
+	const updateRecap = () => {
+		if (!recap) return;
+		const p = state.p === '9+' ? 'Plus de 8 personnes' : `${state.p} personne${state.p === '1' ? '' : 's'}`;
+		recap.textContent = [p, state.day || 'choisissez un jour', state.time].filter(Boolean).join(' · ');
+	};
+
+	if (daysEl && slotsEl) {
+		const today = new Date();
+		for (let i = 0; i < 8; i++) {
+			const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+			const open = plan[d.getDay()].midi.length + plan[d.getDay()].soir.length > 0;
+			const lab = document.createElement('label');
+			lab.className = 'day' + (open ? '' : ' day--off');
+			lab.innerHTML = `<input type="radio" name="d2-${n}" ${open ? '' : 'disabled'} /><span><small>${fmtDay.format(d).replace('.', '')}</small><b>${d.getDate()}</b>${open ? '<i class="day__sea" aria-hidden="true"><i class="day__sun"></i><i class="day__glint"></i></i>' : '<small>fermé</small>'}</span>`;
+			lab.querySelector('input')!.addEventListener('change', () => {
+				state.day = fmtLong.format(d);
+				state.time = '';
+				const { midi, soir } = plan[d.getDay()];
+				slotsEl.innerHTML = [
+					['Midi', midi],
+					['Soir', soir],
+				]
+					.filter(([, s]) => (s as string[]).length)
+					.map(
+						([name, s]) =>
+							`<div class="slots__row"><p>${name}</p><div>${(s as string[])
+								.map((t) => `<label class="chip"><input type="radio" name="t2-${n}" value="${t}" /><span>${t.replace(':', 'h')}</span></label>`)
+								.join('')}</div></div>`,
+					)
+					.join('');
+				slotsEl.querySelectorAll<HTMLInputElement>('input').forEach((inp) =>
+					inp.addEventListener('change', () => {
+						state.time = inp.value.replace(':', 'h');
+						updateRecap();
+					}),
+				);
+				updateRecap();
+			});
+			daysEl.append(lab);
+		}
+		sec.querySelectorAll<HTMLInputElement>('input[name="personnes"]').forEach((inp) =>
+			inp.addEventListener('change', () => {
+				state.p = inp.value;
+				updateRecap();
+			}),
+		);
+	}
+
+	});
+
+	// Apparition du formulaire
+	if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		const ioResa = new IntersectionObserver(
+			(entries) =>
+				entries.forEach((e) => {
+					if (e.isIntersecting) {
+						e.target.classList.add('is-in');
+						ioResa.unobserve(e.target);
+					}
+				}),
+			{ threshold: 0.2 },
+		);
+		document.querySelectorAll('.resa').forEach((el) => ioResa.observe(el));
+	}
+</script>
+
 <style>
 	.first-screen {
 		display: flex;
@@ -667,84 +748,355 @@ import { site } from '../data/site';
 		opacity: 1;
 	}
 
-	/* ——— 2. Réserver une table ——— */
-	.booking {
+	/* ——— 4. Réserver une table ——— */
+	.resa {
+		position: relative;
+		isolation: isolate;
+		background: var(--color-bleu-profond);
+		color: var(--color-ivoire);
+	}
+	.resa::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: var(--color-bleu-cotier);
+		opacity: 0.35;
+		-webkit-mask: url('/images/coquillages.png') center top / auto 1300px repeat-y;
+		mask: url('/images/coquillages.png') center top / auto 1300px repeat-y;
+	}
+	.resa__inner {
 		display: grid;
-		grid-template-columns: 1fr 1.1fr;
-		align-items: center;
-		gap: clamp(2.5rem, 7vw, 7rem);
-		border-top: 1px solid rgb(7 59 85 / 0.12);
+		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+		gap: clamp(2.5rem, 6vw, 6rem);
+		max-width: 75rem;
+		margin: 0 auto;
+		padding: clamp(4rem, 9vw, 7rem) clamp(1.25rem, 5vw, 3rem);
 	}
-	.booking__text p:not(.script) {
-		max-width: 28rem;
+	.resa .script {
+		color: var(--color-sable);
 	}
-	.booking__call {
-		margin-top: 2rem;
+	.resa .title {
+		color: var(--color-ivoire);
+	}
+	.resa__head {
+		position: sticky;
+		top: 2rem;
+		align-self: start;
+	}
+	.resa__recap {
+		margin: 2rem 0 0;
+		padding-top: 1rem;
+		border-top: 1px solid rgb(216 197 165 / 0.4);
+		font-size: 0.8rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--color-sable);
+	}
+	.resa__form fieldset {
+		margin: 0 0 2.5rem;
+		padding: 0;
+		border: 0;
+	}
+	.resa__form legend {
+		margin-bottom: 1rem;
 		font-size: 0.75rem;
 		font-weight: 500;
-		letter-spacing: 0.12em;
+		letter-spacing: 0.14em;
 		text-transform: uppercase;
+	}
+	.resa__form legend b {
+		margin-right: 0.75rem;
+		font-weight: 300;
+		color: var(--color-sable);
+	}
+	.resa__chips,
+	.resa__days,
+	.resa :global(.slots__row > div) {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+	}
+	.resa :global(.chip),
+	.resa :global(.day) {
+		position: relative;
+		cursor: pointer;
+	}
+	.resa :global(.chip input),
+	.resa :global(.day input) {
+		position: absolute;
+		opacity: 0;
+		pointer-events: none;
+	}
+	.resa :global(.chip span) {
+		display: grid;
+		place-items: center;
+		min-width: 3rem;
+		height: 3rem;
+		padding: 0 1rem;
+		border: 1px solid rgb(246 242 233 / 0.35);
+		border-radius: 999px;
+		font-size: 0.85rem;
+		transition:
+			background 0.25s,
+			color 0.25s,
+			border-color 0.25s;
+	}
+	.resa :global(.chip--round span) {
+		padding: 0;
+	}
+	.resa :global(.chip:hover span) {
+		border-color: var(--color-ivoire);
+	}
+	.resa :global(.chip input:checked + span),
+	.resa :global(.day input:checked + span) {
+		background: var(--color-ivoire);
+		border-color: var(--color-ivoire);
 		color: var(--color-bleu-profond);
 	}
-	.booking__call a {
-		display: inline-block;
-		margin-top: 0.35rem;
-		font-size: 1.35rem;
-		font-weight: 300;
-		letter-spacing: 0.08em;
-		color: inherit;
-		text-decoration: none;
+	.resa :global(.chip input:focus-visible + span),
+	.resa :global(.day input:focus-visible + span) {
+		outline: 2px solid var(--color-sable);
+		outline-offset: 2px;
 	}
-	.booking__form {
+	.resa :global(.day span) {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		width: 3.6rem;
+		padding: 0.7rem 0 0.6rem;
+		border: 1px solid rgb(246 242 233 / 0.35);
+		transition:
+			background 0.25s,
+			color 0.25s;
+	}
+	.resa :global(.day small) {
+		min-height: 1em;
+		font-size: 0.65rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+	.resa :global(.day b) {
+		font-size: 1.5rem;
+		font-weight: 300;
+		line-height: 1.3;
+	}
+	.resa :global(.day:hover span) {
+		border-color: var(--color-ivoire);
+	}
+	/* Survol : « Soleil couchant », le soleil sort de l'horizon sous la date et se reflète */
+	.resa :global(.day__sea) {
+		position: relative;
+		display: block;
+		width: 1.8rem;
+		height: 1em;
+		font-style: normal;
+	}
+	.resa :global(.day__sea::after) {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 0.55rem;
+		height: 1px;
+		background: currentColor;
+		opacity: 0.35;
+		transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	.resa :global(.day__sun) {
+		position: absolute;
+		left: 50%;
+		bottom: calc(100% - 0.55rem);
+		width: 1rem;
+		height: 0.5rem;
+		overflow: hidden;
+		translate: -50% 0;
+	}
+	.resa :global(.day__sun::before) {
+		content: '';
+		position: absolute;
+		inset: 0 0 auto;
+		height: 1rem;
+		border-radius: 50%;
+		background: var(--color-sable);
+		translate: 0 100%;
+		transition: translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	.resa :global(.day__glint) {
+		position: absolute;
+		left: 50%;
+		top: 0.75rem;
+		width: 1.2rem;
+		height: 0.4rem;
+		translate: -50% 0;
+		background:
+			linear-gradient(var(--color-sable), var(--color-sable)) 50% 0 / 70% 1px no-repeat,
+			linear-gradient(var(--color-sable), var(--color-sable)) 50% 50% / 45% 1px no-repeat,
+			linear-gradient(var(--color-sable), var(--color-sable)) 50% 100% / 22% 1px no-repeat;
+		opacity: 0;
+		scale: 0.3 1;
+		transition:
+			opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s,
+			scale 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+	}
+	.resa :global(.day:hover .day__sea::after),
+	.resa :global(.day input:checked + span .day__sea::after) {
+		opacity: 1;
+	}
+	.resa :global(.day:hover .day__sun::before),
+	.resa :global(.day input:checked + span .day__sun::before) {
+		translate: 0 0;
+	}
+	.resa :global(.day:hover .day__glint),
+	.resa :global(.day input:checked + span .day__glint) {
+		opacity: 1;
+		scale: 1 1;
+	}
+	.resa :global(.day span) {
+		padding-bottom: 0.9rem;
+	}
+	.resa :global(.day--off) {
+		cursor: default;
+	}
+	.resa :global(.day--off span) {
+		opacity: 0.35;
+		border-style: dashed;
+	}
+	.resa :global(.slots__row) {
+		display: grid;
+		grid-template-columns: 4rem 1fr;
+		align-items: start;
+		gap: 1rem;
+		margin-bottom: 1rem;
+	}
+	.resa :global(.slots__row p) {
+		margin: 0.9rem 0 0;
+		font-family: var(--font-script);
+		font-size: 1.4rem;
+		color: var(--color-sable);
+	}
+	.resa :global(.slots__row .chip span) {
+		min-width: 4.5rem;
+		height: 2.6rem;
+		font-size: 0.8rem;
+	}
+	.resa__hint {
+		margin: 0;
+		font-size: 0.85rem;
+		opacity: 0.6;
+	}
+	.resa__who {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
-		gap: 1.75rem 2rem;
+		gap: 1.5rem 2rem;
 	}
-	.field {
+	.resa__who legend {
+		grid-column: 1 / -1;
+	}
+	.resa__field {
 		display: flex;
 		flex-direction: column;
 		gap: 0.35rem;
-		border-bottom: 1px solid var(--color-bleu-profond);
+		border-bottom: 1px solid rgb(246 242 233 / 0.5);
 	}
-	.field--wide {
-		grid-column: 1 / -1;
-	}
-	.field span {
+	.resa__field span {
 		font-size: 0.7rem;
 		font-weight: 600;
 		letter-spacing: 0.12em;
 		text-transform: uppercase;
-		color: var(--color-bleu-profond);
+		color: var(--color-sable);
 	}
-	.field input,
-	.field select {
+	.resa__field input {
 		padding: 0.5rem 0 0.7rem;
 		border: 0;
 		background: transparent;
-		font: inherit;
 		font-size: 1rem;
-		color: var(--color-encre);
 	}
-	.field input:focus,
-	.field select:focus {
+	.resa__field input:focus {
 		outline: none;
 	}
-	.field:focus-within {
-		border-bottom-width: 2px;
+	.resa__form > .btn {
+		margin-top: 0;
 	}
-	.booking__submit {
-		grid-column: 1 / -1;
-		justify-self: start;
-		margin-top: 0.5rem;
+	:global(.anim-on) .resa fieldset,
+	:global(.anim-on) .resa__form > .btn {
+		opacity: 0;
+		translate: 0 1.5rem;
+		transition:
+			opacity 0.8s,
+			translate 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+	:global(.anim-on) .resa.is-in fieldset,
+	:global(.anim-on) .resa.is-in .resa__form > .btn {
+		opacity: 1;
+		translate: 0 0;
+	}
+	.resa fieldset:nth-child(2) {
+		transition-delay: 0.12s;
+	}
+	.resa fieldset:nth-child(3) {
+		transition-delay: 0.24s;
+	}
+	.resa fieldset:nth-child(4) {
+		transition-delay: 0.36s;
+	}
+	.resa__form > .btn {
+		transition-delay: 0.48s;
+	}
+
+	/* Marée : le fond monte avec un bord en vague qui avance */
+	.btn--light.maree:hover,
+	.btn--light.maree:focus-visible {
+		background: none;
+		color: var(--color-ivoire);
+	}
+	.maree {
+		position: relative;
+		overflow: hidden;
+		isolation: isolate;
 		background: none;
 		font-family: inherit;
 		cursor: pointer;
 	}
-	.booking__note {
-		grid-column: 1 / -1;
-		margin: -0.75rem 0 0;
-		font-size: 0.8rem;
-		opacity: 0.7;
+	.maree span {
+		position: relative;
+		z-index: 1;
+		transition: color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	.maree::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: -40px;
+		right: -40px;
+		height: calc(100% + 10px);
+		background: currentColor;
+		-webkit-mask:
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5 V10 H0Z' fill='%23000'/%3E%3C/svg%3E") 0 0 / 40px 10px repeat-x,
+			linear-gradient(#000, #000) 0 10px / 100% 100% no-repeat;
+		mask:
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5 V10 H0Z' fill='%23000'/%3E%3C/svg%3E") 0 0 / 40px 10px repeat-x,
+			linear-gradient(#000, #000) 0 10px / 100% 100% no-repeat;
+		translate: 0 100%;
+		transition: translate 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+		will-change: translate, transform;
+	}
+	.maree:hover::before,
+	.maree:focus-visible::before {
+		translate: 0 -10px;
+		animation: tide 1.6s linear infinite;
+	}
+	@keyframes tide {
+		from {
+			transform: translateX(-40px);
+		}
+		to {
+			transform: translateX(0);
+		}
+	}
+	.btn--light.maree:hover span,
+	.btn--light.maree:focus-visible span {
+		color: var(--color-bleu-profond);
 	}
 	.link {
 		font-size: 0.75rem;
@@ -1379,11 +1731,16 @@ import { site } from '../data/site';
 
 	/* ——— Tablette / mobile ——— */
 	@media (max-width: 900px) {
+		.resa__inner {
+			grid-template-columns: 1fr;
+		}
+		.resa__head {
+			position: static;
+		}
 		.intro__text {
 			padding-right: clamp(1.25rem, 5vw, 3rem);
 		}
 		.intro,
-		.booking,
 		.signup__band {
 			grid-template-columns: 1fr;
 		}
@@ -1411,14 +1768,14 @@ import { site } from '../data/site';
 		}
 	}
 	@media (max-width: 560px) {
+		.resa__who {
+			grid-template-columns: 1fr;
+		}
 		.signup__row {
 			flex-wrap: wrap;
 		}
 		.signup__row input {
 			flex-basis: 100%;
-		}
-		.booking__form {
-			grid-template-columns: 1fr;
 		}
 	}
 </style>
