@@ -100,23 +100,15 @@ import { site } from '../data/site';
 			</div>
 		</section>
 
-		<!-- 3. Le lieu -->
-		<section class="section place">
-			<figure class="photo place__big">
-				<img src="/images/table-lumiere.jpg" alt="" loading="lazy" />
-			</figure>
-			<div class="place__text">
-				<p class="script">Le lieu</p>
+		<!-- 3. Notre terrasse : ancre en filigrane, lignes qui glissent comme l'eau, bouton « Les pieds dans l'eau » -->
+		<section class="terrace terrace--ancre terrace--b">
+			<span class="terrace__illus" aria-hidden="true"></span>
+			<div class="terrace__head">
+				<p class="script">Notre terrasse</p>
 				<h2 class="title">Sur le port</h2>
-				<p>
-					Une terrasse ouverte sur le port, les bateaux pour horizon et la lumière du Sud du matin
-					jusqu’au coucher du soleil.
-				</p>
-				<a class="btn btn--dark" href="/le-lieu">Visiter</a>
+				<p class="terrace__text">Une terrasse ouverte sur le port, les bateaux pour horizon et la lumière du Sud du&nbsp;matin jusqu’au coucher du&nbsp;soleil.</p>
+				<a class="wbtn wbtn--pieds terrace__btn" href="/le-lieu"><span>Découvrir la terrasse</span></a>
 			</div>
-			<figure class="photo place__small">
-				<img src="/images/cocktails-soleil.jpg" alt="" loading="lazy" />
-			</figure>
 		</section>
 
 		<!-- 4. Réserver une table -->
@@ -161,7 +153,59 @@ import { site } from '../data/site';
 			</form>
 		</section>
 
-		<!-- 5. Avis Google -->
+		<!-- 5. Les rendez-vous (actualités / événements) — TODO : page dédiée, liens provisoires -->
+		<section class="news">
+			<div class="news__head">
+				<div>
+					<p class="script">À venir</p>
+					<h2 class="title">Les rendez-vous</h2>
+				</div>
+				<a class="btn btn--dark" href="#">Tous les rendez-vous</a>
+			</div>
+			<ul class="news__list">
+				<li class="news__card">
+					<a href="#">
+						<figure class="photo"><img src="/images/news-tapas.jpg" alt="Tapas à partager" loading="lazy" /></figure>
+						<div class="news__body">
+							<span class="news__frame" aria-hidden="true"></span>
+							<div class="news__box">
+								<h3>Les soirées tapas</h3>
+								<p>Tapas à&nbsp;partager, cocktails maison et&nbsp;musique douce&nbsp;: nos soirées sur le&nbsp;port.</p>
+								<svg class="news__arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
+							</div>
+						</div>
+					</a>
+				</li>
+				<li class="news__card">
+					<a href="/la-carte">
+						<figure class="photo"><img src="/images/news-ete.jpg" alt="Assiettes de la carte d’été" loading="lazy" /></figure>
+						<div class="news__body">
+							<span class="news__frame" aria-hidden="true"></span>
+							<div class="news__box">
+								<h3>La carte d’été</h3>
+								<p>Poissons grillés, légumes du soleil et&nbsp;nouvelles tapas&nbsp;: les nouveautés de la&nbsp;saison.</p>
+								<svg class="news__arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
+							</div>
+						</div>
+					</a>
+				</li>
+				<li class="news__card">
+					<a href="/traiteur">
+						<figure class="photo"><img src="/images/news-traiteur.jpg" alt="Tapas du traiteur" loading="lazy" /></figure>
+						<div class="news__body">
+							<span class="news__frame" aria-hidden="true"></span>
+							<div class="news__box">
+								<h3>Le traiteur</h3>
+								<p>Anniversaire, mariage ou repas d’équipe&nbsp;: nos tapas et&nbsp;nos plats s’invitent chez&nbsp;vous.</p>
+								<svg class="news__arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
+							</div>
+						</div>
+					</a>
+				</li>
+			</ul>
+		</section>
+
+		<!-- 6. Avis Google -->
 		<section class="reviews" id="avis">
 			<p class="script">Merci</p>
 			<h2 class="title">Ce qu’en disent<br />nos clients</h2>
@@ -175,7 +219,7 @@ import { site } from '../data/site';
 			</a>
 		</section>
 
-		<!-- 6. Être prévenu de l'ouverture -->
+		<!-- 7. Être prévenu de l'ouverture -->
 		<section class="signup" id="ouverture">
 			<div class="signup__band">
 				<div class="signup__head">
@@ -218,7 +262,8 @@ import { site } from '../data/site';
 			'.booking__form',
 			'.menu__cats',
 			'.menu__cap',
-			'.place__text',
+			'.news__head',
+			'.news__box',
 			'.reviews',
 			'.signup__head',
 			'.signup__form',
@@ -236,6 +281,18 @@ import { site } from '../data/site';
 		document.querySelectorAll<HTMLElement>('main .photo').forEach((el, i) => {
 			el.dataset.anim = 'photo';
 			el.style.setProperty('--i', String(i % 2));
+		});
+		// Terrasse : l'illustration éclot lentement
+		// Lignes de la terrasse : arrivent vite en sens alternés, puis dérivent très lentement (comme l'eau)
+		document.querySelectorAll<HTMLElement>('.terrace__head').forEach((g) =>
+			[...g.children].forEach((el, i) => {
+				(el as HTMLElement).dataset.anim = ['flow-r', 'flow-l', 'flow-l', 'flow-r'][i] ?? 'flow-r';
+				(el as HTMLElement).style.setProperty('--i', String(i));
+			}),
+		);
+		document.querySelectorAll<HTMLElement>('.terrace__illus').forEach((el) => {
+			el.dataset.anim = 'branch';
+			el.style.setProperty('--i', '1');
 		});
 		// Carte : la photo du bandeau se dézoome, les traits se tracent, puis les mots montent
 		document.querySelectorAll<HTMLElement>('.menu__bg').forEach((el) => (el.dataset.anim = 'zoom'));
@@ -360,6 +417,52 @@ import { site } from '../data/site';
 	}
 	.anim-on [data-anim='photo'].is-in img {
 		scale: 1;
+	}
+
+	/* Comme l'eau : la ligne arrive vite d'un côté, freine net, puis glisse si lentement qu'elle semble immobile */
+	.anim-on [data-anim^='flow'] {
+		opacity: 0;
+		will-change: translate, opacity;
+	}
+	.anim-on [data-anim='flow-r'].is-in {
+		animation: flow-r 26s both;
+		animation-delay: calc(var(--i, 0) * 140ms);
+	}
+	.anim-on [data-anim='flow-l'].is-in {
+		animation: flow-l 26s both;
+		animation-delay: calc(var(--i, 0) * 140ms);
+	}
+	@keyframes flow-r {
+		0% {
+			opacity: 0;
+			translate: -16vw 0;
+			animation-timing-function: cubic-bezier(0.16, 0.9, 0.2, 1);
+		}
+		7% {
+			opacity: 1;
+			translate: -0.75rem 0;
+			animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1);
+		}
+		100% {
+			opacity: 1;
+			translate: 0 0;
+		}
+	}
+	@keyframes flow-l {
+		0% {
+			opacity: 0;
+			translate: 16vw 0;
+			animation-timing-function: cubic-bezier(0.16, 0.9, 0.2, 1);
+		}
+		7% {
+			opacity: 1;
+			translate: 0.75rem 0;
+			animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1);
+		}
+		100% {
+			opacity: 1;
+			translate: 0 0;
+		}
 	}
 
 	/* Photo de bandeau : léger dézoom à l'arrivée */
@@ -791,26 +894,221 @@ import { site } from '../data/site';
 		color: var(--color-ivoire);
 	}
 
-	/* ——— 4. Le lieu ——— */
-	.place {
+	/* ——— 3. Notre terrasse : bande simple, grande illustration en filigrane (comme le coq du site Benoit) ——— */
+	/* Aligné sur les photos de la carte au-dessus : moins de vide à gauche */
+	.terrace {
+		position: relative;
+		overflow: hidden;
+		padding: clamp(3.5rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 5rem);
+		background: var(--color-blanc);
+	}
+	.terrace__head {
+		display: inline-flex;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.terrace > :not(.terrace__illus) {
+		position: relative;
+		z-index: 1;
+	}
+	.terrace__text {
+		margin: 1.1rem 0 0;
+	}
+	/* Une phrase courte : sur une seule ligne dès qu'il y a la place */
+	@media (min-width: 1100px) {
+		.terrace__text {
+			white-space: nowrap;
+		}
+	}
+	.terrace__btn {
+		margin-top: 1.75rem;
+	}
+	/* Bouton « Les pieds dans l'eau » (preview/boutons, n° 1) */
+	.wbtn {
+		--ease: cubic-bezier(0.22, 1, 0.36, 1);
+		position: relative;
+		display: inline-flex;
+		padding: 1.05rem 2.25rem;
+		border: 1px solid currentColor;
+		color: var(--color-bleu-profond);
+		font-size: 0.72rem;
+		font-weight: 500;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		text-decoration: none;
+		white-space: nowrap;
+		overflow: hidden;
+		isolation: isolate;
+	}
+	.wbtn span {
+		position: relative;
+		z-index: 1;
+		transition: color 0.5s var(--ease);
+	}
+	/* L'eau : un bord en vague qui avance (translate, plus léger à animer) */
+	.wbtn::before {
+		content: '';
+		position: absolute;
+		left: -40px;
+		right: 0;
+		height: calc(100% + 10px);
+		background: currentColor;
+		-webkit-mask:
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5 V10 H0Z' fill='%23000'/%3E%3C/svg%3E") 0 0 / 40px 10px repeat-x,
+			linear-gradient(#000, #000) 0 10px / 100% 100% no-repeat;
+		mask:
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5 V10 H0Z' fill='%23000'/%3E%3C/svg%3E") 0 0 / 40px 10px repeat-x,
+			linear-gradient(#000, #000) 0 10px / 100% 100% no-repeat;
+		transition:
+			top 0.9s var(--ease),
+			opacity 0.6s var(--ease);
+	}
+	@keyframes wave-run {
+		to {
+			translate: 40px 0;
+		}
+	}
+	.wbtn:hover span,
+	.wbtn:focus-visible span {
+		color: var(--color-blanc);
+	}
+	/* 1 · Les pieds dans l'eau : l'eau clapote déjà au pied du bouton, monte au survol */
+	.wbtn--pieds::before {
+		top: calc(100% - 9px);
+		opacity: 0.35;
+		animation: wave-run 3s linear infinite;
+	}
+	.wbtn--pieds:hover::before,
+	.wbtn--pieds:focus-visible::before {
+		top: -10px;
+		opacity: 1;
+		animation-duration: 1.6s;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.wbtn::before {
+			animation: none !important;
+		}
+	}
+	/* B : le bouton se cale sous la fin de la phrase */
+	.terrace--b .terrace__btn {
+		align-self: flex-end;
+	}
+	/* L'illustration est teintée en Sable par un masque */
+	.terrace__illus {
+		position: absolute;
+		z-index: 0;
+		background: var(--color-sable);
+		-webkit-mask: var(--illus) center / contain no-repeat;
+		mask: var(--illus) center / contain no-repeat;
+		opacity: 0.5;
+		pointer-events: none;
+	}
+	/* Ancre très claire, qui s'efface vers le bas (comme le coq du site Benoit) */
+	.terrace--ancre .terrace__illus {
+		--illus: url('/images/illus/ancre-port.png');
+		top: -18%;
+		right: clamp(1rem, 6vw, 6rem);
+		height: 150%;
+		aspect-ratio: 583 / 613;
+		rotate: 10deg;
+		opacity: 0.32;
+		-webkit-mask:
+			var(--illus) center / contain no-repeat,
+			linear-gradient(#000 25%, transparent 95%);
+		-webkit-mask-composite: source-in;
+		mask:
+			var(--illus) center / contain no-repeat,
+			linear-gradient(#000 25%, transparent 95%);
+		mask-composite: intersect;
+	}
+
+	/* ——— 5. Les rendez-vous : cartes photo, encadré blanc qui chevauche la photo, filet doré décalé ——— */
+	.news {
+		padding: clamp(4rem, 9vw, 7rem) max(clamp(1.25rem, 5vw, 3rem), calc((100% - 80rem) / 2));
+		background: var(--color-blanc);
+	}
+	.news__head {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 1.5rem 3rem;
+		flex-wrap: wrap;
+		margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+	}
+	.news__list {
 		display: grid;
-		grid-template-columns: 1.3fr 1fr;
-		grid-template-areas:
-			'big text'
-			'big small';
-		gap: clamp(1.5rem, 4vw, 3rem);
+		grid-template-columns: repeat(3, 1fr);
+		gap: clamp(1.5rem, 3vw, 2.5rem);
+		margin: 0;
+		padding: 0;
+		list-style: none;
 	}
-	.place__big {
-		grid-area: big;
-		min-height: 32rem;
+	.news__card a {
+		display: block;
+		color: inherit;
+		text-decoration: none;
 	}
-	.place__text {
-		grid-area: text;
-		align-self: end;
+	.news__card .photo {
+		aspect-ratio: 4 / 3.4;
 	}
-	.place__small {
-		grid-area: small;
-		aspect-ratio: 4 / 3;
+	.news__card .photo img {
+		transition:
+			scale 2s cubic-bezier(0.22, 1, 0.36, 1),
+			transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	.news__card a:hover .photo img {
+		transform: scale(1.06);
+	}
+	.news__body {
+		position: relative;
+		margin-top: -4rem;
+	}
+	.news__frame {
+		position: absolute;
+		top: -1.6rem;
+		left: 0;
+		right: 0;
+		bottom: 3.6rem;
+		border: 1px solid var(--color-sable-dore, #b08d57);
+		opacity: 0.8;
+	}
+	.news__box {
+		position: relative;
+		margin: 0 1.6rem;
+		padding: 1.75rem 1.75rem 0;
+		background: var(--color-blanc);
+	}
+	.news__box h3 {
+		margin: 0;
+		color: var(--color-bleu-profond);
+		font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+		font-weight: 500;
+		letter-spacing: 0.14em;
+		line-height: 1.5;
+		text-transform: uppercase;
+	}
+	.news__box p {
+		margin: 0.85rem 0 0;
+	}
+	.news__arrow {
+		display: block;
+		width: 1.75rem;
+		margin-top: 1.25rem;
+		color: var(--color-sable-dore, #b08d57);
+		transition: translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	.news__card a:hover .news__arrow {
+		translate: 0.5rem 0;
+	}
+
+	@media (max-width: 900px) {
+		.terrace--b .terrace__btn {
+			align-self: flex-start;
+		}
+		.news__list {
+			grid-template-columns: 1fr;
+			gap: 3rem;
+		}
 	}
 
 	/* ——— 5. Avis Google (d'après le site Axial), bouton « Marée » ——— */
@@ -1094,13 +1392,6 @@ import { site } from '../data/site';
 		}
 		.signup__band {
 			grid-template-columns: minmax(0, 1fr);
-		}
-		.place {
-			grid-template-columns: 1fr;
-			grid-template-areas: 'text' 'big' 'small';
-		}
-		.place__big {
-			min-height: 22rem;
 		}
 		.menu__dishes {
 			grid-template-columns: 1fr;
