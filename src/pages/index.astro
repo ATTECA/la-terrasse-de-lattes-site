@@ -147,70 +147,89 @@ import { site } from '../data/site';
 			</div>
 		</section>
 
-		<!-- 5. Les rendez-vous (actualités / événements) — TODO : page dédiée, liens provisoires -->
-		<section class="news">
-			<div class="news__head">
-				<div>
-					<p class="script">À venir</p>
-					<h2 class="title">Les rendez-vous</h2>
+		<!-- 5. Les rendez-vous : affiches qui défilent (filet doré, numéro, texte centré) — TODO : page dédiée, liens provisoires -->
+		<section class="rdv" data-rdv>
+			<div class="rdv__head">
+				<h2 class="title">Les rendez-vous</h2>
+				<div class="rdv__nav">
+					<a class="btn btn--dark maree" href="#"><span>Tous les rendez-vous</span></a>
+					<button type="button" aria-label="Précédent" data-prev><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" /></svg></button>
+					<button type="button" aria-label="Suivant" data-next><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" /></svg></button>
 				</div>
-				<a class="btn btn--dark" href="#">Tous les rendez-vous</a>
 			</div>
-			<ul class="news__list">
-				<li class="news__card">
-					<a href="#">
-						<figure class="photo"><img src="/images/news-tapas.jpg" alt="Tapas à partager" loading="lazy" /></figure>
-						<div class="news__body">
-							<span class="news__frame" aria-hidden="true"></span>
-							<div class="news__box">
-								<h3>Les soirées tapas</h3>
-								<p>Tapas à&nbsp;partager, cocktails maison et&nbsp;musique douce&nbsp;: nos soirées sur le&nbsp;port.</p>
-								<svg class="news__arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
-							</div>
+			<ul class="rdv__track" data-track>
+				<li>
+					<a class="rdv__poster" href="#">
+						<img src="/images/news-tapas.jpg" alt="Tapas à partager" loading="lazy" />
+						<span class="rdv__frame" aria-hidden="true"></span>
+						<span class="rdv__num">01</span>
+						<div class="rdv__text">
+							<span class="rdv__when">Tous les jeudis soir</span>
+							<h3>Les soirées tapas</h3>
+							<p>Tapas à&nbsp;partager, cocktails maison et&nbsp;musique douce&nbsp;: nos soirées sur le&nbsp;port.</p>
 						</div>
 					</a>
 				</li>
-				<li class="news__card">
-					<a href="/la-carte">
-						<figure class="photo"><img src="/images/news-ete.jpg" alt="Assiettes de la carte d’été" loading="lazy" /></figure>
-						<div class="news__body">
-							<span class="news__frame" aria-hidden="true"></span>
-							<div class="news__box">
-								<h3>La carte d’été</h3>
-								<p>Poissons grillés, légumes du soleil et&nbsp;nouvelles tapas&nbsp;: les nouveautés de la&nbsp;saison.</p>
-								<svg class="news__arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
-							</div>
+				<li>
+					<a class="rdv__poster" href="#">
+						<img src="/images/carte-cocktails.jpg" alt="Cocktails maison" loading="lazy" />
+						<span class="rdv__frame" aria-hidden="true"></span>
+						<span class="rdv__num">02</span>
+						<div class="rdv__text">
+							<span class="rdv__when">Du mardi au vendredi, dès 17h</span>
+							<h3>Les apéros du port</h3>
+							<p>Un spritz, quelques tapas et&nbsp;le&nbsp;soleil qui descend sur les&nbsp;bateaux.</p>
 						</div>
 					</a>
 				</li>
-				<li class="news__card">
-					<a href="/traiteur">
-						<figure class="photo"><img src="/images/news-traiteur.jpg" alt="Tapas du traiteur" loading="lazy" /></figure>
-						<div class="news__body">
-							<span class="news__frame" aria-hidden="true"></span>
-							<div class="news__box">
-								<h3>Le traiteur</h3>
-								<p>Anniversaire, mariage ou repas d’équipe&nbsp;: nos tapas et&nbsp;nos plats s’invitent chez&nbsp;vous.</p>
-								<svg class="news__arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
-							</div>
+				<li>
+					<a class="rdv__poster" href="/la-carte">
+						<img src="/images/news-ete.jpg" alt="Assiettes de la carte d’été" loading="lazy" />
+						<span class="rdv__frame" aria-hidden="true"></span>
+						<span class="rdv__num">03</span>
+						<div class="rdv__text">
+							<span class="rdv__when">Cet été</span>
+							<h3>La carte d’été</h3>
+							<p>Poissons grillés, légumes du soleil et&nbsp;nouvelles tapas&nbsp;: les nouveautés de la&nbsp;saison.</p>
+						</div>
+					</a>
+				</li>
+				<li>
+					<a class="rdv__poster" href="/traiteur">
+						<img src="/images/news-traiteur.jpg" alt="Tapas du traiteur" loading="lazy" />
+						<span class="rdv__frame" aria-hidden="true"></span>
+						<span class="rdv__num">04</span>
+						<div class="rdv__text">
+							<span class="rdv__when">Sur demande</span>
+							<h3>Le traiteur</h3>
+							<p>Anniversaire, mariage ou repas d’équipe&nbsp;: nos tapas et&nbsp;nos plats s’invitent chez&nbsp;vous.</p>
 						</div>
 					</a>
 				</li>
 			</ul>
 		</section>
 
-		<!-- 6. Avis Google -->
+		<!-- 6. Avis Google : reflets d'eau sur Bleu Profond, étoiles qui se remplissent au survol, bouton « Reflet » -->
+		<!-- TODO : renseigner site.social.google (lien « laisser un avis » de la fiche Google) -->
 		<section class="reviews" id="avis">
-			<p class="script">Merci</p>
-			<h2 class="title">Ce qu’en disent<br />nos clients</h2>
-			<p class="reviews__text">Vous êtes venus à la Terrasse&nbsp;? Votre avis aide d’autres gourmands à&nbsp;nous découvrir.</p>
-			<!-- TODO : renseigner site.social.google (lien « laisser un avis » de la fiche Google) -->
-			<a class="reviews__btn" href={site.social.google || '#avis'} target="_blank" rel="noopener">
-				<span>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.35 11.1H12v2.98h5.35c-.23 1.4-1.65 4.1-5.35 4.1-3.22 0-5.85-2.67-5.85-5.96S8.78 6.26 12 6.26c1.83 0 3.06.78 3.76 1.45l2.57-2.47C16.68 3.7 14.55 2.75 12 2.75 6.89 2.75 2.75 6.89 2.75 12S6.89 21.25 12 21.25c5.34 0 8.88-3.75 8.88-9.04 0-.61-.07-1.07-.15-1.53z" /></svg>
-					Laisser un avis sur Google
-				</span>
-			</a>
+			<div class="reviews__grid">
+				<div class="reviews__copy">
+					<h2 class="title">Ce qu’en disent<br />nos clients</h2>
+					<p class="reviews__text">Vous êtes venus à la Terrasse&nbsp;? Votre avis aide d’autres gourmands à&nbsp;nous découvrir.</p>
+					<a class="reflet reviews__btn" href={site.social.google || '#avis'} target="_blank" rel="noopener">
+						<span><svg class="reviews__g" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.35 11.1H12v2.98h5.35c-.23 1.4-1.65 4.1-5.35 4.1-3.22 0-5.85-2.67-5.85-5.96S8.78 6.26 12 6.26c1.83 0 3.06.78 3.76 1.45l2.57-2.47C16.68 3.7 14.55 2.75 12 2.75 6.89 2.75 2.75 6.89 2.75 12S6.89 21.25 12 21.25c5.34 0 8.88-3.75 8.88-9.04 0-.61-.07-1.07-.15-1.53z" /></svg>Laisser un avis sur Google</span>
+						<span class="reflet__surface" aria-hidden="true"></span>
+						<span class="reflet__mirror" aria-hidden="true"><svg class="reviews__g" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.35 11.1H12v2.98h5.35c-.23 1.4-1.65 4.1-5.35 4.1-3.22 0-5.85-2.67-5.85-5.96S8.78 6.26 12 6.26c1.83 0 3.06.78 3.76 1.45l2.57-2.47C16.68 3.7 14.55 2.75 12 2.75 6.89 2.75 2.75 6.89 2.75 12S6.89 21.25 12 21.25c5.34 0 8.88-3.75 8.88-9.04 0-.61-.07-1.07-.15-1.53z" /></svg>Laisser un avis sur Google</span>
+					</a>
+				</div>
+				<div class="reviews__stars" aria-hidden="true">
+					<svg viewBox="0 0 24 24" style="--i:0; --lvl:0.1"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>
+					<svg viewBox="0 0 24 24" style="--i:1; --lvl:0.3"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>
+					<svg viewBox="0 0 24 24" style="--i:2; --lvl:0.55"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>
+					<svg viewBox="0 0 24 24" style="--i:3; --lvl:0.8"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>
+					<svg viewBox="0 0 24 24" style="--i:4; --lvl:1"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>
+				</div>
+			</div>
 		</section>
 
 		<!-- 7. Être prévenu de l'ouverture -->
@@ -254,9 +273,9 @@ import { site } from '../data/site';
 			'.intro__text',
 			'.menu__cats',
 			'.menu__cap',
-			'.news__head',
-			'.news__box',
-			'.reviews',
+			'.rdv__head',
+			'.rdv__track',
+			'.reviews__copy',
 			'.signup__head',
 			'.signup__form',
 			'.footer__hours',
@@ -576,8 +595,18 @@ import { site } from '../data/site';
 				}),
 			{ threshold: 0.2 },
 		);
-		document.querySelectorAll('.resa').forEach((el) => ioResa.observe(el));
+		document.querySelectorAll('.resa, .reviews').forEach((el) => ioResa.observe(el));
 	}
+</script>
+
+<script>
+	// Les rendez-vous : flèches du défilement
+	document.querySelectorAll<HTMLElement>('[data-rdv]').forEach((sec) => {
+		const track = sec.querySelector<HTMLElement>('[data-track]')!;
+		const step = () => (track.querySelector('li') as HTMLElement).offsetWidth + 24;
+		sec.querySelector('[data-next]')!.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+		sec.querySelector('[data-prev]')!.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+	});
 </script>
 
 <style>
@@ -1374,170 +1403,299 @@ import { site } from '../data/site';
 		mask-composite: intersect;
 	}
 
-	/* ——— 5. Les rendez-vous : cartes photo, encadré blanc qui chevauche la photo, filet doré décalé ——— */
-	.news {
-		padding: clamp(4rem, 9vw, 7rem) max(clamp(1.25rem, 5vw, 3rem), calc((100% - 80rem) / 2));
-		background: var(--color-blanc);
+	/* ——— 5. Les rendez-vous : affiches qui défilent (filet doré, numéro, texte centré) ——— */
+	.rdv {
+		padding: clamp(4rem, 9vw, 7rem) 0;
+		overflow: hidden;
 	}
-	.news__head {
+	.rdv__head {
 		display: flex;
-		align-items: flex-end;
-		justify-content: space-between;
-		gap: 1.5rem 3rem;
 		flex-wrap: wrap;
-		margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+		align-items: end;
+		justify-content: space-between;
+		gap: 1.5rem;
+		max-width: 75rem;
+		margin: 0 auto 2.5rem;
+		padding: 0 clamp(1.25rem, 5vw, 3rem);
 	}
-	.news__list {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: clamp(1.5rem, 3vw, 2.5rem);
+	.rdv__head .title {
 		margin: 0;
-		padding: 0;
-		list-style: none;
 	}
-	.news__card a {
+	.rdv__nav {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+	}
+	.rdv__nav .btn {
+		margin: 0 1rem 0 0;
+	}
+	@media (max-width: 560px) {
+		.rdv__nav .btn {
+			margin-right: 0;
+			padding: 1rem 1rem;
+			letter-spacing: 0.12em;
+			white-space: nowrap;
+		}
+		.rdv__nav {
+			gap: 0.5rem;
+		}
+		.rdv__nav button {
+			width: 2.9rem;
+			height: 2.9rem;
+		}
+	}
+	.rdv__nav button {
+		display: grid;
+		place-items: center;
+		width: 3.25rem;
+		height: 3.25rem;
+		border: 1px solid var(--color-bleu-profond);
+		border-radius: 50%;
+		background: none;
+		color: var(--color-bleu-profond);
+		cursor: pointer;
+		transition:
+			background 0.3s,
+			color 0.3s;
+	}
+	.rdv__nav button:hover {
+		background: var(--color-bleu-profond);
+		color: var(--color-ivoire);
+	}
+	.rdv__nav svg {
+		width: 28px;
+		height: 14px;
+	}
+	.rdv__nav [data-prev] svg {
+		rotate: 180deg;
+	}
+	.rdv__track {
+		display: flex;
+		gap: 24px;
+		margin: 0;
+		padding: 0 max(clamp(1.25rem, 5vw, 3rem), calc((100% - 75rem) / 2 + 3rem));
+		list-style: none;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scroll-padding: 0 max(clamp(1.25rem, 5vw, 3rem), calc((100% - 75rem) / 2 + 3rem));
+		scrollbar-width: none;
+	}
+	.rdv__track::-webkit-scrollbar {
+		display: none;
+	}
+	.rdv__track > li {
+		flex: none;
+		width: min(26rem, 80vw);
+		scroll-snap-align: start;
+	}
+	.rdv__poster {
+		position: relative;
 		display: block;
-		color: inherit;
+		aspect-ratio: 3 / 4;
+		overflow: hidden;
+		color: var(--color-ivoire);
 		text-decoration: none;
 	}
-	.news__card .photo {
-		aspect-ratio: 4 / 3.4;
+	.rdv__poster img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: scale 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 	}
-	.news__card .photo img {
-		transition:
-			scale 2s cubic-bezier(0.22, 1, 0.36, 1),
-			transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-	}
-	.news__card a:hover .photo img {
-		transform: scale(1.06);
-	}
-	.news__body {
-		position: relative;
-		margin-top: -4rem;
-	}
-	.news__frame {
+	.rdv__poster::after {
+		content: '';
 		position: absolute;
-		top: -1.6rem;
-		left: 0;
-		right: 0;
-		bottom: 3.6rem;
-		border: 1px solid var(--color-sable-dore, #b08d57);
-		opacity: 0.8;
+		inset: 0;
+		background: linear-gradient(to top, rgb(7 59 85 / 0.92), rgb(7 59 85 / 0.15) 65%, rgb(7 59 85 / 0.3));
 	}
-	.news__box {
-		position: relative;
-		margin: 0 1.6rem;
-		padding: 1.75rem 1.75rem 0;
-		background: var(--color-blanc);
+	.rdv__poster:hover img {
+		scale: 1.06;
 	}
-	.news__box h3 {
-		margin: 0;
-		color: var(--color-bleu-profond);
-		font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+	.rdv__frame {
+		position: absolute;
+		z-index: 1;
+		inset: 1.25rem;
+		border: 1px solid rgb(216 197 165 / 0.8);
+		pointer-events: none;
+		transition: inset 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	.rdv__poster:hover .rdv__frame {
+		inset: 0.75rem;
+	}
+	.rdv__num {
+		position: absolute;
+		z-index: 1;
+		top: 2.25rem;
+		left: 50%;
+		translate: -50% 0;
+		font-size: 0.75rem;
 		font-weight: 500;
-		letter-spacing: 0.14em;
-		line-height: 1.5;
-		text-transform: uppercase;
+		letter-spacing: 0.3em;
+		color: var(--color-sable);
 	}
-	.news__box p {
-		margin: 0.85rem 0 0;
+	.rdv__text {
+		position: absolute;
+		z-index: 1;
+		left: 2.5rem;
+		right: 2.5rem;
+		bottom: 2.75rem;
+		text-align: center;
 	}
-	.news__arrow {
+	.rdv__when {
 		display: block;
-		width: 1.75rem;
-		margin-top: 1.25rem;
-		color: var(--color-sable-dore, #b08d57);
-		transition: translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+		margin-bottom: 0.4rem;
+		font-family: var(--font-script);
+		font-size: 1.8rem;
+		line-height: 1.2;
+		color: var(--color-sable);
 	}
-	.news__card a:hover .news__arrow {
-		translate: 0.5rem 0;
+	.rdv__text h3 {
+		margin: 0;
+		font-size: 1.5rem;
+		font-weight: 300;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--color-ivoire);
 	}
-
+	.rdv__text p {
+		max-height: 0;
+		margin: 0;
+		overflow: hidden;
+		font-size: 0.9rem;
+		opacity: 0;
+		transition:
+			max-height 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+			opacity 0.5s,
+			margin 0.6s;
+	}
+	.rdv__poster:hover .rdv__text p {
+		max-height: 6rem;
+		margin-top: 0.75rem;
+		opacity: 1;
+	}
+	.btn--dark.maree:hover,
+	.btn--dark.maree:focus-visible {
+		background: none;
+		color: var(--color-bleu-profond);
+	}
+	.btn--dark.maree:hover span,
+	.btn--dark.maree:focus-visible span {
+		color: var(--color-ivoire);
+	}
 	@media (max-width: 900px) {
 		.terrace--b .terrace__btn {
 			align-self: flex-start;
 		}
-		.news__list {
-			grid-template-columns: 1fr;
-			gap: 3rem;
-		}
 	}
 
-	/* ——— 5. Avis Google (d'après le site Axial), bouton « Marée » ——— */
+	/* ——— 6. Avis Google : reflets d'eau sur Bleu Profond, étoiles, bouton « Reflet » ——— */
 	.reviews {
-		padding: clamp(4rem, 10vw, 7rem) clamp(1.25rem, 5vw, 3rem);
+		position: relative;
+		isolation: isolate;
+		padding: clamp(4.5rem, 9vw, 7rem) clamp(1.25rem, 5vw, 3rem);
 		background: var(--color-bleu-profond);
 		color: var(--color-ivoire);
-		text-align: center;
 	}
-	.reviews .script {
-		color: var(--color-sable);
+	.reviews::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: url('/images/eau.jpg') center / cover;
+		mix-blend-mode: soft-light;
+		opacity: 0.35;
+	}
+	.reviews__grid {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: center;
+		gap: clamp(2rem, 6vw, 6rem);
+		max-width: 69rem;
+		margin: 0 auto;
 	}
 	.reviews .title {
+		margin: 0;
 		color: var(--color-ivoire);
 	}
 	.reviews__text {
 		max-width: 28rem;
-		margin: 1.25rem auto 0;
+		margin: 1.25rem 0 0;
 	}
 	.reviews__btn {
-		--ease: cubic-bezier(0.22, 1, 0.36, 1);
-		position: relative;
-		display: inline-flex;
-		margin-top: 2rem;
-		padding: 1.05rem 2.25rem;
-		border: 1px solid currentColor;
+		margin-top: 2.25rem;
+		font-size: clamp(0.95rem, 1.3vw, 1.1rem);
 		color: var(--color-ivoire);
-		font-size: 0.72rem;
-		font-weight: 500;
-		letter-spacing: 0.16em;
-		text-transform: uppercase;
-		text-decoration: none;
-		white-space: nowrap;
-		overflow: hidden;
-		isolation: isolate;
 	}
-	.reviews__btn span {
-		position: relative;
-		z-index: 1;
+	.reviews__btn > span:not(.reflet__surface) {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.7rem;
-		transition: color 0.5s var(--ease);
+		gap: 0.8rem;
 	}
-	.reviews__btn svg {
-		width: 1rem;
-		height: 1rem;
+	.reviews__g {
+		width: 1.1em;
+		height: 1.1em;
 	}
-	.reviews__btn::before {
-		content: '';
-		position: absolute;
-		left: -40px;
-		right: 0;
-		top: 0;
-		height: calc(100% + 10px);
-		background: var(--color-bleu-cotier);
-		-webkit-mask:
-			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5 V10 H0Z' fill='%23000'/%3E%3C/svg%3E") 0 0 / 40px 10px repeat-x,
-			linear-gradient(#000, #000) 0 10px / 100% 100% no-repeat;
-		mask:
-			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5 V10 H0Z' fill='%23000'/%3E%3C/svg%3E") 0 0 / 40px 10px repeat-x,
-			linear-gradient(#000, #000) 0 10px / 100% 100% no-repeat;
-		translate: 0 100%;
-		transition: translate 0.8s var(--ease);
+	/* Étoiles décoratives : de petites lumières qui s'allument de la plus faible à la plus vive, puis scintillent */
+	.reviews__stars {
+		display: flex;
+		gap: clamp(0.5rem, 1.2vw, 1rem);
 	}
-	.reviews__btn:hover::before,
-	.reviews__btn:focus-visible::before {
-		translate: 0 -10px;
-		animation: tide 1.6s linear infinite;
+	.reviews__stars svg {
+		width: clamp(2.75rem, 6vw, 5rem);
+		height: auto;
+		overflow: visible;
+		fill: #f6d79b;
+		stroke: #f6d79b;
+		stroke-width: 0.8;
+		stroke-linejoin: round;
+		opacity: 0.15;
 	}
-	.reviews__btn:hover span,
-	.reviews__btn:focus-visible span {
-		color: var(--color-ivoire);
+	.reviews__stars path {
+		transform: scale(0.95);
+		transform-origin: 12px 12.5px;
+	}
+	.reviews.is-in .reviews__stars svg {
+		animation:
+			bulb-on 0.6s ease-out both,
+			twinkle 3.6s ease-in-out infinite;
+		animation-delay: calc(0.4s + var(--i) * 0.35s), calc(2.6s + var(--i) * 0.7s);
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.reviews__btn::before {
-			animation: none !important;
+		.reviews__stars svg {
+			opacity: calc(0.3 + var(--lvl) * 0.7);
+			filter: drop-shadow(0 0 5px rgb(255 205 130 / 0.95)) drop-shadow(0 0 16px rgb(255 190 110 / calc(0.45 + var(--lvl) * 0.2)));
+		}
+	}
+	@keyframes bulb-on {
+		0% {
+			opacity: 0.15;
+			filter: drop-shadow(0 0 0 rgb(255 205 130 / 0));
+		}
+		40% {
+			opacity: 0.9;
+		}
+		55% {
+			opacity: 0.25;
+		}
+		100% {
+			opacity: calc(0.3 + var(--lvl) * 0.7);
+			filter: drop-shadow(0 0 5px rgb(255 205 130 / 0.95)) drop-shadow(0 0 16px rgb(255 190 110 / calc(0.45 + var(--lvl) * 0.2)));
+		}
+	}
+	@keyframes twinkle {
+		0%,
+		100% {
+			opacity: calc(0.3 + var(--lvl) * 0.7);
+			filter: drop-shadow(0 0 5px rgb(255 205 130 / 0.95)) drop-shadow(0 0 16px rgb(255 190 110 / calc(0.45 + var(--lvl) * 0.2)));
+		}
+		50% {
+			opacity: calc((0.3 + var(--lvl) * 0.7) * 0.85);
+			filter: drop-shadow(0 0 4px rgb(255 205 130 / 0.75)) drop-shadow(0 0 12px rgb(255 190 110 / calc(0.35 + var(--lvl) * 0.15)));
+		}
+	}
+	@media (max-width: 800px) {
+		.reviews__grid {
+			grid-template-columns: 1fr;
 		}
 	}
 
