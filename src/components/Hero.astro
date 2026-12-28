@@ -6,12 +6,15 @@ interface Props {
 	videoMobile: string;
 	/** Image affichée pendant le chargement */
 	poster: string;
+	/** Téléphone : grand logo au centre, pas de bouton (la barre d'actions du bas s'en charge) */
+	dock?: boolean;
 }
 
-const { video, videoMobile, poster } = Astro.props;
+import Logo from '../assets/logo/logo-principal-ivoire.svg';
+const { video, videoMobile, poster, dock = false } = Astro.props;
 ---
 
-<section class="hero">
+<section class:list={['hero', { 'hero--dock': dock }]}>
 	<video class="hero__video" poster={poster} autoplay muted loop playsinline preload="auto" aria-hidden="true">
 		<source src={videoMobile} type="video/mp4" media="(max-width: 900px)" />
 		<source src={video} type="video/mp4" />
@@ -21,6 +24,7 @@ const { video, videoMobile, poster } = Astro.props;
 	<slot name="header" />
 
 	<div class="hero__content">
+		{dock && <span class="hero__mlogo reveal" style="--delay: 0.1s"><Logo viewBox="97 66 249 168" aria-hidden="true" /></span>}
 		<h1>
 			<span class="hero__script reveal" style="--delay: 0.3s">Prendre le temps,</span>
 			<span class="hero__title reveal" style="--delay: 0.8s">à la méditerranéenne</span>
@@ -149,6 +153,48 @@ const { video, videoMobile, poster } = Astro.props;
 			opacity: 1;
 			transform: none;
 			filter: blur(0);
+		}
+	}
+
+	/* Téléphone avec barre d'actions : grand logo au centre, pas de bouton */
+	.hero__mlogo {
+		display: none;
+	}
+	@media (max-width: 900px) {
+		.hero--dock .hero__mlogo {
+			display: block;
+			line-height: 0;
+			translate: 0 -3rem;
+		}
+		.hero--dock h1 {
+			translate: 0 -2rem;
+		}
+		/* Fin d'animation sans filtre : évite les rectangles visibles sur la vidéo */
+		.hero--dock .reveal {
+			animation-name: reveal-m;
+		}
+		@keyframes reveal-m {
+			from {
+				opacity: 0;
+				transform: translateY(14px);
+				filter: blur(8px);
+			}
+			to {
+				opacity: 1;
+				transform: none;
+				filter: none;
+			}
+		}
+		.hero--dock .hero__mlogo svg {
+			width: 11rem;
+			height: auto;
+		}
+		.hero--dock .hero__content {
+			gap: 2rem;
+			padding-bottom: 6rem;
+		}
+		.hero--dock .hero__btn {
+			display: none;
 		}
 	}
 

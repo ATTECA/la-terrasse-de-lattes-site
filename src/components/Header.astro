@@ -11,11 +11,19 @@ const right = [
 	{ href: '/contact', label: 'Contact' },
 ];
 
+interface Props {
+	/** Téléphone : menu ouvert depuis la barre d'actions du bas (pas de bouton en haut, pas de filet) */
+	dock?: boolean;
+	/** Téléphone : pas de logo en haut (il est en grand dans la vidéo) */
+	hideLogoMobile?: boolean;
+}
+const { dock = false, hideLogoMobile = false } = Astro.props;
+
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const current = (href: string) => (path === href ? 'page' : undefined);
 ---
 
-<header class="site-header">
+<header class:list={['site-header', { 'site-header--dock': dock, 'site-header--nologo': hideLogoMobile }]}>
 	<nav class="site-header__bar" aria-label="Navigation principale">
 		<ul class="site-header__links site-header__links--left">
 			{left.map((l, i) => (
@@ -220,6 +228,26 @@ const current = (href: string) => (path === href ? 'page' : undefined);
 		.site-header__toggle {
 			display: block;
 			grid-column: 3;
+		}
+	}
+
+	/* Barre d'actions en bas (téléphone) : pas de bouton menu ni de filet en haut, logo agrandi */
+	@media (max-width: 900px) {
+		.site-header--dock .site-header__bar {
+			border-bottom: 0;
+			padding-top: 1.4rem;
+		}
+		.site-header--dock .site-header__toggle {
+			visibility: hidden;
+		}
+		.site-header--dock .site-header__logo svg {
+			width: 125px;
+		}
+		.site-header--nologo .site-header__logo {
+			visibility: hidden;
+		}
+		:global(html.menu-open) .site-header--nologo .site-header__logo {
+			visibility: visible;
 		}
 	}
 
