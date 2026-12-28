@@ -47,6 +47,15 @@ const networks = [
 		<a href={`mailto:${site.email}`}>{site.email}</a>
 	</p>
 
+	<!-- Téléphone : petit formulaire « Être prévenu de l'ouverture » (la section de l'accueil est masquée) -->
+	<form class="footer__signup" id="ouverture-m" onsubmit="event.preventDefault()">
+		<!-- TODO : brancher l'envoi (même service que le bandeau) -->
+		<label for="footer-email">Être prévenu de l’ouverture</label>
+		<div class="footer__signup-row">
+			<input id="footer-email" type="email" placeholder="Votre adresse e-mail" autocomplete="email" required />
+			<button type="submit" aria-label="S’inscrire"><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" /></svg></button>
+		</div>
+	</form>
 
 	<ul class="footer__social">
 		{
@@ -176,6 +185,58 @@ const networks = [
 		text-decoration: none;
 	}
 
+	/* Téléphone : petit formulaire d'inscription */
+	.footer__signup {
+		display: none;
+	}
+	@media (max-width: 900px) {
+		.footer__signup {
+			display: block;
+			width: min(100%, 20rem);
+			margin: 2rem auto 0;
+			text-align: center;
+		}
+		.footer__signup label {
+			display: block;
+			margin-bottom: 0.6rem;
+			font-size: 0.7rem;
+			font-weight: 600;
+			letter-spacing: 0.14em;
+			text-transform: uppercase;
+		}
+		.footer__signup-row {
+			display: flex;
+			border-bottom: 1px solid currentColor;
+		}
+		.footer__signup input {
+			flex: 1;
+			min-width: 0;
+			padding: 0.6rem 0;
+			border: 0;
+			background: none;
+			color: inherit;
+			font: inherit;
+			font-size: 0.85rem;
+		}
+		.footer__signup input::placeholder {
+			color: inherit;
+			opacity: 0.55;
+		}
+		.footer__signup input:focus {
+			outline: none;
+		}
+		.footer__signup button {
+			padding: 0 0.25rem;
+			border: 0;
+			background: none;
+			color: inherit;
+			cursor: pointer;
+		}
+		.footer__signup svg {
+			width: 1.6rem;
+			height: 0.8rem;
+		}
+	}
 
 	/* Réseaux sociaux */
 	.footer__social {

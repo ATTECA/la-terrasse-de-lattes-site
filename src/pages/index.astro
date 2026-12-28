@@ -202,7 +202,7 @@ import { site } from '../data/site';
 						<div class="rdv__text">
 							<span class="rdv__when">Sur demande</span>
 							<h3>Le traiteur</h3>
-							<p>Anniversaire, mariage ou repas d’équipe&nbsp;: nos tapas et&nbsp;nos plats s’invitent chez&nbsp;vous.</p>
+							<p>Anniversaire ou repas d’équipe&nbsp;: nos tapas et&nbsp;nos plats s’invitent chez&nbsp;vous.</p>
 						</div>
 					</a>
 				</li>
@@ -1981,9 +1981,46 @@ import { site } from '../data/site';
 			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14'%3E%3Cpath d='M0 7h26M20 1l6 6-6 6' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E") center / contain no-repeat;
 		}
 	}
-	/* Téléphone : pas de Notre terrasse ; la réservation a sa propre page */
+	/* Téléphone · Avis : tout centré, étoiles entre le texte et le bouton */
 	@media (max-width: 900px) {
+		.reviews__grid {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 0;
+			text-align: center;
+		}
+		.reviews__copy {
+			display: contents;
+		}
+		.reviews__text {
+			order: 1;
+		}
+		.reviews__stars {
+			order: 2;
+			gap: 0.6rem;
+			margin-top: 2.25rem;
+		}
+		.reviews__stars svg {
+			width: 2.6rem;
+		}
+		.reviews__btn {
+			order: 3;
+			margin-top: 2rem;
+		}
+	}
+	/* Téléphone : pas de Notre terrasse ni de « Être prévenu » (petit formulaire dans le pied de page) ; la réservation a sa propre page */
+	@media (max-width: 900px) {
+		.reviews {
+			/* le bleu continue derrière l'arche du pied de page */
+			padding-bottom: calc(clamp(4.5rem, 9vw, 7rem) + clamp(6rem, 9vw, 7.5rem));
+		}
+		:global(.footer),
+		:global(.footer__crest) {
+			border-color: var(--color-sable) !important;
+		}
 		.terrace,
+		.signup,
 		.resa {
 			display: none;
 		}
