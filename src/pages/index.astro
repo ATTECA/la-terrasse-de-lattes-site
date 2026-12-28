@@ -4,6 +4,7 @@ import AnnouncementBar from '../components/AnnouncementBar.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Footer from '../components/Footer.astro';
+import MobileDock from '../components/MobileDock.astro';
 
 import { site } from '../data/site';
 ---
@@ -11,8 +12,8 @@ import { site } from '../data/site';
 <BaseLayout title="Restaurant méditerranéen à Lattes">
 	<div class="first-screen">
 		<AnnouncementBar />
-		<Hero video="/videos/hero.mp4" videoMobile="/videos/hero-720.mp4" poster="/videos/hero-poster.jpg">
-			<Header slot="header" />
+		<Hero video="/videos/hero.mp4" videoMobile="/videos/hero-720.mp4" poster="/videos/hero-poster.jpg" dock>
+			<Header slot="header" dock hideLogoMobile reserveHref="/reserver" />
 		</Hero>
 	</div>
 
@@ -257,11 +258,14 @@ import { site } from '../data/site';
 		</section>
 	</main>
 
+	<MobileDock reserveHref="/reserver" />
 	<Footer />
 
 </BaseLayout>
 
 <script>
+	// Téléphone : la réservation a sa propre page (liens « /#reserver » des autres pages)
+	if (location.hash === '#reserver' && matchMedia('(max-width: 900px)').matches) location.replace('/reserver');
 	const root = document.documentElement;
 	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1887,6 +1891,7 @@ import { site } from '../data/site';
 		white-space: nowrap;
 	}
 
+
 	/* ——— Tablette / mobile ——— */
 	@media (max-width: 900px) {
 		.resa__inner {
@@ -1916,10 +1921,81 @@ import { site } from '../data/site';
 			aspect-ratio: 4 / 3;
 		}
 	}
+	/* Téléphone : pas de Notre terrasse ; la réservation a sa propre page */
+	@media (max-width: 900px) {
+		.terrace,
+		.resa {
+			display: none;
+		}
+	}
+	/* Téléphone · Bienvenue B2 : la photo passe en fond, assombrie, texte ivoire */
+	@media (max-width: 900px) {
+		.intro {
+			position: relative;
+			isolation: isolate;
+			padding-right: 0;
+			background: url('/images/bienvenue-terrasse.jpg') center / cover;
+			color: var(--color-ivoire);
+		}
+		.intro::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			background: rgb(7 59 85 / 0.72);
+		}
+		.intro__photo {
+			display: none;
+		}
+		.intro .script {
+			color: var(--color-ivoire);
+		}
+		.intro .title,
+		.intro .reflet {
+			color: var(--color-ivoire);
+		}
+	}
+	/* Téléphone · La carte C2 : une bande photo par rubrique */
+	@media (max-width: 900px) {
+		.menu__banner {
+			display: block;
+			height: auto;
+		}
+		.menu__bg,
+		.menu__banner::after,
+		.menu__line {
+			display: none;
+		}
+		.menu__cats {
+			display: grid;
+			gap: 2px;
+		}
+		.menu__cats a {
+			display: grid;
+			place-items: center;
+			height: 8.5rem;
+			background: linear-gradient(rgb(7 59 85 / 0.55), rgb(7 59 85 / 0.55)), var(--img) center / cover;
+			font-size: 1.6rem;
+			letter-spacing: 0.1em;
+		}
+		.menu__cats a:nth-of-type(1) {
+			--img: url('/images/carte-tapas.jpg');
+		}
+		.menu__cats a:nth-of-type(2) {
+			--img: url('/images/carte-poisson.jpg');
+		}
+		.menu__cats a:nth-of-type(3) {
+			--img: url('/images/carte-cocktails.jpg');
+		}
+		/* Les bandes mènent déjà à la carte : pas de plats en dessous sur téléphone */
+		.menu__body {
+			display: none;
+		}
+	}
 	@media (max-width: 700px) {
 		.menu__cats {
 			flex-direction: column;
-			gap: 1.1rem;
+			gap: 2px;
 		}
 		.menu__line {
 			display: none;

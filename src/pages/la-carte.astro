@@ -7,6 +7,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import MobileDock from '../components/MobileDock.astro';
 
 type Item = { name: string; desc?: string; price: string; tags?: string[] };
 type Section = { id: string; title: string; note?: string; groups?: { label?: string; items: Item[] }[]; items?: Item[] };
@@ -214,7 +215,7 @@ const pdf = '/carte/la-terrasse-de-lattes-carte.pdf'; // à regénérer depuis m
 
 <BaseLayout title="La carte" description="La carte de La Terrasse de Lattes : tapas à partager, grillades, poissons, desserts, vins et cocktails, le tout fait maison.">
 	<header class="banner">
-		<Header />
+		<Header dock reserveHref="/reserver" />
 		<img class="banner__img" src="/images/carte-banniere.jpg" alt="" />
 		<h1 class="banner__title">La carte</h1>
 		<svg class="banner__curve" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q60 7 100 0 V10 Z" /></svg>
@@ -279,6 +280,7 @@ const pdf = '/carte/la-terrasse-de-lattes-carte.pdf'; // à regénérer depuis m
 		</div>
 	</main>
 
+	<MobileDock reserveHref="/reserver" />
 	<Footer />
 </BaseLayout>
 

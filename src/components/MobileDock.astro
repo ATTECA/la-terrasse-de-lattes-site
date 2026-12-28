@@ -2,6 +2,11 @@
 // Téléphone : barre d'actions fixée en bas de l'écran — Menu · Réserver · Appeler · Itinéraire.
 // « Menu » ouvre le menu de l'en-tête (Header avec dock). Masquée sur ordinateur.
 import { site } from '../data/site';
+interface Props {
+	/** Page de réservation (téléphone) */
+	reserveHref?: string;
+}
+const { reserveHref = '/#reserver' } = Astro.props;
 const dirLink = 'https://www.google.com/maps/dir/?api=1&destination=43.5731606,3.9001309';
 ---
 
@@ -10,7 +15,7 @@ const dirLink = 'https://www.google.com/maps/dir/?api=1&destination=43.5731606,3
 		<svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1 4c3 0 3-3 6.5-3S11 4 14 4s3.5-3 6.5-3S24 4 27 4M1 12c3 0 3-3 6.5-3S11 12 14 12s3.5-3 6.5-3S24 12 27 12" /></svg>
 		<span class="mdock__open">Menu</span><span class="mdock__close">Fermer</span>
 	</button>
-	<a href="/#reserver">
+	<a href={reserveHref}>
 		<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>
 		Réserver
 	</a>

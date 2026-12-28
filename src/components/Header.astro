@@ -16,8 +16,13 @@ interface Props {
 	dock?: boolean;
 	/** Téléphone : pas de logo en haut (il est en grand dans la vidéo) */
 	hideLogoMobile?: boolean;
+	/** Téléphone : ajoute « Réserver » au menu, vers cette page */
+	reserveHref?: string;
 }
-const { dock = false, hideLogoMobile = false } = Astro.props;
+const { dock = false, hideLogoMobile = false, reserveHref } = Astro.props;
+const mobileLinks = reserveHref
+	? [{ href: '/', label: 'Accueil' }, { href: reserveHref, label: 'Réserver' }, ...left, ...right]
+	: [...left, ...right];
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const current = (href: string) => (path === href ? 'page' : undefined);
@@ -53,7 +58,7 @@ const current = (href: string) => (path === href ? 'page' : undefined);
 
 	<div class="site-header__mobile" id="mobile-menu" hidden>
 		<ul>
-			{[...left, ...right].map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}
+			{mobileLinks.map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}
 		</ul>
 	</div>
 </header>

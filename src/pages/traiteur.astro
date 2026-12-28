@@ -5,6 +5,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import MobileDock from '../components/MobileDock.astro';
 import { site } from '../data/site';
 
 const offres = [
@@ -34,7 +35,7 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 
 <BaseLayout title="Traiteur" description="La Terrasse de Lattes traiteur : tapas, plateaux, plats et desserts faits maison pour vos repas de famille, déjeuners d’équipe et événements.">
 	<header class="banner">
-		<Header />
+		<Header dock reserveHref="/reserver" />
 		<img class="banner__img" src="/images/traiteur-banniere.jpg" alt="" />
 		<h1 class="banner__title">Traiteur</h1>
 		<svg class="banner__curve" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q60 7 100 0 V10 Z" /></svg>
@@ -125,6 +126,7 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 		</section>
 	</main>
 
+	<MobileDock reserveHref="/reserver" />
 	<Footer />
 </BaseLayout>
 
