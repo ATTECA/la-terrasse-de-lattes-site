@@ -4,6 +4,7 @@ import AnnouncementBar from '../components/AnnouncementBar.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Footer from '../components/Footer.astro';
+import MobileDock from '../components/MobileDock.astro';
 
 import { site } from '../data/site';
 ---
@@ -11,8 +12,8 @@ import { site } from '../data/site';
 <BaseLayout title="Restaurant méditerranéen à Lattes">
 	<div class="first-screen">
 		<AnnouncementBar />
-		<Hero video="/videos/hero.mp4" videoMobile="/videos/hero-720.mp4" poster="/videos/hero-poster.jpg">
-			<Header slot="header" />
+		<Hero video="/videos/hero.mp4" videoMobile="/videos/hero-720.mp4" poster="/videos/hero-poster.jpg" dock>
+			<Header slot="header" dock hideLogoMobile reserveHref="/reserver" />
 		</Hero>
 	</div>
 
@@ -147,19 +148,18 @@ import { site } from '../data/site';
 			</div>
 		</section>
 
-		<!-- 5. Les rendez-vous : affiches qui défilent (filet doré, numéro, texte centré) — TODO : page dédiée, liens provisoires -->
+		<!-- 5. Les rendez-vous : affiches qui défilent (filet doré, numéro, texte centré) -->
 		<section class="rdv" data-rdv>
 			<div class="rdv__head">
 				<h2 class="title">Les rendez-vous</h2>
 				<div class="rdv__nav">
-					<a class="btn btn--dark maree" href="#"><span>Tous les rendez-vous</span></a>
 					<button type="button" aria-label="Précédent" data-prev><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" /></svg></button>
 					<button type="button" aria-label="Suivant" data-next><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" /></svg></button>
 				</div>
 			</div>
 			<ul class="rdv__track" data-track>
 				<li>
-					<a class="rdv__poster" href="#">
+					<div class="rdv__poster">
 						<img src="/images/news-tapas.jpg" alt="Tapas à partager" loading="lazy" />
 						<span class="rdv__frame" aria-hidden="true"></span>
 						<span class="rdv__num">01</span>
@@ -168,19 +168,19 @@ import { site } from '../data/site';
 							<h3>Les soirées tapas</h3>
 							<p>Tapas à&nbsp;partager, cocktails maison et&nbsp;musique douce&nbsp;: nos soirées sur le&nbsp;port.</p>
 						</div>
-					</a>
+					</div>
 				</li>
 				<li>
-					<a class="rdv__poster" href="#">
+					<div class="rdv__poster">
 						<img src="/images/carte-cocktails.jpg" alt="Cocktails maison" loading="lazy" />
 						<span class="rdv__frame" aria-hidden="true"></span>
 						<span class="rdv__num">02</span>
 						<div class="rdv__text">
-							<span class="rdv__when">Du mardi au vendredi, dès 17h</span>
+							<span class="rdv__when">Du mardi au vendredi, dès&nbsp;17h</span>
 							<h3>Les apéros du port</h3>
 							<p>Un spritz, quelques tapas et&nbsp;le&nbsp;soleil qui descend sur les&nbsp;bateaux.</p>
 						</div>
-					</a>
+					</div>
 				</li>
 				<li>
 					<a class="rdv__poster" href="/la-carte">
@@ -202,7 +202,7 @@ import { site } from '../data/site';
 						<div class="rdv__text">
 							<span class="rdv__when">Sur demande</span>
 							<h3>Le traiteur</h3>
-							<p>Anniversaire, mariage ou repas d’équipe&nbsp;: nos tapas et&nbsp;nos plats s’invitent chez&nbsp;vous.</p>
+							<p>Anniversaire ou repas d’équipe&nbsp;: nos tapas et&nbsp;nos plats s’invitent chez&nbsp;vous.</p>
 						</div>
 					</a>
 				</li>
@@ -257,11 +257,14 @@ import { site } from '../data/site';
 		</section>
 	</main>
 
+	<MobileDock reserveHref="/reserver" />
 	<Footer />
 
 </BaseLayout>
 
 <script>
+	// Téléphone : la réservation a sa propre page (liens « /#reserver » des autres pages)
+	if (location.hash === '#reserver' && matchMedia('(max-width: 900px)').matches) location.replace('/reserver');
 	const root = document.documentElement;
 	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1426,16 +1429,7 @@ import { site } from '../data/site';
 		align-items: center;
 		gap: 0.75rem;
 	}
-	.rdv__nav .btn {
-		margin: 0 1rem 0 0;
-	}
 	@media (max-width: 560px) {
-		.rdv__nav .btn {
-			margin-right: 0;
-			padding: 1rem 1rem;
-			letter-spacing: 0.12em;
-			white-space: nowrap;
-		}
 		.rdv__nav {
 			gap: 0.5rem;
 		}
@@ -1887,6 +1881,7 @@ import { site } from '../data/site';
 		white-space: nowrap;
 	}
 
+
 	/* ——— Tablette / mobile ——— */
 	@media (max-width: 900px) {
 		.resa__inner {
@@ -1916,10 +1911,188 @@ import { site } from '../data/site';
 			aspect-ratio: 4 / 3;
 		}
 	}
+	/* Téléphone · Les rendez-vous V2 : liste compacte (petite photo, quand, titre, flèche) */
+	@media (max-width: 900px) {
+		.rdv__nav {
+			display: none;
+		}
+		.rdv__head {
+			margin-bottom: 1.75rem;
+		}
+		.rdv__track {
+			flex-direction: column;
+			gap: 0;
+			margin: 0 clamp(1.25rem, 5vw, 3rem);
+			padding: 0;
+			overflow: visible;
+			border-top: 1px solid rgb(7 59 85 / 0.15);
+		}
+		.rdv__track > li {
+			width: auto;
+		}
+		.rdv__poster {
+			display: grid;
+			grid-template-columns: 4.5rem 1fr 1.4rem;
+			align-items: center;
+			gap: 1rem;
+			aspect-ratio: auto;
+			padding: 0.9rem 0;
+			border-bottom: 1px solid rgb(7 59 85 / 0.15);
+			color: var(--color-bleu-profond);
+		}
+		.rdv__poster img {
+			width: 4.5rem;
+			height: 4.5rem;
+		}
+		.rdv__poster:hover img {
+			scale: 1;
+		}
+		.rdv__frame,
+		.rdv__num,
+		.rdv__text p {
+			display: none;
+		}
+		.rdv__text {
+			position: static;
+			text-align: left;
+		}
+		.rdv__when {
+			margin: 0;
+			font-size: 1.25rem;
+			color: var(--color-bleu-cotier);
+		}
+		.rdv__text h3 {
+			font-size: 0.9rem;
+			font-weight: 500;
+			letter-spacing: 0.12em;
+			color: var(--color-bleu-profond);
+		}
+		/* La flèche, seulement sur les rendez-vous qui mènent à une page */
+		.rdv__poster::after {
+			content: none;
+		}
+		a.rdv__poster::after {
+			content: '';
+			position: static;
+			width: 1.4rem;
+			height: 0.7rem;
+			background: currentColor;
+			-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14'%3E%3Cpath d='M0 7h26M20 1l6 6-6 6' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E") center / contain no-repeat;
+			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14'%3E%3Cpath d='M0 7h26M20 1l6 6-6 6' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E") center / contain no-repeat;
+		}
+	}
+	/* Téléphone · Avis : tout centré, étoiles entre le texte et le bouton */
+	@media (max-width: 900px) {
+		.reviews__grid {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 0;
+			text-align: center;
+		}
+		.reviews__copy {
+			display: contents;
+		}
+		.reviews__text {
+			order: 1;
+		}
+		.reviews__stars {
+			order: 2;
+			gap: 0.6rem;
+			margin-top: 2.25rem;
+		}
+		.reviews__stars svg {
+			width: 2.6rem;
+		}
+		.reviews__btn {
+			order: 3;
+			margin-top: 2rem;
+		}
+	}
+	/* Téléphone : pas de Notre terrasse ni de « Être prévenu » (petit formulaire dans le pied de page) ; la réservation a sa propre page */
+	@media (max-width: 900px) {
+		.reviews {
+			/* le bleu continue derrière l'arche du pied de page */
+			padding-bottom: calc(clamp(4.5rem, 9vw, 7rem) + clamp(6rem, 9vw, 7.5rem));
+		}
+		:global(.footer),
+		:global(.footer__crest) {
+			border-color: var(--color-sable) !important;
+		}
+		.terrace,
+		.signup,
+		.resa {
+			display: none;
+		}
+	}
+	/* Téléphone · Bienvenue B2 : la photo passe en fond, assombrie, texte ivoire */
+	@media (max-width: 900px) {
+		.intro {
+			position: relative;
+			isolation: isolate;
+			padding-right: 0;
+			background: url('/images/bienvenue-terrasse.jpg') center / cover;
+			color: var(--color-ivoire);
+		}
+		.intro::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			background: rgb(7 59 85 / 0.72);
+		}
+		.intro__photo {
+			display: none;
+		}
+		.intro .script {
+			color: var(--color-ivoire);
+		}
+		.intro .title,
+		.intro .reflet {
+			color: var(--color-ivoire);
+		}
+	}
+	/* Téléphone · La carte C2 : une bande photo par rubrique */
+	@media (max-width: 900px) {
+		.menu__banner {
+			display: block;
+			height: auto;
+		}
+		.menu__bg,
+		.menu__banner::after,
+		.menu__line {
+			display: none;
+		}
+		.menu__cats {
+			display: grid;
+			gap: 2px;
+		}
+		.menu__cats a {
+			display: grid;
+			place-items: center;
+			height: 8.5rem;
+			background: linear-gradient(rgb(7 59 85 / 0.55), rgb(7 59 85 / 0.55)), var(--img) center / cover;
+			font-size: 1.6rem;
+			letter-spacing: 0.1em;
+		}
+		.menu__cats a:nth-of-type(1) {
+			--img: url('/images/carte-tapas.jpg');
+		}
+		.menu__cats a:nth-of-type(2) {
+			--img: url('/images/carte-poisson.jpg');
+		}
+		.menu__cats a:nth-of-type(3) {
+			--img: url('/images/carte-cocktails.jpg');
+		}
+		/* Les bandes mènent déjà à la carte : pas de plats en dessous sur téléphone */
+		.menu__body {
+			display: none;
+		}
+	}
 	@media (max-width: 700px) {
 		.menu__cats {
 			flex-direction: column;
-			gap: 1.1rem;
+			gap: 2px;
 		}
 		.menu__line {
 			display: none;

@@ -5,6 +5,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import MobileDock from '../components/MobileDock.astro';
 import { site } from '../data/site';
 
 const addr = `${site.address.street}, ${site.address.postalCode} ${site.address.city}`;
@@ -20,7 +21,7 @@ const objets = ['Une question', 'Une réservation', 'Un groupe ou un événement
 
 <BaseLayout title="Contact" description="Contactez La Terrasse de Lattes : une question, une réservation, un groupe, un événement ou une commande traiteur.">
 	<header class="banner">
-		<Header />
+		<Header dock reserveHref="/reserver" />
 		<img class="banner__img" src="/images/contact-banniere.jpg" alt="" />
 		<h1 class="banner__title">Contact</h1>
 		<svg class="banner__curve" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q60 7 100 0 V10 Z" /></svg>
@@ -123,6 +124,7 @@ const objets = ['Une question', 'Une réservation', 'Un groupe ou un événement
 		</svg>
 	</main>
 
+	<MobileDock reserveHref="/reserver" />
 	<Footer />
 </BaseLayout>
 
