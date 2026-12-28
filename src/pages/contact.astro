@@ -68,7 +68,8 @@ const objets = ['Une question', 'Une réservation', 'Un groupe ou un événement
 						))}
 					</ul>
 				</div>
-				<a class="btn btn--dark maree col__btn" href={site.phoneHref}><span>Appeler le restaurant</span></a>
+				<!-- Le numéro est déjà cliquable plus haut : « Réserver une table » (bouton Reflet) à la place du bouton d'appel -->
+				<div class="col__btn col__resa"><a class="reflet" href="/#reserver"><span>Réserver une table</span><span class="reflet__surface" aria-hidden="true"></span><span class="reflet__mirror" aria-hidden="true">Réserver une table</span></a></div>
 			</div>
 
 			<!-- Formulaire -->
@@ -105,7 +106,7 @@ const objets = ['Une question', 'Une réservation', 'Un groupe ou un événement
 			</div>
 		</section>
 
-		<!-- Réserver une table : bouton « Reflet » (le texte se reflète comme sur l'eau du port) -->
+		<!-- Filtres « ondulation » du bouton Reflet -->
 		<svg width="0" height="0" style="position:absolute" aria-hidden="true">
 			<filter id="ripple">
 				<feTurbulence type="turbulence" baseFrequency="0.015 0.22" numOctaves="1" seed="3" result="t">
@@ -120,17 +121,23 @@ const objets = ['Une question', 'Une réservation', 'Un groupe ou un événement
 				<feDisplacementMap in="SourceGraphic" in2="t" scale="6" />
 			</filter>
 		</svg>
-		<p class="reserve">
-			<a class="reflet" href="/#reserver">
-				<span>Réserver une table</span>
-				<span class="reflet__surface" aria-hidden="true"></span>
-				<span class="reflet__mirror" aria-hidden="true">Réserver une table</span>
-			</a>
-		</p>
 	</main>
 
 	<Footer />
 </BaseLayout>
+
+<script>
+	if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		document.documentElement.classList.add('anim-on');
+
+		// Bannière (comme la page La carte) : la photo dézoome à l'arrivée, le titre se dévoile, puis la photo glisse au défilement
+		requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('is-loaded')));
+		const bannerImg = document.querySelector<HTMLElement>('.banner__img');
+		addEventListener('scroll', () => {
+			if (bannerImg && scrollY < innerHeight) bannerImg.style.setProperty('--by', `${(scrollY * 0.25).toFixed(1)}px`);
+		}, { passive: true });
+	}
+</script>
 
 <style>
 	/* ——— Bannière (comme les autres pages) ——— */
@@ -146,6 +153,22 @@ const objets = ['Une question', 'Une réservation', 'Un groupe ou un événement
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
+	}
+	/* Arrivée (comme la page La carte) : léger zoom arrière de la photo, titre qui se dévoile */
+	:global(.anim-on) .banner__img {
+		scale: 1.12;
+		translate: 0 var(--by, 0px);
+		transition: scale 2.4s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	:global(.anim-on.is-loaded) .banner__img {
+		scale: 1;
+	}
+	:global(.anim-on) .banner__title {
+		clip-path: inset(-20% 100% -20% -10%);
+		transition: clip-path 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.3s;
+	}
+	:global(.anim-on.is-loaded) .banner__title {
+		clip-path: inset(-20% -10% -20% -10%);
 	}
 	.banner::after {
 		content: '';
@@ -191,6 +214,7 @@ const objets = ['Une question', 'Une réservation', 'Un groupe ou un événement
 		margin: 0 auto;
 		padding: clamp(4rem, 9vw, 7rem) clamp(1.25rem, 5vw, 3rem);
 		/* + la hauteur de l'arche du pied de page qui remonte dans la page */
+		padding-bottom: calc(clamp(4rem, 9vw, 7rem) + clamp(6rem, 9vw, 7.5rem));
 		color: var(--color-bleu-profond);
 	}
 	/* Les deux colonnes ont la même hauteur : les boutons tombent sur la même ligne */
@@ -288,14 +312,6 @@ const objets = ['Une question', 'Une réservation', 'Un groupe ou un événement
 		height: 1.25rem;
 	}
 
-	/* ——— Réserver une table : entre deux filets dorés décalés ——— */
-	.reserve {
-		margin: 0;
-		padding: 0 clamp(1.25rem, 5vw, 3rem);
-		/* + la hauteur de l'arche du pied de page qui remonte dans la page */
-		padding-bottom: calc(clamp(4rem, 9vw, 7rem) + clamp(6rem, 9vw, 7.5rem));
-		text-align: center;
-	}
 	/* Bouton « Reflet » (preview/boutons, n° 3) : le texte se reflète sous une ligne d'eau */
 	.reflet {
 		--ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -498,6 +514,28 @@ const objets = ['Une question', 'Une réservation', 'Un groupe ou un événement
 	}
 	.field:focus-within {
 		border-bottom-color: var(--color-bleu-profond);
+	}
+
+	/* Réserver une table : même boîte que « Envoyer », le texte part du haut du bouton, le reflet finit à son bas */
+	.contact__form .col__btn {
+		display: inline-flex;
+		align-items: center;
+		height: 3.75rem;
+	}
+	.col__resa {
+		height: 3.75rem;
+	}
+	.col__resa .reflet {
+		justify-content: space-between;
+		height: 100%;
+		padding: 0;
+		line-height: 1;
+	}
+	.col__resa .reflet__surface {
+		margin: 0;
+	}
+	.col__resa .reflet__mirror {
+		line-height: 1;
 	}
 
 	/* ——— Tablette / mobile ——— */
