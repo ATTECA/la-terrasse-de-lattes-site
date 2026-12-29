@@ -57,7 +57,8 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l-1 6a5 5 0 0 1-10 0L6 3ZM12 14v7M8 21h8" /></svg>Déjeuner, apéritif, dîner</li>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3" /><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 14a6 6 0 0 1 3 6" /></svg>Groupes bienvenus</li>
 			</ul>
-			<a class="btn btn--dark maree" href="/contact"><span>Nous contacter</span></a>
+			<a class="btn btn--dark maree terrasse__pc" href="/contact"><span>Nous contacter</span></a>
+			<a class="btn btn--dark maree terrasse__m" href="/reserver"><span>Réserver une table</span></a>
 		</section>
 
 		<!-- 2 bis. Photo pleine largeur -->
@@ -951,5 +952,45 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 			grid-row: 1;
 			aspect-ratio: 4 / 3;
 		}
+
+		/* Téléphone : La terrasse sans les trois photos, « Réserver une table » au lieu de « Nous contacter » */
+		.terrasse__photos,
+		.terrasse__pc {
+			display: none;
+		}
+		.terrasse--t1 .terrasse__m {
+			display: inline-block;
+		}
+		.terrasse .terrasse__title {
+			margin-top: 0;
+		}
+		/* Téléphone : pas d'infos pratiques (pied de page + barre du bas), on garde le plan */
+		.infos__text {
+			display: none;
+		}
+		/* Téléphone : le plan juste sous « Réserver une table », la photo du poisson en dernier */
+		main {
+			display: flex;
+			flex-direction: column;
+		}
+		.terrasse {
+			order: 1;
+		}
+		.infos-wrap {
+			order: 2;
+		}
+		.groupes {
+			order: 3;
+		}
+		.pause {
+			order: 4;
+		}
+		.infos {
+			padding-top: 0;
+			padding-bottom: clamp(4rem, 10vw, 8rem);
+		}
+	}
+	.terrasse__m {
+		display: none;
 	}
 </style>
