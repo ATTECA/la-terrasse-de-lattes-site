@@ -48,6 +48,8 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 				<h2 class="title"><span>Pour toutes</span><span>vos tablées</span></h2>
 				<p class="intro__lead">{nb('Repas de famille, déjeuner d’équipe, fête entre amis ou événement associatif : nous préparons pour vous la cuisine de la Terrasse, du plateau à partager au repas complet.')}</p>
 				<p>{nb('Des tapas et des plats faits maison, avec les produits du marché, pour quelques personnes ou pour une grande tablée.')}</p>
+				<!-- Téléphone : le formulaire suit directement les rubriques, le bouton remonte ici -->
+				<a class="btn btn--dark maree intro__cta" href="#commande"><span>Faire une demande</span></a>
 			</div>
 			<div class="intro__media">
 				<figure class="photo intro__big"><img src={img('intro-1')} alt="" /></figure>
@@ -76,7 +78,7 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 					</article>
 				))}
 			</div>
-			<p class="offres__note">{nb('Et tout ce qui vous fait envie à la carte : dites-nous ce que vous imaginez.')}</p>
+			<p class="offres__note">{nb('Et tout ce qui vous fait envie à la carte : ')}<span class="nw">dites-nous</span> ce que vous imaginez.</p>
 			<a class="btn btn--dark maree offres__cta" href="#commande"><span>Faire une demande</span></a>
 		</section>
 		<!-- 2 bis. Photo pleine largeur -->
@@ -514,6 +516,12 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 		font-size: 0.95rem;
 		line-height: 2;
 	}
+	.intro__cta {
+		display: none;
+	}
+	.nw {
+		white-space: nowrap;
+	}
 	.offres__note {
 		margin: clamp(2.5rem, 5vw, 3.5rem) auto 0;
 		max-width: 32rem;
@@ -862,6 +870,72 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 		}
 		.offre + .offre {
 			border-left: 0;
+		}
+
+		/* Téléphone · Ce que nous préparons (T1) : une bande photo par rubrique, plats écrits dessus */
+		.offres {
+			padding-inline: 0;
+		}
+		.offres__photos,
+		.offres__cta,
+		.offre__rule {
+			display: none;
+		}
+		.offres__grid {
+			gap: 2px;
+			margin-top: 2rem;
+		}
+		.offre {
+			display: grid;
+			justify-items: center;
+			gap: 0.9rem;
+			padding: 2.25rem 1.25rem;
+			background: linear-gradient(rgb(7 59 85 / 0.62), rgb(7 59 85 / 0.62)), var(--img) center / cover;
+			color: var(--color-ivoire);
+		}
+		.offre:nth-child(1) {
+			--img: url('/images/traiteur-tapas.jpg');
+		}
+		.offre:nth-child(2) {
+			--img: url('/images/traiteur-plats.jpg');
+		}
+		.offre:nth-child(3) {
+			--img: url('/images/traiteur-poisson.jpg');
+		}
+		.offres--o1 .offre__title {
+			margin: 0;
+			font-size: 1.35rem;
+			color: var(--color-ivoire);
+		}
+		.offres--o1 .offre__list {
+			margin: 0;
+			font-size: 0.95rem;
+			line-height: 1.9;
+		}
+		.offres--o1 .offres__note {
+			margin-inline: 1.25rem;
+			font-size: 1.05rem;
+		}
+		.intro .intro__cta {
+			display: inline-block;
+			margin: 2rem 0 2.5rem;
+		}
+
+		/* Téléphone : la photo du chef en dernière section, juste avant le pied de page */
+		main {
+			display: flex;
+			flex-direction: column;
+		}
+		.pause {
+			order: 1;
+		}
+		.demande {
+			padding-bottom: 4rem;
+		}
+		/* la photo est claire : filet et arche du pied de page de nouveau en Bleu Profond */
+		:global(.footer),
+		:global(.footer__crest) {
+			border-color: var(--color-bleu-profond) !important;
 		}
 	}
 </style>
