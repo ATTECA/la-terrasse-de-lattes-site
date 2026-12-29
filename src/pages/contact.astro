@@ -552,16 +552,16 @@ const objets = ['Une question', 'Une réservation', 'Un groupe ou un événement
 		.contact {
 			grid-template-columns: 1fr;
 		}
+		/* Téléphone : pas de « Nous trouver » (coordonnées et horaires sont dans le pied de page, Réserver dans la barre) */
 		.contact__info {
-			padding: 0 0 3rem;
+			display: none;
 		}
 		.btn.col__btn {
 			margin-top: 0;
 		}
 		.contact__form {
-			padding: 3rem 0 0;
+			padding: 0;
 			border-left: 0;
-			border-top: 1px solid rgb(7 59 85 / 0.2);
 		}
 	}
 	@media (max-width: 560px) {
