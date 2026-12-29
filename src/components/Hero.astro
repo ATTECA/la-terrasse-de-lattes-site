@@ -196,6 +196,10 @@ const { video, videoMobile, poster, dock = false } = Astro.props;
 		.hero--dock .hero__btn {
 			display: none;
 		}
+		/* Menu ouvert : la vidéo (qui contient l'en-tête) passe au-dessus des sections suivantes */
+		:global(html.menu-open) .hero--dock {
+			z-index: 45;
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {

@@ -16,13 +16,10 @@ interface Props {
 	dock?: boolean;
 	/** Téléphone : pas de logo en haut (il est en grand dans la vidéo) */
 	hideLogoMobile?: boolean;
-	/** Téléphone : ajoute « Réserver » au menu, vers cette page */
-	reserveHref?: string;
 }
-const { dock = false, hideLogoMobile = false, reserveHref } = Astro.props;
-const mobileLinks = reserveHref
-	? [{ href: '/', label: 'Accueil' }, { href: reserveHref, label: 'Réserver' }, ...left, ...right]
-	: [...left, ...right];
+const { dock = false, hideLogoMobile = false } = Astro.props;
+// Téléphone avec barre d'actions : « Accueil » en tête du menu (« Réserver » est dans la barre)
+const mobileLinks = dock ? [{ href: '/', label: 'Accueil' }, ...left, ...right] : [...left, ...right];
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const current = (href: string) => (path === href ? 'page' : undefined);
@@ -253,6 +250,11 @@ const current = (href: string) => (path === href ? 'page' : undefined);
 		}
 		:global(html.menu-open) .site-header--nologo .site-header__logo {
 			visibility: visible;
+		}
+		/* Menu ouvert : l'en-tête reste à l'écran et passe au-dessus de la page, où qu'on soit (la barre du bas reste devant) */
+		:global(html.menu-open) .site-header--dock {
+			position: fixed;
+			z-index: 45;
 		}
 	}
 
