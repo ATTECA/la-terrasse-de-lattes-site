@@ -21,7 +21,7 @@ const objets = ['Une question', 'Une réservation', 'Un groupe ou un événement
 
 <BaseLayout title="Contact" description="Contactez La Terrasse de Lattes : une question, une réservation, un groupe, un événement ou une commande traiteur.">
 	<header class="banner">
-		<Header dock />
+		<Header dock hideLogoMobile />
 		<img class="banner__img" src="/images/contact-banniere.jpg" alt="" />
 		<h1 class="banner__title">Contact</h1>
 		<svg class="banner__curve" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q60 7 100 0 V10 Z" /></svg>
@@ -189,6 +189,13 @@ const objets = ['Une question', 'Une réservation', 'Un groupe ou un événement
 		font-weight: 400;
 		line-height: 1;
 		color: var(--color-ivoire);
+	}
+	/* Téléphone : pas de logo en haut, le titre seul et plus grand */
+	@media (max-width: 900px) {
+		.banner__title {
+			bottom: 30%;
+			font-size: 4rem;
+		}
 	}
 	.banner__curve {
 		position: absolute;

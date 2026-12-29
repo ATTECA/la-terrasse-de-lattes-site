@@ -9,7 +9,7 @@ import MobileDock from '../components/MobileDock.astro';
 
 <BaseLayout title="Réserver une table" description="Réservez votre table à La Terrasse de Lattes, restaurant méditerranéen sur le port Ariane.">
 	<header class="banner">
-		<Header dock />
+		<Header dock hideLogoMobile />
 		<img class="banner__img" src="/images/table-soleil.jpg" alt="" />
 		<h1 class="banner__title">Réserver</h1>
 		<svg class="banner__curve" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q60 7 100 0 V10 Z" /></svg>
@@ -204,6 +204,13 @@ import MobileDock from '../components/MobileDock.astro';
 		font-weight: 400;
 		line-height: 1;
 		color: var(--color-ivoire);
+	}
+	/* Téléphone : pas de logo en haut, le titre seul et plus grand */
+	@media (max-width: 900px) {
+		.banner__title {
+			bottom: 30%;
+			font-size: 4rem;
+		}
 	}
 	.banner__curve {
 		position: absolute;

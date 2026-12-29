@@ -35,7 +35,7 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 
 <BaseLayout title="Traiteur" description="La Terrasse de Lattes traiteur : tapas, plateaux, plats et desserts faits maison pour vos repas de famille, déjeuners d’équipe et événements.">
 	<header class="banner">
-		<Header dock />
+		<Header dock hideLogoMobile />
 		<img class="banner__img" src="/images/traiteur-banniere.jpg" alt="" />
 		<h1 class="banner__title">Traiteur</h1>
 		<svg class="banner__curve" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q60 7 100 0 V10 Z" /></svg>
@@ -339,6 +339,13 @@ const nb = (s: string) => s.replace(/(^|[\s(])(à|a|de|du|des|en|et|ou|au|aux|le
 		font-weight: 400;
 		line-height: 1;
 		color: var(--color-ivoire);
+	}
+	/* Téléphone : pas de logo en haut, le titre seul et plus grand */
+	@media (max-width: 900px) {
+		.banner__title {
+			bottom: 30%;
+			font-size: 4rem;
+		}
 	}
 	.banner__curve {
 		position: absolute;

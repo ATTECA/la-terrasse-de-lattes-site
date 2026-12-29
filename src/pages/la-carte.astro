@@ -215,7 +215,7 @@ const pdf = '/carte/la-terrasse-de-lattes-carte.pdf'; // à regénérer depuis m
 
 <BaseLayout title="La carte" description="La carte de La Terrasse de Lattes : tapas à partager, grillades, poissons, desserts, vins et cocktails, le tout fait maison.">
 	<header class="banner">
-		<Header dock />
+		<Header dock hideLogoMobile />
 		<img class="banner__img" src="/images/carte-banniere.jpg" alt="" />
 		<h1 class="banner__title">La carte</h1>
 		<svg class="banner__curve" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q60 7 100 0 V10 Z" /></svg>
@@ -429,6 +429,13 @@ const pdf = '/carte/la-terrasse-de-lattes-carte.pdf'; // à regénérer depuis m
 		font-weight: 400;
 		line-height: 1;
 		color: var(--color-ivoire);
+	}
+	/* Téléphone : pas de logo en haut, le titre seul et plus grand */
+	@media (max-width: 900px) {
+		.banner__title {
+			bottom: 30%;
+			font-size: 4rem;
+		}
 	}
 	.banner__curve {
 		position: absolute;
