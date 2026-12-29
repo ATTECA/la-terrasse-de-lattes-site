@@ -269,7 +269,6 @@ const pdf = '/carte/la-terrasse-de-lattes-carte.pdf'; // à regénérer depuis m
 		))}
 
 		<div class="menu__end">
-			<p class="menu__legal">{nb('Prix nets en euros, service compris. Liste des allergènes disponible sur demande.')}<br />{nb('L’abus d’alcool est dangereux pour la santé, à consommer avec modération.')}</p>
 			<div class="menu__btns">
 				<a class="btn btn--fill" href="/#reserver">Réserver</a>
 				<a class="btn btn--line" href={pdf} download>
@@ -562,18 +561,12 @@ const pdf = '/carte/la-terrasse-de-lattes-carte.pdf'; // à regénérer depuis m
 		color: var(--color-bleu-profond);
 	}
 
-	/* ——— Bas de carte : mentions, boutons ——— */
+	/* ——— Bas de carte : boutons ——— */
 	.menu__end {
 		margin-top: clamp(3rem, 6vw, 4rem);
 		padding-top: 2rem;
 		border-top: 1px solid rgb(7 59 85 / 0.12);
 		text-align: center;
-	}
-	.menu__legal {
-		margin: 0;
-		font-size: 0.75rem;
-		line-height: 1.7;
-		opacity: 0.65;
 	}
 	.menu__btns {
 		display: flex;
